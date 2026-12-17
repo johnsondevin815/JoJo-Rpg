@@ -1,4 +1,4 @@
-﻿window.GAME_CHANGELOG = [
+﻿window.GAME_CHANGELOG = [{ver:"v10.8",date:"Dec 16, 2026",notes:["added Heritage-for-the-Future arcade combat HUD with live fighter mini-portrait, slanted HP/Stamina gauges, bottom skill keycap dock, and top boss HP bar with phase markers","created dedicated cards/card_models.js module for custom Tarot upgrade card illustrations","improved Part 1 wagon spawns with incoming edge warning arrows & scaled wagons to 1.45x"]},{ver:"v10.7",date:"Dec 16, 2026",notes:["overhauled main menu & panels with JoJo manga halftone frames & Capcom arcade styling","added live animated full-character + full-Stand mini-portraits on fighter cards","upgraded shop & index cards into Tarot Arcana frames with top art/model slots"]},
   {
     ver: "v10.5",
     date: "Dec 16, 2026",
@@ -33,5 +33,5 @@ window.addEventListener("DOMContentLoaded", () => {
   b.textContent = (window.GAME_CHANGELOG && window.GAME_CHANGELOG[0] ? window.GAME_CHANGELOG[0].ver : "v10.5") + " • CHANGELOG";
   b.onclick = openChangelogModal;
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
-  document.body.appendChild(b);
+  b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
