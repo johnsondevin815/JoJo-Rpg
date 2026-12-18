@@ -1,5 +1,5 @@
 ﻿const PLAYER_BUG_INBOX_URL = "https://google.com";
-function saveFeedbackToBacklog(imgUrl) {
+function saveFeedbackToBacklog(imgUrl) { if (!window.IS_DEV_MODE) return;
   const note = prompt("Tester Feedback Note (saved to Backlog):", "");
   if (note === null) return;
   const list = JSON.parse(localStorage.getItem("jojo_tester_backlog") || "[]");
@@ -25,7 +25,7 @@ async function fetchPlayerBugInbox() {
     if (st2) st2.textContent = "Loaded " + remote.length + " player report(s) from Google Sheet!";
   } catch (e) { if (st) st.textContent = "Fetch error: " + (e && e.message ? e.message : e); }
 }
-function openFeedbackBacklogModal() {
+function openFeedbackBacklogModal() { if (!window.IS_DEV_MODE) return;
   let m = document.getElementById("fb-backlog-modal");
   if (m) { m.remove(); return; }
   const list = JSON.parse(localStorage.getItem("jojo_tester_backlog") || "[]");

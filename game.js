@@ -128,10 +128,10 @@ const BOSS_ROSTER = [
 
 const UPGRADE_POOL = [
   // COMMON (28-32 Lira • Balanced Incremental Gains)
-  { id: "c_hp", name: "Hamon Breathing", rarity: "common", cost: 28, desc: "+18 Max HP.", apply: s => { s.bonusHp += 18; } },
-  { id: "c_dmg", name: "Stand Precision", rarity: "common", cost: 32, desc: "+5% All Damage.", apply: s => { s.dmgMult += 0.05; } },
-  { id: "c_stam", name: "Joestar Endurance", rarity: "common", cost: 28, desc: "+16 Max Stamina & +10% Regen.", apply: s => { s.bonusStam += 16; s.stamRegenMult += 0.10; } },
-  { id: "c_spd", name: "Smokey's Footwork", rarity: "common", cost: 28, desc: "+7% Movement Speed.", apply: s => { s.speedMult += 0.07; } },
+  { id: "c_hp", name: "Hamon Breathing", rarity: "common", cost: 16, desc: "+18 Max HP.", apply: s => { s.bonusHp += 18; } },
+  { id: "c_dmg", name: "Stand Precision", rarity: "common", cost: 18, desc: "+5% All Damage.", apply: s => { s.dmgMult += 0.05; } },
+  { id: "c_stam", name: "Joestar Endurance", rarity: "common", cost: 16, desc: "+16 Max Stamina & +10% Regen.", apply: s => { s.bonusStam += 16; s.stamRegenMult += 0.10; } },
+  { id: "c_spd", name: "Smokey's Footwork", rarity: "common", cost: 16, desc: "+7% Movement Speed.", apply: s => { s.speedMult += 0.07; } },
 
   // UNCOMMON (46-50 Lira • Balanced Mid-Tier Gains)
   { id: "u_hp", name: "Ripple Vigor", rarity: "uncommon", cost: 46, desc: "+32 Max HP & +1.0 HP/s Regen.", apply: s => { s.bonusHp += 32; s.hpRegen += 1.0; } },
@@ -772,7 +772,7 @@ function damageEnemy(en, amount, crit = false, knockback = 0, angle = 0) {
 
   if (en.hp <= 0) {
     state.kills++;
-    const reward = en.type === "boss" ? (45 + state.wave * 3) : (5 + Math.floor(state.wave * 1.1));
+    const isBossDrop = !!(en.boss || en.type === "boss"); const reward = isBossDrop ? (85 + state.wave * 6) : (5 + Math.floor(state.wave * 1.1)); if (isBossDrop && state.effects) { for (let c = 0; c < 14; c++) { const ca = (c / 14) * 6.283; state.effects.push({ type: "ring", x: en.x + Math.cos(ca)*18, y: en.y + Math.sin(ca)*18, r: 4, maxR: 26, color: "#facc15", life: 0.45, maxLife: 0.45 }); } }
     state.lira += reward;
     addFloater(en.x, en.y - 28, "+" + reward + " \u2022", "#f59e0b");
   }
