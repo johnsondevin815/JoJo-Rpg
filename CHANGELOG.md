@@ -1,4 +1,21 @@
-﻿# JoJo-RPG Changelog
+﻿## v11.6 — Dec 18, 2026
+- Reworked Joseph Joestar (Part 2) with Battle Tendency reference model, articulated shoulders & arms, Clacker Boomerang Volley [Z], two-handed Tommy Gun Overdrive [X], walk-to-stretch Hamon Tripwire [C], Your Next Line Is... Counter [V], and 1938 Biplane Strafe [R]
+- Added Part 2 Joseph Skill Legendaries & Uniques (Red Stone of Aja — Solar Prism & Secret Joestar Technique: NIGERUNDAYO!!)
+- Temporarily disabled Old Joseph (Part 3) and Josuke Higashikata (Part 4 Update) on the character select screen
+
+# JoJo-RPG Changelog
+
+## v11.5 (Dec 18, 2026)
+- updated all 5 Jonathan Skill Legendaries ([Z], [X], [C], [V], [R]) and both Uniques (Scarlet Overdrive Juggernaut & Heir of Luck & Pluck) so every passive, wave, dual fire-ring, projectile-deflect bolt & Zeppeli co-attack works live with his reworked moveset
+
+## v11.3 (Dec 18, 2026)
+- reworked Jonathan Joestar with a bare-handed Hamon fisticuff base moveset (Sunlight Yellow OD, Zoom Punch, Scarlet Overdrive, Turquoise Blue OD) and temporary Luck & Pluck sword form on [R]
+- added 2 new full-kit Uniques (Scarlet Overdrive Juggernaut & Heir of Luck & Pluck) plus 5 reworked skill Legendaries ([Z], [X], [C], [V], [R])
+
+## v11.2 (Dec 18, 2026)
+- rebalanced wave scaling so regular wave vampires and snipers no longer overwhelm you by Wave 8 (cut sniper spawn rate to 14%, lowered grunt HP/damage scaling, and slowed sniper shots)
+- buffed actual bosses (+35% HP, +20% DMG) so boss fights are the true threat
+- gated Tester Tools (Boss Arena & Bug Backlog) behind Dev Mode so public GitHub players get the clean release
 
 ## v11.1 (Dec 18, 2026)
 - added permanent Stand Arrows victory currency earned whenever you beat a full Part Arc (+3) or Full Saga (+10)

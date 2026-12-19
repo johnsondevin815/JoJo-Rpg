@@ -25,26 +25,38 @@ const STORY_ARCS = [
 const CHARACTERS = {
   jonathan: {
     id: "jonathan", name: "Jonathan Joestar", part: "Part 1: Phantom Blood",
-    color: "#2563eb", hair: "#1d4ed8", accent: "#f59e0b", standName: "Luck & Pluck (Hamon)",
+    color: "#2563eb", hair: "#1d4ed8", accent: "#f59e0b", standName: "Gentleman's Hamon (Pluck [R])",
     standColor: "#fbbf24", maxHp: 135, maxStam: 115, speed: 250, baseDmg: 17,
     skills: {
-      Z: { name: "Zoom Punch Barrage", cd: 5.5, stam: 22, dmg: 7, type: "barrage", windup: 0.20, desc: "Rapid Hamon-infused fist & blade flurry." },
-      X: { name: "Scarlet Overdrive", cd: 7.5, stam: 28, dmg: 48, type: "cone", windup: 0.28, desc: "Wide flaming Hamon sword cleave." },
-      C: { name: "Sendo Wave Kick", cd: 8.5, stam: 25, dmg: 42, type: "dash_strike", windup: 0.25, desc: "Charging Hamon ripple thrust." },
-      V: { name: "Turquoise Overdrive", cd: 11, stam: 35, dmg: 65, type: "ring", windup: 0.35, desc: "Expanding solar shockwave that pushes back foes." },
-      R: { name: "Sunlight Yellow OD", dmg: 15, type: "ult_barrage", desc: "Massive golden Hamon flurry + shockwave finisher." }
+      Z: { name: "Sunlight Yellow OD", cd: 5.5, stam: 22, dmg: 7.5, type: "barrage", windup: 0.20, desc: "Rapid Hamon fisticuff flurry (Blade flurry in [R])." },
+      X: { name: "Zoom Punch!", cd: 6.5, stam: 24, dmg: 46, type: "cone", windup: 0.22, desc: "Dislocating long-range Hamon jab (Sendo Wave Slash in [R])." },
+      C: { name: "Scarlet Overdrive", cd: 8.0, stam: 28, dmg: 52, type: "cone", windup: 0.26, desc: "Blazing Hamon palm slam + burn & heal (Crimson Sun Cleave in [R])." },
+      V: { name: "Turquoise Blue OD", cd: 10.5, stam: 34, dmg: 62, type: "ring", windup: 0.30, desc: "360° Hamon ripple shockwave + projectile deflect (Solar Cross in [R])." },
+      R: { name: "Luck & Pluck", dmg: 22, type: "ult_pluck", desc: "Draws Luck & Pluck sword for 12s, unlocking full Sword M1s & Sword Skills!" }
     }
   },
   joseph: {
-    id: "joseph", name: "Joseph Joestar", part: "Part 2 / Part 3",
-    color: "#78350f", hair: "#451a03", accent: "#a855f7", standName: "Hermit Purple",
-    standColor: "#c084fc", maxHp: 118, maxStam: 125, speed: 268, baseDmg: 16,
+    id: "joseph", name: "Joseph Joestar (Part 2)", part: "Part 2: Battle Tendency",
+    color: "#78350f", hair: "#7c2d12", accent: "#facc15", standName: "Battle Tendency Hamon",
+    standColor: "#facc15", maxHp: 122, maxStam: 130, speed: 274, baseDmg: 16,
+    skills: {
+      Z: { name: "Clacker Boomerang", cd: 5.0, stam: 20, dmg: 7.0, type: "barrage", windup: 0.18, desc: "Rapid Hamon Clacker flurry + rebounding clackers." },
+      X: { name: "Tommy Gun OD!", cd: 6.5, stam: 24, dmg: 48, type: "projectile", windup: 0.20, desc: "Rapid Tommy Gun bullet burst + sticky Hamon grenade." },
+      C: { name: "Hamon Tripwire", cd: 8.5, stam: 26, dmg: 42, type: "snare", windup: 0.22, desc: "Evasive tumble back + 6s Hamon tripwire snare web." },
+      V: { name: "Next You'll Say...", cd: 10.0, stam: 30, dmg: 68, type: "aoe_front", windup: 0.20, desc: "Counter stance that negates hits & fires a Hamon counter-beam." },
+      R: { name: "1938 Biplane Strafe", dmg: 9, type: "ult_biplane", desc: "Calls in a 1938 Biplane overhead to rain Hamon bullets across enemies!" }
+    }
+  },
+  joseph_p3: {
+    id: "joseph_p3", name: "Old Joseph (Part 3)", part: "Part 3: Stardust Crusaders",
+    color: "#a8a29e", hair: "#f8fafc", accent: "#a855f7", standName: "Hermit Purple",
+    standColor: "#c084fc", maxHp: 120, maxStam: 120, speed: 256, baseDmg: 16,
     skills: {
       Z: { name: "Thorny Vine Whip", cd: 5.0, stam: 20, dmg: 6.5, type: "barrage", windup: 0.20, desc: "Lashing Hermit Purple vines stun enemies." },
       X: { name: "Clacker Volley", cd: 6.5, stam: 24, dmg: 44, type: "projectile", windup: 0.25, desc: "Fires dual rebounding Hamon clackers." },
       C: { name: "Hamon Vine Snare", cd: 9.0, stam: 28, dmg: 38, type: "snare", windup: 0.30, desc: "Pulls and roots enemies in electrified vines." },
       V: { name: "Hermit Whip Slash", cd: 10.5, stam: 32, dmg: 62, type: "aoe_front", windup: 0.28, desc: "Wide sweeping thorny Hermit Purple whip-slash charged with Hamon." },
-      R: { name: "Your Next Line Is...", dmg: 125, type: "ult_counter", desc: "Freezes foes in shock, then detonates Hamon vines." }
+      R: { name: "Hermit Purple OD", dmg: 125, type: "ult_counter", desc: "Freezes foes in shock, then detonates Hamon vines." }
     }
   },
   jotaro: {
@@ -155,16 +167,21 @@ const UPGRADE_POOL = [
   { id: "l_wall", name: "LEGENDARY: Masonry Expansion", rarity: "legendary", maxCount: 3, char: "josuke", cost: 160, desc: "[MAX 3] Josuke [C]: Shattering Wall launches +4 extra boulders & +35% wall width.", apply: s => { s.extraProj += 4; s.wallScale += 0.35; } },
   // CHARACTER-EXCLUSIVE BASE SKILL LEGENDARIES (160 Lira • [Z], [X], [C], & [V] for Every Fighter!)
   // Jonathan Joestar
-  { id: "l_jon_z", name: "LEGENDARY [Z]: Zoom Ripple Flurry", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [Z]: +0.45s Hamon Barrage duration & +35% flurry damage.", apply: s => { s.barrageBonus += 0.45; s.barrageDmgMult += 0.35; } },
-  { id: "l_jon_x", name: "LEGENDARY [X]: Blazing Ripple Edge", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [X]: +45% Scarlet Overdrive reach & +50% Hamon Burn damage.", apply: s => { s.aoeScale += 0.45; s.burnMult += 0.50; } },
-  { id: "l_jon_c", name: "LEGENDARY [C]: Sendo Cutter Wave", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [C]: +40% Hamon Cutter reach & +25% skill damage.", apply: s => { s.aoeScale += 0.40; s.skillDmgMult += 0.25; } },
-  { id: "l_jon_v", name: "LEGENDARY [V]: Turquoise Ripple Nova", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [V]: +40% Turquoise Overdrive radius & +1.0s longer stun.", apply: s => { s.vRadiusMult += 0.40; s.tsBonus += 1.0; } },
-
+  { id: "l_jon_z", name: "LEGENDARY [Z]: Sunlight Yellow Finisher", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [Z]: +0.45s Barrage duration & +35% flurry dmg (Fists & Pluck), firing a piercing Hamon wave on finish (+Burn w/ Juggernaut)!", apply: s => { s.barrageBonus += 0.45; s.barrageDmgMult += 0.35; s.jonZWave = true; } },
+  { id: "l_jon_x", name: "LEGENDARY [X]: Dislocating Ripple Lance", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [X]: +45% Zoom Punch & Sendo Wave Slash reach, +25% skill dmg & +0.8s Ripple Stun!", apply: s => { s.aoeScale += 0.45; s.skillDmgMult += 0.25; s.jonXStunBonus = (s.jonXStunBonus || 0) + 0.8; } },
+  { id: "l_jon_c", name: "LEGENDARY [C]: Blazing Overdrive Detonation", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [C]: +45% Scarlet Overdrive & Crimson Sun Cleave radius, +50% Burn dmg, +10 HP heal & adds a 2nd fire-ring shockwave!", apply: s => { s.aoeScale += 0.45; s.burnMult += 0.50; s.jonCHealBonus = (s.jonCHealBonus || 0) + 10; s.jonCMagmaDual = true; } },
+  { id: "l_jon_v", name: "LEGENDARY [V]: Turquoise Ripple Fortress", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 160, desc: "[MAX 3] Jonathan [V]: +40% Turquoise Blue OD & Solar Cross radius + 30% dmg reduction (3s) & fires homing Hamon bolts on projectile deflect!", apply: s => { s.vRadiusMult += 0.40; s.tsBonus += 0.8; s.jonVFortress = true; } },
+  { id: "l_jon_r", name: "LEGENDARY [R]: Soul of a True Gentleman", rarity: "legendary", maxCount: 3, char: "jonathan", cost: 165, desc: "[MAX 3] Jonathan [R]: +3.5s Luck & Pluck Sword Form duration, +15% attack speed & triggers Zeppeli/Flame Blade procs every 2nd Sword M1!", apply: s => { s.jonUltDurBonus = (s.jonUltDurBonus || 0) + 3.5; s.atkSpdMult = (s.atkSpdMult || 1) + 0.15; s.jonRMastery = true; } },
   // Joseph Joestar
-  { id: "l_jos_z", name: "LEGENDARY [Z]: Thorny Whip Flurry", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [Z]: +0.45s Hermit Barrage duration & +35% whip damage.", apply: s => { s.barrageBonus += 0.45; s.barrageDmgMult += 0.35; } },
-  { id: "l_jos_x", name: "LEGENDARY [X]: Clacker Storm", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [X]: Throws +2 extra connected Clacker sets & +20% speed.", apply: s => { s.extraProj += 2; s.speedMult += 0.10; } },
-  { id: "l_jos_c", name: "LEGENDARY [C]: Electric Bramble Snare", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [C]: +40% Hamon Vine Snare reach & +0.9s longer root stun.", apply: s => { s.aoeScale += 0.40; s.tsBonus += 0.9; } },
-  { id: "l_jos_v", name: "LEGENDARY [V]: Scarlet Whip Cleave", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [V]: +40% Hermit Whip Slash reach & +1.0s longer Hamon stun.", apply: s => { s.aoeScale += 0.40; s.tsBonus += 1.0; } },
+  { id: "l_jos_z", name: "LEGENDARY [Z]: Clacker Boomerang Mastery", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [Z]: +0.40s Clacker Barrage, +25% Clacker dmg & +2 extra rebounding Clackers.", apply: s => { s.barrageBonus += 0.40; s.barrageDmgMult += 0.25; s.josClackerBonus = (s.josClackerBonus || 0) + 2; } },
+  { id: "l_jos_x", name: "LEGENDARY [X]: Chicago Typewriter Drum Mag", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [X]: +0.35s Tommy Gun burst, +25% bullet/grenade dmg & +1 extra Sticky Grenade.", apply: s => { s.josTommyDur = (s.josTommyDur || 0) + 0.35; s.josTommyMult = (s.josTommyMult || 1) + 0.25; s.josExtraGrenade = (s.josExtraGrenade || 0) + 1; } },
+  { id: "l_jos_c", name: "LEGENDARY [C]: Wool-Cap Conductor Web", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [C]: +90px Tripwire length, +3.0s duration, +35% shock dmg & arcs lightning to nearby foes.", apply: s => { s.josWireLen = (s.josWireLen || 0) + 90; s.josWireDur = (s.josWireDur || 0) + 3.0; s.josWireMult = (s.josWireMult || 1) + 0.35; } },
+  { id: "l_jos_v", name: "LEGENDARY [V]: Mind-Reader Counter", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [V]: +0.35s counter stance window, +35% Overdrive beam dmg & refunds 50% CD + 18 Stam on counter.", apply: s => { s.josCounterWin = (s.josCounterWin || 0) + 0.35; s.josCounterMult = (s.josCounterMult || 1) + 0.35; s.josCounterRefund = true; } },
+  { id: "l_jos_r", name: "LEGENDARY [R]: Ace Pilot's Twin-Wing Squadron", rarity: "legendary", maxCount: 3, char: "joseph", cost: 160, desc: "[MAX 3] Joseph [R]: +0.8s Biplane Strafe, +25% blast radius & drops heavy incendiary bombs every 4th salvo.", apply: s => { s.josPlaneDur = (s.josPlaneDur || 0) + 0.8; s.aoeScale += 0.25; s.josPlaneBombs = true; } },
+  { id: "l_josp3_z", name: "LEGENDARY [Z]: Thorny Whip Flurry", rarity: "legendary", maxCount: 3, char: "joseph_p3", cost: 160, desc: "[MAX 3] Old Joseph [Z]: +0.45s Hermit Barrage duration & +35% whip damage.", apply: s => { s.barrageBonus += 0.45; s.barrageDmgMult += 0.35; } },
+  { id: "l_josp3_x", name: "LEGENDARY [X]: Clacker Storm", rarity: "legendary", maxCount: 3, char: "joseph_p3", cost: 160, desc: "[MAX 3] Old Joseph [X]: Throws +2 extra connected Clacker sets & +20% speed.", apply: s => { s.extraProj += 2; s.speedMult += 0.10; } },
+  { id: "l_josp3_c", name: "LEGENDARY [C]: Electric Bramble Snare", rarity: "legendary", maxCount: 3, char: "joseph_p3", cost: 160, desc: "[MAX 3] Old Joseph [C]: +40% Hamon Vine Snare reach & +0.9s longer root stun.", apply: s => { s.aoeScale += 0.40; s.tsBonus += 0.9; } },
+  { id: "l_josp3_v", name: "LEGENDARY [V]: Scarlet Whip Cleave", rarity: "legendary", maxCount: 3, char: "joseph_p3", cost: 160, desc: "[MAX 3] Old Joseph [V]: +40% Hermit Whip Slash reach & +1.0s longer Hamon stun.", apply: s => { s.aoeScale += 0.40; s.tsBonus += 1.0; } },
 
   // Jotaro Kujo
   { id: "l_jot_z", name: "LEGENDARY [Z]: ORA Platinum Rush", rarity: "legendary", maxCount: 3, char: "jotaro", cost: 160, desc: "[MAX 3] Jotaro [Z]: +0.45s ORA ORA Barrage duration & +35% punch damage.", apply: s => { s.barrageBonus += 0.45; s.barrageDmgMult += 0.35; } },
@@ -206,12 +223,12 @@ const UPGRADE_POOL = [
   { id: "uq_josuke_fortress", name: "UNIQUE [C]: Unbreakable Fortress", rarity: "unique", unique: true, char: "josuke", cost: 220, desc: "Josuke [C]: Heals +35 HP, builds a wider bastion, launches 14 piercing boulders, & +30% Skill Dmg!", apply: s => { s.uniques.josuke_fortress = true; s.skillDmgMult += 0.30; } },
   { id: "uq_josuke_requiem", name: "UNIQUE [V]: Restoration Requiem", rarity: "unique", unique: true, char: "josuke", cost: 220, desc: "Josuke [V]: Heals +55 HP, triggers double pink explosions (+40% Skill Dmg & +25% Healing)!", apply: s => { s.uniques.josuke_requiem = true; s.skillDmgMult += 0.40; s.healMult += 0.25; } },
 
-  { id: "uq_joseph_aja", name: "UNIQUE [X]: Red Stone of Aja", rarity: "unique", unique: true, char: "joseph", cost: 220, desc: "Joseph [X]: Fires twin piercing Aja solar lasers with Clackers (+35% Skill Dmg & +20% Crit)!", apply: s => { s.uniques.joseph_aja = true; s.skillDmgMult += 0.35; s.critChance += 0.20; } },
-  { id: "uq_joseph_secret", name: "UNIQUE [C]: Secret Joestar Tech", rarity: "unique", unique: true, char: "joseph", cost: 220, desc: "Joseph [C]: Massive electric web + 2.5s super-speed & invulnerability (+20% Speed & -20% CD)!", apply: s => { s.uniques.joseph_secret = true; s.speedMult += 0.20; s.cdrMult = Math.max(0.45, (s.cdrMult || 1) - 0.20); } },
+  { id: "uq_joseph_aja", name: "UNIQUE [X / R]: Red Stone of Aja — Solar Prism", rarity: "unique", unique: true, char: "joseph", cost: 220, desc: "Joseph [X/R]: Tommy Gun finishes with a 3-beam Aja Solar Laser Fan & Biplane fires an underbelly Solar Aja Beam (+25% Skill Dmg & +15% Crit)!", apply: s => { s.uniques.joseph_aja = true; s.skillDmgMult += 0.25; s.critChance += 0.15; } },
+  { id: "uq_joseph_secret", name: "UNIQUE [C / V / Z]: Secret Joestar Technique: NIGERUNDAYO!!", rarity: "unique", unique: true, char: "joseph", cost: 220, desc: "Joseph [C/V/Z]: Phasing sprint + Caltrop Sparks while spooling [C], [V] leaves an Explosive Taunt Decoy + 5 Clackers, & [Z] hurls free Sticky Grenades (+22% Speed, -20% CD, +20% Crit Dmg)!", apply: s => { s.uniques.joseph_secret = true; s.speedMult += 0.22; s.cdrMult = Math.max(0.45, (s.cdrMult || 1) - 0.20); s.critMult += 0.20; } },
+  { id: "uq_josp3_aja", name: "UNIQUE [X]: Red Stone of Aja", rarity: "unique", unique: true, char: "joseph_p3", cost: 220, desc: "Old Joseph [X]: Fires twin piercing Aja solar lasers with Clackers (+35% Skill Dmg & +20% Crit)!", apply: s => { s.uniques.joseph_aja = true; s.skillDmgMult += 0.35; s.critChance += 0.20; } },
 
-  { id: "uq_jonathan_blade", name: "UNIQUE [R]: Luck & Pluck Awakened", rarity: "unique", unique: true, char: "jonathan", cost: 220, desc: "Jonathan [R] & All Sword Moves: Awakens Luck & Pluck greatsword model, launches 5 giant Hamon swords on [R], & gives +35% damage + 30% wider hitbox to all sword attacks!", apply: s => { s.uniques.jonathan_blade = true; s.ultDmgMult += 0.45; s.ultChargeMult = (s.ultChargeMult || 1) + 0.25; } },
-  { id: "uq_jonathan_sun", name: "UNIQUE [X]: Scarlet Sun Inferno", rarity: "unique", unique: true, char: "jonathan", cost: 220, desc: "Jonathan [X] & M1: Swirling Flame Breathing 360\u2022 slash + ignites Luck & Pluck blade so M1s apply heavy Hamon Burn (+40% Skill & +60% Burn Dmg)!", apply: s => { s.uniques.jonathan_sun = true; s.skillDmgMult += 0.40; s.burnMult += 0.60; } },
-
+  { id: "uq_jonathan_juggernaut", name: "UNIQUE [X->C / Z / M1]: Scarlet Overdrive Juggernaut", rarity: "unique", unique: true, char: "jonathan", cost: 220, desc: "Jonathan [X] Grapple-Reels enemies in; using [C] right after [X] triggers 360° Scarlet Magma Eruption! Ignites fists & Pluck blade with Scarlet Flames!", apply: s => { s.uniques.jonathan_juggernaut = true; s.burnMult = (s.burnMult || 1) + 0.45; } },
+  { id: "uq_jonathan_swordmaster", name: "UNIQUE [R / V / X]: Heir of Luck & Pluck", rarity: "unique", unique: true, char: "jonathan", cost: 220, desc: "Jonathan [R] extends Sword Form to 20s (+35% dmg & +30% reach), summons Will A. Zeppeli to mirror Sword M1s & [X], & refunds 2.5s [R] CD on 3rd M1 / [X]!", apply: s => { s.uniques.jonathan_swordmaster = true; s.ultChargeMult = (s.ultChargeMult || 1) + 0.25; } },
   { id: "uq_dio1_king", name: "UNIQUE [C/R]: Vampire King", rarity: "unique", unique: true, char: "dio_p1", cost: 220, desc: "Dio Brando [C], [R], [Z] & M1: Blood Drain Grab after [C] Freeze, +45% faster/stronger [R] 360\u2022 Ray, & heavy lifesteal + crimson slash VFX on M1s & [Z] Barrage!", apply: s => { s.uniques.dio1_king = true; s.skillDmgMult += 0.35; s.ultDmgMult += 0.35; } },
   { id: "uq_dio1_zombiemaster", name: "UNIQUE [V/R]: Zombie Master", rarity: "unique", unique: true, char: "dio_p1", cost: 220, desc: "Dio Brando [V] & [R]: [V] spawns Fortified Zombie Knights; [R] summons Bruford charging from behind Dio to cleave enemies in front & fight alongside you!", apply: s => { s.uniques.dio1_zombiemaster = true; s.skillDmgMult += 0.35; s.healMult += 0.30; } },
 
@@ -420,7 +437,7 @@ function renderMenuSelectors() {
   const charBox = document.getElementById("menu-chars"); charBox.style.cssText = "display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding-right:4px;";
   charBox.innerHTML = "";
   Object.values(CHARACTERS).forEach(ch => {
-    const isSel = selectedChar.id === ch.id;
+    const isDis = (ch.id === "joseph_p3" || ch.id === "josuke"); const isSel = !isDis && selectedChar.id === ch.id;
     const col = ch.standColor || ch.accent || "#facc15";
     const cv = document.createElement("canvas");
     cv.width = 56; cv.height = 56;
@@ -443,8 +460,8 @@ function renderMenuSelectors() {
 
     const infoCol = el("div", { style: "flex:1;min-width:0;" }, [
       el("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:6px;" }, [
-        el("h3", { style: "margin:0;font-size:15px;color:#f8fafc;", text: ch.name }),
-        el("span", { style: "font-size:10px;font-weight:800;color:" + col + ";background:" + col + "22;border:1px solid " + col + "66;border-radius:5px;padding:1px 6px;", text: ch.standName })
+        el("h3", { style: "margin:0;font-size:15px;color:" + (isDis ? "#94a3b8;text-decoration:line-through;" : "#f8fafc;"), text: ch.name }),
+        el("span", { style: "font-size:10px;font-weight:800;color:" + col + ";background:" + col + "22;border:1px solid " + col + "66;border-radius:5px;padding:1px 6px;", text: ch.id === "josuke" ? "PART 4 UPDATE" : ch.standName })
       ]),
       el("div", { style: "font-size:11px;color:#94a3b8;margin:2px 0 6px 0;", text: ch.part }),
       el("div", { style: "display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:6px;" }, [
@@ -457,8 +474,8 @@ function renderMenuSelectors() {
 
     const card = el("div", {
       className: "select-item" + (isSel ? " active" : ""),
-      style: "display:flex;align-items:center;gap:12px;border-left:5px solid " + col + ";padding:7px 9px;transition:transform 0.14s,box-shadow 0.14s;" + (isSel ? "box-shadow:0 0 20px " + col + "66;transform:translateX(4px);" : ""),
-      onClick: () => { HFTFAudio.playSFX("buy"); selectedChar = ch; renderMenuSelectors(); }
+      style: "display:flex;align-items:center;gap:12px;border-left:5px solid " + col + ";padding:7px 9px;" + (isDis ? "opacity:0.48;cursor:not-allowed;filter:grayscale(0.6);" : "") + "transition:transform 0.14s,box-shadow 0.14s;" + (isSel ? "box-shadow:0 0 20px " + col + "66;transform:translateX(4px);" : ""),
+      onClick: () => { if(isDis) return; HFTFAudio.playSFX("buy"); selectedChar = ch; renderMenuSelectors(); }
     }, [cv, infoCol]);
 
     charBox.appendChild(card);
@@ -699,12 +716,12 @@ state.allies = [];
 }
 
 function getStageSpawnPoint(part, stage, w, h) { const pad = 48; if (part === 3 && stage === 2) { const side = Math.floor(Math.random() * 3); if (side === 0) return { x: pad, y: 140 + Math.random() * (h - 300) }; if (side === 1) return { x: w - pad, y: 140 + Math.random() * (h - 300) }; return { x: 90 + Math.random() * (w - 180), y: 125 }; } if (part === 3 && stage === 1) { return { x: w - 54, y: 140 + Math.random() * (h - 280) }; } if (part === 3 && stage === 2) { const end = Math.random() < 0.5; return { x: w * 0.34 + Math.random() * (w * 0.32), y: end ? 120 : h - 120 }; } if (part === 3 && stage === 3) { const side = Math.random() < 0.5; return { x: side ? 46 : w - 46, y: h * 0.50 + Math.random() * (h * 0.36) }; } if (part === 3 && stage === 4) { const side = Math.random() < 0.5; return { x: side ? 46 : w - 46, y: 175 + Math.random() * (h - 300) }; } if (part === 3 && stage === 5) { const side = Math.random() < 0.5; return { x: side ? 46 : w - 46, y: 245 + Math.random() * (h - 360) }; } if (part === 2 && stage === 3) { const pr = Math.min(w, h) * 0.34; const dir = Math.floor(Math.random() * 4); const jitter = (Math.random() - 0.5) * 26; if (dir === 0) return { x: w * 0.5 + jitter, y: 112 + Math.random() * Math.max(24, h * 0.5 - pr - 112) }; if (dir === 1) return { x: w * 0.5 + jitter, y: h - 112 - Math.random() * Math.max(24, h * 0.5 - pr - 112) }; if (dir === 2) return { x: 42 + Math.random() * Math.max(24, w * 0.5 - pr - 42), y: h * 0.5 + jitter }; return { x: w - 42 - Math.random() * Math.max(24, w * 0.5 - pr - 42), y: h * 0.5 + jitter }; } const edge = Math.floor(Math.random() * 4); if (edge === 0) return { x: pad, y: 140 + Math.random() * (h - 250) }; if (edge === 1) return { x: w - pad, y: 140 + Math.random() * (h - 250) }; if (edge === 2) return { x: 90 + Math.random() * (w - 180), y: 125 }; return { x: 90 + Math.random() * (w - 180), y: h - 115 }; }
-function spawnEnemy() { const effectivePart = state.debugBgPart ? state.debugBgPart : (state.isMarathon ? (state.wave > 40 ? 3 : state.wave > 20 ? 2 : 1) : (selectedArc ? selectedArc.id : 1)); const roll = Math.random(); const isSniper = roll < (state.isMarathon && state.wave > 20 ? 0.34 : 0.30); const archetype = isSniper ? "sniper" : (roll < 0.58 ? "brawler" : roll < 0.82 ? "rusher" : "heavy"); const factionMap = { 1: { brawler: (Math.random() < 0.5 ? "p1_ripper" : "p1_thug"), rusher: (Math.random() < 0.45 ? "p1_noble" : "p1_pack_zombie"), heavy: (Math.random() < 0.45 ? "p1_exec" : (Math.random() < 0.5 ? "p1_gargoyle" : "p1_knight")), sniper: (Math.random() < 0.34 ? "p1_ogre_sniper" : (Math.random() < 0.5 ? "p1_sniper" : "p1_vamp_sniper")) }, 2: { brawler: "p2_cyborg", rusher: "p2_vampire", heavy: "p2_construct", sniper: "p2_sniper" }, 3: { brawler: "p3_assassin", rusher: "p3_stand_rush", heavy: "p3_enforcer", sniper: "p3_sniper" } }; const faction = effectivePart === 1 ? pickPart1StageFaction(state.debugBgStage || ((((state.wave - 1) % 20) + 1) >= 20 ? 5 : (((state.wave - 1) % 20) + 1) >= 16 ? 4 : (((state.wave - 1) % 20) + 1) >= 11 ? 3 : (((state.wave - 1) % 20) + 1) >= 6 ? 2 : 1), archetype) : (factionMap[effectivePart] || factionMap[1])[archetype]; const localW = ((state.wave - 1) % 20) + 1; const curStage = state.debugBgStage || ((((state.wave - 1) % 20) + 1) >= 20 ? 5 : (((state.wave - 1) % 20) + 1) >= 16 ? 4 : (((state.wave - 1) % 20) + 1) >= 11 ? 3 : (((state.wave - 1) % 20) + 1) >= 6 ? 2 : 1); const spPt = (effectivePart === 2 && curStage === 5) ? { x: canvas.width * 0.5 + Math.cos(roll * 62.8) * canvas.width * (archetype === "sniper" ? 0.415 : 0.31), y: canvas.height * 0.5 + Math.sin(roll * 62.8) * canvas.height * (archetype === "sniper" ? 0.335 : 0.23) } : getStageSpawnPoint(effectivePart, curStage, canvas.width, canvas.height); let x = spPt.x, y = spPt.y; const sagaPartMult = !state.isMarathon ? 1 : (state.wave > 40 ? 2.6 : state.wave > 20 ? 1.65 : 1); const scale = (1 + (state.wave - 1) * (state.isMarathon ? 0.34 : 0.28)) * sagaPartMult; const dmgScale = (1 + (state.wave - 1) * 0.28) * (state.isMarathon && state.wave > 20 ? (state.wave > 40 ? 1.75 : 1.35) : 1); const partColors = ["#7f1d1d", "#9a3412", "#312e81"]; const baseHp = archetype === "heavy" ? 175 : archetype === "rusher" ? 105 : archetype === "sniper" ? 90 : 125; const baseSpd = archetype === "rusher" ? 215 : archetype === "heavy" ? 132 : archetype === "sniper" ? 168 : 176; const baseRad = archetype === "heavy" ? 21 : archetype === "sniper" ? 16 : 18; const initOrbit = Math.atan2(y - canvas.height * 0.5, x - canvas.width * 0.5); state.enemies.push({ x, y, r: baseRad, hp: Math.round(baseHp * scale), maxHp: Math.round(baseHp * scale), dmg: Math.round((isSniper ? 20 : archetype === "heavy" ? 29 : 23) * dmgScale), speed: baseSpd * (state.isMarathon && state.wave > 20 ? 1.15 : 1), type: isSniper ? "sniper" : "grunt", archetype, faction, partId: effectivePart, color: partColors[effectivePart - 1] || "#7f1d1d", attackCd: (1.0 + Math.random() * 0.6) * (state.isMarathon && state.wave > 30 ? 0.8 : 1), stun: 0, burnTimer: 0, burnDmg: 0, vx: 0, vy: 0, patrolDir: Math.random() < 0.5 ? 1 : -1, orbitAngle: initOrbit, orbitDir: Math.random() < 0.5 ? 1 : -1, strafeTimer: 0, strafeDir: 1, animPhase: Math.random() * 6.28 }); state.waveSpawnedFoes++; }
+function spawnEnemy() { const effectivePart = state.debugBgPart ? state.debugBgPart : (state.isMarathon ? (state.wave > 40 ? 3 : state.wave > 20 ? 2 : 1) : (selectedArc ? selectedArc.id : 1)); const roll = Math.random(); const isSniper = roll < (state.isMarathon && state.wave > 20 ? 0.17 : 0.14); const archetype = isSniper ? "sniper" : (roll < 0.58 ? "brawler" : roll < 0.82 ? "rusher" : "heavy"); const factionMap = { 1: { brawler: (Math.random() < 0.5 ? "p1_ripper" : "p1_thug"), rusher: (Math.random() < 0.45 ? "p1_noble" : "p1_pack_zombie"), heavy: (Math.random() < 0.45 ? "p1_exec" : (Math.random() < 0.5 ? "p1_gargoyle" : "p1_knight")), sniper: (Math.random() < 0.34 ? "p1_ogre_sniper" : (Math.random() < 0.5 ? "p1_sniper" : "p1_vamp_sniper")) }, 2: { brawler: "p2_cyborg", rusher: "p2_vampire", heavy: "p2_construct", sniper: "p2_sniper" }, 3: { brawler: "p3_assassin", rusher: "p3_stand_rush", heavy: "p3_enforcer", sniper: "p3_sniper" } }; const faction = effectivePart === 1 ? pickPart1StageFaction(state.debugBgStage || ((((state.wave - 1) % 20) + 1) >= 20 ? 5 : (((state.wave - 1) % 20) + 1) >= 16 ? 4 : (((state.wave - 1) % 20) + 1) >= 11 ? 3 : (((state.wave - 1) % 20) + 1) >= 6 ? 2 : 1), archetype) : (factionMap[effectivePart] || factionMap[1])[archetype]; const localW = ((state.wave - 1) % 20) + 1; const curStage = state.debugBgStage || ((((state.wave - 1) % 20) + 1) >= 20 ? 5 : (((state.wave - 1) % 20) + 1) >= 16 ? 4 : (((state.wave - 1) % 20) + 1) >= 11 ? 3 : (((state.wave - 1) % 20) + 1) >= 6 ? 2 : 1); const spPt = (effectivePart === 2 && curStage === 5) ? { x: canvas.width * 0.5 + Math.cos(roll * 62.8) * canvas.width * (archetype === "sniper" ? 0.415 : 0.31), y: canvas.height * 0.5 + Math.sin(roll * 62.8) * canvas.height * (archetype === "sniper" ? 0.335 : 0.23) } : getStageSpawnPoint(effectivePart, curStage, canvas.width, canvas.height); let x = spPt.x, y = spPt.y; const sagaPartMult = !state.isMarathon ? 1 : (state.wave > 40 ? 2.6 : state.wave > 20 ? 1.65 : 1); const scale = (1 + (state.wave - 1) * (state.isMarathon ? 0.14 : 0.11)) * sagaPartMult; const dmgScale = (1 + (state.wave - 1) * 0.09) * (state.isMarathon && state.wave > 20 ? (state.wave > 40 ? 1.45 : 1.2) : 1); const partColors = ["#7f1d1d", "#9a3412", "#312e81"]; const baseHp = archetype === "heavy" ? 120 : archetype === "rusher" ? 72 : archetype === "sniper" ? 58 : 84; const baseSpd = archetype === "rusher" ? 215 : archetype === "heavy" ? 132 : archetype === "sniper" ? 168 : 176; const baseRad = archetype === "heavy" ? 21 : archetype === "sniper" ? 16 : 18; const initOrbit = Math.atan2(y - canvas.height * 0.5, x - canvas.width * 0.5); state.enemies.push({ x, y, r: baseRad, hp: Math.round(baseHp * scale), maxHp: Math.round(baseHp * scale), dmg: Math.round((isSniper ? 12 : archetype === "heavy" ? 19 : 15) * dmgScale), speed: baseSpd * (state.isMarathon && state.wave > 20 ? 1.15 : 1), type: isSniper ? "sniper" : "grunt", archetype, faction, partId: effectivePart, color: partColors[effectivePart - 1] || "#7f1d1d", attackCd: (isSniper ? (1.75 + Math.random() * 0.7) : (1.15 + Math.random() * 0.6)) * (state.isMarathon && state.wave > 30 ? 0.8 : 1), stun: 0, burnTimer: 0, burnDmg: 0, vx: 0, vy: 0, patrolDir: Math.random() < 0.5 ? 1 : -1, orbitAngle: initOrbit, orbitDir: Math.random() < 0.5 ? 1 : -1, strafeTimer: 0, strafeDir: 1, animPhase: Math.random() * 6.28 }); state.waveSpawnedFoes++; }
 
 function spawnBoss(b) {
   // Super-hard Boss multipliers for Full Saga Mode (Part 2 = 2.2x HP / 1.45x DMG, Part 3 = 3.8x HP / 1.9x DMG)
-  const hpMult = !state.isMarathon ? 1 : (selectedArc.id === 3 ? 3.8 : selectedArc.id === 2 ? 2.2 : 1.15);
-  const dmgMult = !state.isMarathon ? 1 : (selectedArc.id === 3 ? 1.9 : selectedArc.id === 2 ? 1.45 : 1.1);
+  const hpMult = 1.35 * (!state.isMarathon ? 1 : (selectedArc.id === 3 ? 3.8 : selectedArc.id === 2 ? 2.2 : 1.15));
+  const dmgMult = 1.2 * (!state.isMarathon ? 1 : (selectedArc.id === 3 ? 1.9 : selectedArc.id === 2 ? 1.45 : 1.1));
   const spdMult = !state.isMarathon ? 1 : (selectedArc.id === 3 ? 1.18 : selectedArc.id === 2 ? 1.1 : 1);
 
   state.enemies.push({
@@ -789,18 +806,18 @@ function performPrimaryAttack() { if (state.player && state.player.barrageTimer 
   HFTFAudio.playSFX(isThird ? "m1_heavy" : "m1", selectedChar.id);
   p.attackCd = isThird ? 0.52 : 0.23;
 
-  const range = selectedChar.id === "jonathan" ? ((state.stats.uniques && state.stats.uniques.jonathan_blade) ? 146 : 112) : selectedChar.id === "joseph" ? 118 : 90;
+  const _jSword = (selectedChar.id === "jonathan" && typeof isJonathanSwordActive === "function" && isJonathanSwordActive()); const range = selectedChar.id === "jonathan" ? (_jSword ? ((state.stats.uniques && state.stats.uniques.jonathan_swordmaster) ? 146 : 116) : 92) : selectedChar.id === "joseph" ? 118 : 90;
   const coneWidth = selectedChar.id === "jonathan" ? 1.45 : 1.15;
   const { dmg, crit } = calcDamage(selectedChar.baseDmg * (isThird ? 1.6 : 1.0));
 
-  if (selectedChar.id === "joseph") {
+  if (selectedChar.id === "joseph_p3") {
     state.effects.push({ type: "vine_whip", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? -1 : 1, r: range, heavy: isThird, color: "#e879f9", life: 0.24, maxLife: 0.24 });
   } else if (selectedChar.id === "kars") {
     state.effects.push({ type: "light_blade", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? -1 : 1, r: range, heavy: isThird, color: "#cbd5e1", life: 0.24, maxLife: 0.24 });
   } else if (selectedChar.id === "jonathan" && state.stats.uniques && state.stats.uniques.jonathan_sun) { state.effects.push({ type: "flame_breathing_m1", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.18, heavy: isThird, life: 0.25, maxLife: 0.25 }); } else if (selectedChar.id === "jonathan") { state.effects.push({ type: (typeof isThird !== "undefined" && isThird) ? "sun_ripple_thrust" : "sun_ripple_slash", x: p.x, y: p.y, angle: (typeof lockedAngle !== "undefined" ? lockedAngle : p.angle), dir: (p.comboStep === 1 ? -1 : 1), r: (typeof r !== "undefined" ? r : range * 1.15), life: 0.28, maxLife: 0.28 });
     state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? -1 : 1, r: range, heavy: isThird, color: "#fbbf24", life: 0.22, maxLife: 0.22 });
   } else {
-    const isFistFighter = (selectedChar.id === "jotaro" || selectedChar.id === "dio" || selectedChar.id === "josuke" || selectedChar.id === "dio_p1"); const m1Side = (p.comboStep === 1) ? -1 : 1; const standFwd = selectedChar.id === "dio_p1" ? 36 : 62; const perpA = p.angle + Math.PI / 2; const vfxX = isFistFighter ? (p.x + Math.cos(p.angle) * standFwd + Math.cos(perpA) * (m1Side * 18)) : p.x; const vfxY = isFistFighter ? (p.y + Math.sin(p.angle) * standFwd + Math.sin(perpA) * (m1Side * 18)) : p.y; state.effects.push({ type: isFistFighter ? "stand_m1_strike" : "stand_punch", x: vfxX, y: vfxY, angle: p.angle, dir: m1Side, r: isFistFighter ? (isThird ? 62 : 44) : range, heavy: isThird, color: selectedChar.standColor, life: isThird ? 0.28 : 0.22, maxLife: isThird ? 0.28 : 0.22 }); if (selectedChar.id === "jonathan" && state.stats.uniques && state.stats.uniques.jonathan_blade) { state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.22, heavy: true, color: "#facc15", life: 0.24, maxLife: 0.24 }); state.effects.push({ type: "ring", x: p.x + Math.cos(p.angle) * (range * 0.7), y: p.y + Math.sin(p.angle) * (range * 0.7), r: 44, color: "#fde047", life: 0.20, maxLife: 0.20 }); } if (selectedChar.id === "jotaro") { state.effects.push({ type: "sp_mach_ring", x: vfxX + Math.cos(p.angle) * 14, y: vfxY + Math.sin(p.angle) * 14, angle: p.angle, r: isThird ? 42 : 26, color: isThird ? "#facc15" : "#a855f7", life: 0.20, maxLife: 0.20 }); }
+    const isFistFighter = (selectedChar.id === "jotaro" || selectedChar.id === "dio" || selectedChar.id === "josuke" || selectedChar.id === "dio_p1" || (selectedChar.id === "jonathan" && !_jSword)); const m1Side = (p.comboStep === 1) ? -1 : 1; const standFwd = selectedChar.id === "dio_p1" ? 36 : 62; const perpA = p.angle + Math.PI / 2; const vfxX = isFistFighter ? (p.x + Math.cos(p.angle) * standFwd + Math.cos(perpA) * (m1Side * 18)) : p.x; const vfxY = isFistFighter ? (p.y + Math.sin(p.angle) * standFwd + Math.sin(perpA) * (m1Side * 18)) : p.y; state.effects.push({ type: isFistFighter ? "stand_m1_strike" : "stand_punch", x: vfxX, y: vfxY, angle: p.angle, dir: m1Side, r: isFistFighter ? (isThird ? 62 : 44) : range, heavy: isThird, color: selectedChar.standColor, life: isThird ? 0.28 : 0.22, maxLife: isThird ? 0.28 : 0.22 }); if (_jSword) { state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.22, heavy: true, color: "#facc15", life: 0.24, maxLife: 0.24 }); state.effects.push({ type: "ring", x: p.x + Math.cos(p.angle) * (range * 0.7), y: p.y + Math.sin(p.angle) * (range * 0.7), r: 44, color: "#fde047", life: 0.20, maxLife: 0.20 }); } if (selectedChar.id === "jotaro") { state.effects.push({ type: "sp_mach_ring", x: vfxX + Math.cos(p.angle) * 14, y: vfxY + Math.sin(p.angle) * 14, angle: p.angle, r: isThird ? 42 : 26, color: isThird ? "#facc15" : "#a855f7", life: 0.20, maxLife: 0.20 }); }
   }
 
   state.enemies.forEach(en => { if (typeof dt !== "undefined" && state.player && state.player.brufordSnaredBy === en) return;
@@ -808,7 +825,7 @@ function performPrimaryAttack() { if (state.player && state.player.barrageTimer 
     const dist = Math.hypot(dx, dy);
     const diff = Math.atan2(Math.sin(Math.atan2(dy, dx) - p.angle), Math.cos(Math.atan2(dy, dx) - p.angle));
     if (dist <= range + en.r && Math.abs(diff) <= coneWidth) {
-      const _jBladeMult = (selectedChar.id === "jonathan" && state.stats.uniques && state.stats.uniques.jonathan_blade) ? 1.35 : 1; damageEnemy(en, Math.round(dmg * _jBladeMult), crit, isThird ? 820 : 95, p.angle);
+      const _jBladeMult = (_jSword && state.stats.uniques && state.stats.uniques.jonathan_swordmaster) ? 1.35 : (_jSword ? 1.18 : 1); damageEnemy(en, Math.round(dmg * _jBladeMult), crit, isThird ? 820 : 95, p.angle);
       if (selectedChar.id === "dio_p1") { const vKing = !!(state.stats.uniques && state.stats.uniques.dio1_king); healPlayer(Math.max(1, Math.round(dmg * (vKing ? 0.20 : 0.08)))); } if (selectedChar.id === "jonathan" && state.stats.uniques && state.stats.uniques.jonathan_sun) { en.burnTimer = Math.max(en.burnTimer || 0, 3.2); en.burnDmg = Math.max(en.burnDmg || 0, Math.round(dmg * 0.48 * (state.stats.burnMult || 1))); state.effects.push({ type: "flame_breathing_hit", x: en.x, y: en.y, angle: p.angle, r: isThird ? 58 : 42, life: 0.26, maxLife: 0.26 }); }
       if (isThird && en.superArmor <= 0) { en.stun = Math.max(en.stun, 0.55); state.shake = 9; }
     }
@@ -841,9 +858,9 @@ function useSkill(key) { if (state.player && state.player.talonPinTimer > 0) ret
     return;
   }
 
-  if (key === "R") {
+  if (selectedChar && selectedChar.id === "jonathan" && (key === "X" || key === "C" || key === "V") && typeof handleJonathanSkill === "function") { if (handleJonathanSkill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "joseph" && (key === "X" || key === "C" || key === "V") && typeof handleJosephP2Skill === "function") { if (handleJosephP2Skill(key, sk, p, p.angle)) return; } if (key === "R") {
     if (p.ult < 100) return;
-    p.ult = 0;
+    p.ult = 0; if (selectedChar && selectedChar.id === "jonathan" && typeof activateJonathanPluckUlt === "function") { activateJonathanPluckUlt(p); return; } if (selectedChar && selectedChar.id === "joseph" && typeof activateJosephBiplaneUlt === "function") { activateJosephBiplaneUlt(p); return; }
     p.ultLock = 1.6;
     p.invuln = 1.5; p.standExtend = 1.5; state.shake = 15;
     const { dmg, crit } = calcDamage(sk.dmg, false, true);
@@ -1566,9 +1583,13 @@ function update(dt) {
   p.angle = Math.atan2(mouse.y - p.y, mouse.x - p.x);
   if (typeof tuneTrafficVehicles === 'function') tuneTrafficVehicles(dt);
   if (state.player && Math.max(state.player.barrageTimer||0, state.player.barrage||0, state.player.oraTimer||0) <= 0.05) state.player._barrageHold = false;
+  if (typeof stepJonathanMoves === 'function') stepJonathanMoves(dt);
+  if (typeof stepJosephP2 === 'function') stepJosephP2(dt);
   if (typeof applyUniversalThirdM1Knockback === 'function') applyUniversalThirdM1Knockback(dt);
   if (typeof tuneTrafficVehicles === 'function') tuneTrafficVehicles(dt);
   if (state.player && Math.max(state.player.barrageTimer||0, state.player.barrage||0, state.player.oraTimer||0) <= 0.05) state.player._barrageHold = false;
+  if (typeof stepJonathanMoves === 'function') stepJonathanMoves(dt);
+  if (typeof stepJosephP2 === 'function') stepJosephP2(dt);
   if (typeof applyUniversalThirdM1Knockback === 'function') applyUniversalThirdM1Knockback(dt); if (Math.hypot(p.kbVx || 0, p.kbVy || 0) > 18) { p.x += p.kbVx * dt; p.y += p.kbVy * dt; p.kbVx *= Math.pow(0.045, dt); p.kbVy *= Math.pow(0.045, dt); if (typeof applyStageBoundaries === "function") applyStageBoundaries(p, false); if (typeof spawnDashTrailVfx === "function") spawnDashTrailVfx(p); } else { p.kbVx = 0; p.kbVy = 0; }
 
   if (p.windupTask) {
@@ -3862,7 +3883,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
     drawTheWorldStand(ctx, sx - Math.cos(angle) * 14, sy - Math.sin(angle) * 14, angle, barraging, standExtend, pulse, 1.0);
   } else if (charId === "jotaro") { drawStarPlatinumStand(ctx, sx, sy, angle, barraging, standExtend, pulse, 1.0); } else if (charId === "josuke") { drawCrazyDiamondStand(ctx, sx, sy, angle, barraging, standExtend, pulse, 1.0); }
 
-  else if (charId === "joseph") {
+  else if (charId === "joseph_p3") {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
@@ -3903,7 +3924,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
   const hairCol = (charId === "dio" || charId === "dio_p1") ? "#fde047" : charId === "kars" ? "#3b0764" : charId === "joseph" ? "#451a03" : charId === "jonathan" ? "#1e3a8a" : "#090d16";
   const accentCol = charId === "josuke" ? "#ec4899" : charId === "dio" ? "#16a34a" : charId === "dio_p1" ? "#ef4444" : charId === "kars" ? "#facc15" : "#facc15";
 
-  if (charId === "dio") { drawPart3DioModel(ctx, standExtend, barraging, false); } else if (charId === "jotaro") { drawJotaroModel(ctx, standExtend, barraging); } else if (charId === "josuke") { drawJosukeModel(ctx, standExtend, barraging); } else if (charId === "dio_p1") { const isGrabbing = !!(state.player && state.player.dioBloodDrainGrab); const _m1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); const lPunch = isGrabbing ? 16 : _m1.l, rPunch = isGrabbing ? 16 : _m1.r; drawDioBrandoModel(ctx, lPunch, rPunch, barraging, standExtend); } else if (charId === "kars") { const mProg = (standExtend > 0 && !barraging) ? (1 - Math.max(0, Math.min(1, standExtend / 0.30))) : 0; const kSide = (state.player && state.player.comboStep ? (state.player.comboStep % 2 === 0 ? 1 : -1) : 1); const isApexBeam = !!(state.player && state.player.apexBeamTimer > 0); const hasAjaMask = !!(state.player && state.player.ajaMaskTimer > 0); drawDetailedKarsModel(ctx, (state.player && state.player.wingTimer > 0) || barraging, isApexBeam || mProg > 0.01 || barraging, isApexBeam ? -3 : (barraging ? -2 : mProg), 1.0, true, kSide, hasAjaMask);
+  if (charId === "joseph" && typeof drawPart2JosephModel === "function") { const _jm1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); drawPart2JosephModel(ctx, _jm1.l, _jm1.r, barraging, standExtend); } else if (charId === "dio") { drawPart3DioModel(ctx, standExtend, barraging, false); } else if (charId === "jotaro") { drawJotaroModel(ctx, standExtend, barraging); } else if (charId === "josuke") { drawJosukeModel(ctx, standExtend, barraging); } else if (charId === "dio_p1") { const isGrabbing = !!(state.player && state.player.dioBloodDrainGrab); const _m1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); const lPunch = isGrabbing ? 16 : _m1.l, rPunch = isGrabbing ? 16 : _m1.r; drawDioBrandoModel(ctx, lPunch, rPunch, barraging, standExtend); } else if (charId === "kars") { const mProg = (standExtend > 0 && !barraging) ? (1 - Math.max(0, Math.min(1, standExtend / 0.30))) : 0; const kSide = (state.player && state.player.comboStep ? (state.player.comboStep % 2 === 0 ? 1 : -1) : 1); const isApexBeam = !!(state.player && state.player.apexBeamTimer > 0); const hasAjaMask = !!(state.player && state.player.ajaMaskTimer > 0); drawDetailedKarsModel(ctx, (state.player && state.player.wingTimer > 0) || barraging, isApexBeam || mProg > 0.01 || barraging, isApexBeam ? -3 : (barraging ? -2 : mProg), 1.0, true, kSide, hasAjaMask);
   } else {
     // Flowing Capes, Coats & Scarves Behind User
     if (charId === "jotaro") {
@@ -3912,7 +3933,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
     } else if (charId === "dio_p1") {
       ctx.fillStyle = "#991b1b";
       ctx.beginPath(); ctx.moveTo(-4, -16); ctx.quadraticCurveTo(-24, -22, -32, -12); ctx.lineTo(-28, 0); ctx.lineTo(-32, 12); ctx.quadraticCurveTo(-24, 22, -4, 16); ctx.closePath(); ctx.fill();
-    } else if (charId === "joseph") {
+    } else if (charId === "joseph_p3") {
       ctx.strokeStyle = "#06b6d4"; ctx.lineWidth = 4.5;
       ctx.beginPath(); ctx.moveTo(-4, -8); ctx.quadraticCurveTo(-20, -18, -30, -10); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-4, 8); ctx.quadraticCurveTo(-20, 18, -30, 10); ctx.stroke();
@@ -3921,7 +3942,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
     // Left & Right Arms (Animated M1 Punches & Barrage Flurry for Weaponless Fighters like Dio Brando!)
     const isWeaponless = (charId === "dio_p1");
     const isStandUser = (charId === "jotaro" || charId === "dio" || charId === "josuke");
-    const _cStep = state.player ? (state.player.comboStep || 1) : 1; const _extProg = standExtend > 0 ? Math.sin(Math.min(1, standExtend / 0.30) * Math.PI) : 0; const lPunch = (isWeaponless && barraging) ? (12 + pulse * 14) : (isWeaponless && standExtend > 0) ? (_cStep === 1 ? (5 + _extProg * 24) : _cStep === 3 ? (5 + _extProg * 18) : 2) : (isStandUser && standExtend > 0) ? 10 : 5; const rPunch = (isWeaponless && barraging) ? (12 - pulse * 14) : (isWeaponless && standExtend > 0) ? (_cStep === 2 ? (5 + _extProg * 24) : _cStep === 3 ? (5 + _extProg * 26) : 2) : (charId === "jonathan" || charId === "joseph") ? 9 : (isStandUser && standExtend > 0) ? 10 : 5;
+    const _jSwordOn = (charId === "jonathan" && typeof isJonathanSwordActive === "function" && isJonathanSwordActive()); const _isBoxer = isWeaponless || (charId === "jonathan" && !_jSwordOn) || charId === "joseph"; const _cStep = state.player ? (state.player.comboStep || 1) : 1; const _extProg = standExtend > 0 ? Math.sin(Math.min(1, standExtend / 0.30) * Math.PI) : 0; const lPunch = (_isBoxer && barraging) ? (12 + pulse * 14) : (_isBoxer && standExtend > 0) ? (_cStep === 1 ? (5 + _extProg * 24) : _cStep === 3 ? (5 + _extProg * 18) : 2) : (isStandUser && standExtend > 0) ? 10 : 5; const rPunch = (_isBoxer && barraging) ? (12 - pulse * 14) : (_isBoxer && standExtend > 0) ? (_cStep === 2 ? (5 + _extProg * 24) : _cStep === 3 ? (5 + _extProg * 26) : 2) : (charId === "jonathan" || charId === "joseph") ? 9 : (isStandUser && standExtend > 0) ? 10 : 5;
     const fistCol = charId === "dio_p1" ? "#fca5a5" : (charId === "jotaro" || charId === "josuke") ? "#e2e8f0" : "#fed7aa";
 
     // Left Arm + Fist
@@ -3931,7 +3952,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
     ctx.beginPath(); ctx.arc(6 + lPunch, -20.2, (isWeaponless && (barraging || standExtend > 0)) ? 5.5 : 4.5, 0, Math.PI * 2); ctx.fill();
 
     // Right Arm + Fist (Full-Arc Kars-Style Sword Swing for Jonathan)
-    if (charId === "jonathan" && (standExtend > 0 || barraging)) { const _step = state.player ? (state.player.comboStep || 1) : 1; const _pr = barraging ? (0.5 + pulse * 0.5) : Math.max(0, Math.min(1, 1 - standExtend / (_step === 3 ? 0.52 : 0.23))); let armA = 0, bladeA = 0, thrustFwd = 0, arcStart = 0, arcEnd = 0, ccw = false; if (barraging) { const tPulse = Math.sin(performance.now() * 0.065); armA = tPulse * 0.16; bladeA = -armA * 0.7; thrustFwd = 14 + Math.abs(tPulse) * 20; } else if (_step === 1) { const s1 = _pr < 0.32 ? (_pr / 0.32) * -1.15 : (-1.15 + ((_pr - 0.32) / 0.68) * 2.45); armA = s1 * 0.75; bladeA = s1 * 0.65; arcStart = -1.15; arcEnd = s1; ccw = false; } else if (_step === 2) { const s2 = _pr < 0.30 ? (1.30 + (_pr / 0.30) * 0.55) : (1.85 - ((_pr - 0.30) / 0.70) * 3.15); armA = s2 * 0.75; bladeA = s2 * 0.65; arcStart = 1.85; arcEnd = s2; ccw = true; } else { const s3 = _pr < 0.28 ? -(_pr / 0.28) * 8 : (-8 + Math.sin(Math.min(1, (_pr - 0.28) / 0.72) * Math.PI) * 34); armA = -0.38 * (1 - _pr * 0.6); bladeA = -armA * 0.85; thrustFwd = s3; } ctx.save(); ctx.translate(2 + thrustFwd * 0.45, 18 - (thrustFwd > 0 ? thrustFwd * 0.25 : 0)); ctx.rotate(armA); drawJonathanStyledArm(ctx, -2, 0, 17 + thrustFwd * 0.55); ctx.translate(16 + thrustFwd * 0.55, 0); ctx.rotate(bladeA); ctx.fillStyle = "#78350f"; ctx.fillRect(-6, -2, 7, 4); const isFlame = !!(state.stats && state.stats.uniques && state.stats.uniques.jonathan_sun); const isAwk = !!(state.stats && state.stats.uniques && state.stats.uniques.jonathan_blade); ctx.fillStyle = isAwk ? "#facc15" : "#f59e0b"; ctx.strokeStyle = "#78350f"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.roundRect(1, isAwk ? -9.5 : -6.5, isAwk ? 5.5 : 4.5, isAwk ? 19 : 13, 2); ctx.fill(); if (isAwk) ctx.stroke(); const bLen = isAwk ? 54 : 44, bTip = isAwk ? 62 : 50, bHalfW = isAwk ? 3.8 : 2.6; ctx.fillStyle = isFlame ? "#fb923c" : isAwk ? "#fef08a" : "#fef9c3"; ctx.shadowColor = isFlame ? "#f97316" : isAwk ? "#facc15" : "#f59e0b"; ctx.shadowBlur = isAwk ? 26 : 20; ctx.beginPath(); ctx.moveTo(5.5, -bHalfW); ctx.lineTo(bLen, -bHalfW); ctx.lineTo(bTip, 0); ctx.lineTo(bLen, bHalfW); ctx.lineTo(5.5, bHalfW); ctx.closePath(); ctx.fill(); if (isAwk) { ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.4; ctx.stroke(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(bLen - 2, 0); ctx.stroke(); } if (_step !== 3 && !barraging) { ctx.strokeStyle = isFlame ? "rgba(249,115,22,0.55)" : "rgba(253,224,71,0.50)"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(-16, 0, 56, arcStart * 0.85, arcEnd * 0.85, ccw); ctx.stroke(); } else if (thrustFwd > 6 || barraging) { ctx.strokeStyle = isFlame ? "#f97316" : "#fde047"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(52, 0); ctx.lineTo(52 + thrustFwd * 0.9, 0); ctx.stroke(); } ctx.restore(); } else {
+    if (_jSwordOn && (standExtend > 0 || barraging)) { const _step = state.player ? (state.player.comboStep || 1) : 1; const _pr = barraging ? (0.5 + pulse * 0.5) : Math.max(0, Math.min(1, 1 - standExtend / (_step === 3 ? 0.52 : 0.23))); let armA = 0, bladeA = 0, thrustFwd = 0, arcStart = 0, arcEnd = 0, ccw = false; if (barraging) { const tPulse = Math.sin(performance.now() * 0.065); armA = tPulse * 0.16; bladeA = -armA * 0.7; thrustFwd = 14 + Math.abs(tPulse) * 20; } else if (_step === 1) { const s1 = _pr < 0.32 ? (_pr / 0.32) * -1.15 : (-1.15 + ((_pr - 0.32) / 0.68) * 2.45); armA = s1 * 0.75; bladeA = s1 * 0.65; arcStart = -1.15; arcEnd = s1; ccw = false; } else if (_step === 2) { const s2 = _pr < 0.30 ? (1.30 + (_pr / 0.30) * 0.55) : (1.85 - ((_pr - 0.30) / 0.70) * 3.15); armA = s2 * 0.75; bladeA = s2 * 0.65; arcStart = 1.85; arcEnd = s2; ccw = true; } else { const s3 = _pr < 0.28 ? -(_pr / 0.28) * 8 : (-8 + Math.sin(Math.min(1, (_pr - 0.28) / 0.72) * Math.PI) * 34); armA = -0.38 * (1 - _pr * 0.6); bladeA = -armA * 0.85; thrustFwd = s3; } ctx.save(); ctx.translate(2 + thrustFwd * 0.45, 18 - (thrustFwd > 0 ? thrustFwd * 0.25 : 0)); ctx.rotate(armA); drawJonathanStyledArm(ctx, -2, 0, 17 + thrustFwd * 0.55); ctx.translate(16 + thrustFwd * 0.55, 0); ctx.rotate(bladeA); ctx.fillStyle = "#78350f"; ctx.fillRect(-6, -2, 7, 4); const isFlame = !!(state.stats && state.stats.uniques && state.stats.uniques.jonathan_sun); const isAwk = !!(state.stats && state.stats.uniques && state.stats.uniques.jonathan_blade); ctx.fillStyle = isAwk ? "#facc15" : "#f59e0b"; ctx.strokeStyle = "#78350f"; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.roundRect(1, isAwk ? -9.5 : -6.5, isAwk ? 5.5 : 4.5, isAwk ? 19 : 13, 2); ctx.fill(); if (isAwk) ctx.stroke(); const bLen = isAwk ? 54 : 44, bTip = isAwk ? 62 : 50, bHalfW = isAwk ? 3.8 : 2.6; ctx.fillStyle = isFlame ? "#fb923c" : isAwk ? "#fef08a" : "#fef9c3"; ctx.shadowColor = isFlame ? "#f97316" : isAwk ? "#facc15" : "#f59e0b"; ctx.shadowBlur = isAwk ? 26 : 20; ctx.beginPath(); ctx.moveTo(5.5, -bHalfW); ctx.lineTo(bLen, -bHalfW); ctx.lineTo(bTip, 0); ctx.lineTo(bLen, bHalfW); ctx.lineTo(5.5, bHalfW); ctx.closePath(); ctx.fill(); if (isAwk) { ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.4; ctx.stroke(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(bLen - 2, 0); ctx.stroke(); } if (_step !== 3 && !barraging) { ctx.strokeStyle = isFlame ? "rgba(249,115,22,0.55)" : "rgba(253,224,71,0.50)"; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(-16, 0, 56, arcStart * 0.85, arcEnd * 0.85, ccw); ctx.stroke(); } else if (thrustFwd > 6 || barraging) { ctx.strokeStyle = isFlame ? "#f97316" : "#fde047"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(52, 0); ctx.lineTo(52 + thrustFwd * 0.9, 0); ctx.stroke(); } ctx.restore(); } else {
     ctx.fillStyle = coatCol;
     ctx.beginPath(); ctx.roundRect(-4, 16.5, 10 + rPunch, 7.5, 4); ctx.fill();
     ctx.fillStyle = fistCol;
@@ -3960,7 +3981,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
       ctx.beginPath(); ctx.arc(-2, -19, 7, 0, Math.PI * 2); ctx.arc(-2, 19, 7, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = "#fde047"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(-6, -15); ctx.lineTo(6, 15); ctx.stroke();
-    } else if (charId === "joseph") {
+    } else if (charId === "joseph_p3") {
       ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.arc(2, 0, 13, -1.5, 1.5); ctx.stroke();
       ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4;
@@ -3990,7 +4011,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
       ctx.fillStyle = "#facc15";
       ctx.beginPath(); ctx.arc(7, -4.5, 2.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillRect(6, 2.5, 3.5, 3.5);
-    } else if (charId === "joseph") {
+    } else if (charId === "joseph_p3") {
       // Joseph's Brown Fedora Hat & Band
       ctx.fillStyle = "#78350f";
       ctx.beginPath(); ctx.arc(2, 0, 14.5, 0, Math.PI * 2); ctx.fill();
@@ -4011,7 +4032,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
     }
 
     // Jonathan's Idle Luck & Pluck Broadsword (Hidden during active M1/Barrage swing which draws its own sweeping sword)
-    if (charId === "jonathan" && standExtend <= 0 && !barraging) {
+    if (_jSwordOn && standExtend <= 0 && !barraging) {
       ctx.save();
       ctx.translate(6 + rPunch, 20.2);
       ctx.rotate(-0.35);
@@ -4041,7 +4062,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
       }
       ctx.restore();
     }
-    if (charId === "joseph") {
+    if (charId === "joseph_p3") {
       ctx.save();
       const active = (standExtend > 0 || barraging);
       ctx.shadowColor = "#c026d3";
@@ -4825,6 +4846,8 @@ function draw() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; if (s
     ctx.restore();
   }
 
+  if (typeof drawJonathanCustomVFX === 'function') drawJonathanCustomVFX(ctx);
+  if (typeof drawJosephP2VFX === 'function') drawJosephP2VFX(ctx);
   state.effects.forEach(ef => { if (ef.type === "horus_pincer") { ef.life -= 0.016; drawHorusPincerIcicles(ctx, ef, Math.max(0, ef.life / (ef.maxLife || 1))); return; }
 
     const alpha = Math.max(0, ef.life / ef.maxLife);
