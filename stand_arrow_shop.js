@@ -33,7 +33,10 @@
     { id: "freeReroll", name: "Shop Reroll Voucher", cost: 15, max: 1, desc: "Your first Speedwagon Shop reroll every run is FREE (0g)." },
     { id: "fifthSlot", name: "Speedwagon VIP 5th Slot", cost: 35, max: 1, desc: "Unlocks a 5th upgrade card slot in the in-run Speedwagon Shop!" }
   );
-  const AURA_ITEMS = new Array(
+  const SKIN_ITEMS = new Array(
+  { id: "shadow_dio_echo", name: "ECHO SKIN: Shadow DIO (HFTF)", cost: 18, desc: "Unlocks DIO's Heritage for the Future Shadow Echo Skin: shirtless HFTF model, 16-FPS fist combos, Shadow Portal Knives [X] & Shadow The World Remote Donut Lunge [C]!" }
+);
+const AURA_ITEMS = new Array(
     { id: "menacing", name: "Menacing (ゴ ゴ ゴ) Aura", cost: 15, desc: "Floating purple/gold kanji around your fighter when [R] Ultimate is at 100%." },
     { id: "hamon_steps", name: "Hamon Ripple Footsteps", cost: 12, desc: "Golden Hamon ripple rings under your boots while moving or dashing." },
     { id: "vamp_mist", name: "Crimson Vampire Mist Trail", cost: 15, desc: "Dark crimson-gold afterimage rings whenever you dash." }
@@ -76,8 +79,18 @@
       html += `<div style="background:rgba(30,41,59,0.75);border:1.5px solid ${lv > 0 && isOn ? "rgba(250,204,21,0.55)" : "rgba(148,163,184,0.25)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="display:flex;justify-content:space-between;font-weight:900;color:#f8fafc;font-size:13px;"><span>${it.name}</span><span style="color:#facc15;">${lv}/${it.max}</span></div><div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">${it.desc}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;">${upBtn}${togBtn}</div></div>`;
     });
     html += `</div>`;
-    // Section 3: Cosmetic Auras & Visual Flexes
-    html += `<h3 style="margin:8px 0;color:#c084fc;font-size:14px;letter-spacing:1px;">3. COSMETIC AURAS & VISUAL FLEXES</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px;">`;
+    // Section 3: Player Echo Skins (independent of Cosmetic Auras!)
+    if (!sh.skins) sh.skins = {};
+    if (sh.auras && sh.auras.shadow_dio_echo && !sh.skins.shadow_dio_echo) { sh.skins.shadow_dio_echo = true; if (sh.equippedAura === "shadow_dio_echo" || window.dioEchoSkin === "shadow") { sh.equippedSkin = "shadow_dio_echo"; sh.equippedAura = null; } saveArrowShopData(m); } if (sh.skins.shadow_dio_echo && window.dioEchoSkin === "shadow" && sh.equippedSkin !== "shadow_dio_echo") { sh.equippedSkin = "shadow_dio_echo"; saveArrowShopData(m); }
+    html += `<h3 style="margin:8px 0;color:#f472b6;font-size:14px;letter-spacing:1px;">3. PLAYER ECHO SKINS</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px;">`;
+    SKIN_ITEMS.forEach(it => {
+      const owned = !!sh.skins[it.id], eq = sh.equippedSkin === it.id;
+      const btn = owned ? (eq ? mkBtn("SKIN ACTIVE ✔", "#db2777", "#fff", `jojoArrowAct('unequipSkin','${it.id}')`) : mkBtn("EQUIP SKIN", "#7e22ce", "#fff", `jojoArrowAct('equipSkin','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buySkin','${it.id}')`);
+      html += `<div style="background:rgba(45,18,58,0.78);border:1.5px solid ${eq ? "#f472b6" : "rgba(244,114,182,0.30)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="font-weight:900;color:#fbcfe8;font-size:13px;">${it.name}</div><div style="font-size:11.5px;color:#e2e8f0;margin-top:4px;">${it.desc}</div></div><div>${btn}</div></div>`;
+    });
+    html += `</div>`;
+    // Section 4: Cosmetic Auras & Visual Flexes
+    html += `<h3 style="margin:8px 0;color:#c084fc;font-size:14px;letter-spacing:1px;">4. COSMETIC AURAS & VISUAL FLEXES</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px;">`;
     AURA_ITEMS.forEach(it => {
       const owned = !!sh.auras[it.id], eq = sh.equippedAura === it.id;
       const btn = owned ? (eq ? mkBtn("ACTIVE ✓", "#9333ea", "#fff", `jojoArrowAct('unequipAura','${it.id}')`) : mkBtn("EQUIP AURA", "#4f46e5", "#fff", `jojoArrowAct('equipAura','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyAura','${it.id}')`);
@@ -85,7 +98,7 @@
     });
     html += `</div>`;
     // Section 4: Challenge Contracts
-    html += `<h3 style="margin:8px 0;color:#f87171;font-size:14px;letter-spacing:1px;">4. CHALLENGE CONTRACTS (RISK-REWARD MULTIPLIERS)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;">`;
+    html += `<h3 style="margin:8px 0;color:#f87171;font-size:14px;letter-spacing:1px;">5. CHALLENGE CONTRACTS (RISK-REWARD MULTIPLIERS)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;">`;
     CONTRACT_ITEMS.forEach(it => {
       const owned = !!sh.contracts[it.id], on = !!sh.activeContracts[it.id];
       const btn = owned ? (on ? mkBtn("CONTRACT ACTIVE: ON 🔥", "#dc2626", "#fff", `jojoArrowAct('toggleContract','${it.id}')`) : mkBtn("OFF (CLICK TO ENABLE)", "#334155", "#e2e8f0", `jojoArrowAct('toggleContract','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyContract','${it.id}')`);
@@ -100,6 +113,9 @@
     else if(act === "equipRelic"){ if(sh.relics[id]) sh.equippedRelic = id; }
     else if(act === "unequipRelic"){ sh.equippedRelic = null; }
     else if(act === "buyMastery"){ const it = MASTERY_ITEMS.find(x => x.id === id); const lv = sh.mastery[id] || 0; const cost = it ? it.cost + lv * 4 : 999; if(!it || lv >= it.max || m.arrows < cost) return; m.arrows -= cost; sh.mastery[id] = lv + 1; sh.masteryEnabled[id] = true; } else if(act === "toggleMastery"){ if((sh.mastery[id] || 0) > 0) sh.masteryEnabled[id] = !(sh.masteryEnabled[id] !== false); }
+    else if(act === "buySkin"){ const it = SKIN_ITEMS.find(x => x.id === id); if(!it || m.arrows < it.cost) return; m.arrows -= it.cost; if(!sh.skins) sh.skins = {}; sh.skins[id] = true; sh.equippedSkin = id; if(id === "shadow_dio_echo"){ window.dioEchoSkin = "shadow"; try { localStorage.setItem("jojo_dio_echo_skin", "shadow"); } catch(err){} if(typeof renderMenuSelectors === "function") renderMenuSelectors(); } }
+    else if(act === "equipSkin"){ if(sh.skins && sh.skins[id]) sh.equippedSkin = id; if(id === "shadow_dio_echo"){ window.dioEchoSkin = "shadow"; try { localStorage.setItem("jojo_dio_echo_skin", "shadow"); } catch(err){} if(typeof renderMenuSelectors === "function") renderMenuSelectors(); } }
+    else if(act === "unequipSkin"){ if(sh.equippedSkin === "shadow_dio_echo"){ window.dioEchoSkin = "gold"; try { localStorage.setItem("jojo_dio_echo_skin", "gold"); } catch(err){} if(typeof renderMenuSelectors === "function") renderMenuSelectors(); } sh.equippedSkin = null; }
     else if(act === "buyAura"){ const it = AURA_ITEMS.find(x => x.id === id); if(!it || m.arrows < it.cost) return; m.arrows -= it.cost; sh.auras[id] = true; sh.equippedAura = id; }
     else if(act === "equipAura"){ if(sh.auras[id]) sh.equippedAura = id; }
     else if(act === "unequipAura"){ sh.equippedAura = null; }
