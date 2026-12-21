@@ -1,4 +1,9 @@
-﻿## v11.6 — Dec 18, 2026
+﻿## v12.8 - SILVER CHARIOT & ANUBIS ECHO (Dec 21, 2026)
+- Added unlockable fighter **Jean Pierre Polnareff & Silver Chariot** (24 Stand Arrows) with a dynamic **Sword-On vs. Sword-Off** kit: fencing thrusts / bare-knuckle martial M1s, Hora Hora Rush [Z], wall-ricocheting Shooting Star blade launch & magnetic recall [X], Million Pricks: Flash Perforation / 360-deg Acrobatic Cyclone [C], Chariot Parry & Blade-Catch Riposte [V], and Armor Off: Afterimage Waltz [R].
+- Added **4 Polnareff Skill Legendaries** ([Z], [X], [C], [V]) and **2 Uniques**: **Unshackled Fencer** (impales target with a pulsing needle-turret blade until death + 170px air-palms & vault-dash Cyclone) and **Phantom Waltz** (dashes spawn Afterimage Clones executing full Sword-On/Off [C] combos, with 0 CD & 12.5s duration during Armor Off).
+- Added unlockable Heritage for the Future Echo Skin **Anubis Polnareff** (18 Stand Arrows) featuring dual-wielded Anubis scimitar + rapier, Two-Step Phase Cleave [C], Counter-Learning Parry [V], Cursed Poison [X], and Possessed Armor Off [R].
+- Unified global DoT & status visuals across **Burn**, **Bleed**, **Cursed Poison** (orbiting stack orbs), and **Stun** effects.
+## v11.6 — Dec 18, 2026
 - Reworked Joseph Joestar (Part 2) with Battle Tendency reference model, articulated shoulders & arms, Clacker Boomerang Volley [Z], two-handed Tommy Gun Overdrive [X], walk-to-stretch Hamon Tripwire [C], Your Next Line Is... Counter [V], and 1938 Biplane Strafe [R]
 - Added Part 2 Joseph Skill Legendaries & Uniques (Red Stone of Aja — Solar Prism & Secret Joestar Technique: NIGERUNDAYO!!)
 - Temporarily disabled Old Joseph (Part 3) and Josuke Higashikata (Part 4 Update) on the character select screen
@@ -44,3 +49,4 @@
 - finished full vanilla ice & cream rework (void erasure spiral, ricochet aim-dash, blind-spot ambush into throat-grab + cream sucker punch, and phase 2 spiral erasure of doom at 50%, 30%, and 15% hp)
 - fixed player knockback physics globally so heavy hits actually send you flying
 - upgraded F8 bug clip tool with live telemetry HUD and hooked up the player bug inbox
+

@@ -34,11 +34,13 @@
     { id: "fifthSlot", name: "Speedwagon VIP 5th Slot", cost: 35, max: 1, desc: "Unlocks a 5th upgrade card slot in the in-run Speedwagon Shop!" }
   );
   const FIGHTER_ITEMS = new Array(
-  { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22,
+  { id: "polnareff", name: "FIGHTER: Jean Pierre Polnareff", cost: 24, desc: "Unlocks Polnareff & Silver Chariot: Hora Rush [Z], Shooting Star [X], Million Pricks [C], Chariot Parry [V] & Armor Off [R]!" },
+    { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22,
     desc: "Unlocks Caesar Zeppeli: Shabon Launcher [Z], Bubble Cutter [X], Bubble Trap [C], Barrier [V] & Lens [R]!" }
 );
 const SKIN_ITEMS = new Array(
-  { id: "shadow_dio_echo", name: "ECHO SKIN: Shadow DIO (HFTF)", cost: 18, desc: "Unlocks DIO's Heritage for the Future Shadow Echo Skin: shirtless HFTF model, 16-FPS fist combos, Shadow Portal Knives [X] & Shadow The World Remote Donut Lunge [C]!" }
+  { id: "anubis_polnareff_echo", name: "ECHO SKIN: Anubis Polnareff (HFTF)", cost: 18, desc: "Unlocks Polnareff's Heritage for the Future Anubis Echo Skin: golden-blonde hair, crimson top, dark-gilded Chariot, back scabbard & dual-wielded Anubis scimitar, Two-Step Phase Cleave [C], Counter-Learning [V] & Cursed Poison [X]!" },
+    { id: "shadow_dio_echo", name: "ECHO SKIN: Shadow DIO (HFTF)", cost: 18, desc: "Unlocks DIO's Heritage for the Future Shadow Echo Skin: shirtless HFTF model, 16-FPS fist combos, Shadow Portal Knives [X] & Shadow The World Remote Donut Lunge [C]!" }
 );
 const AURA_ITEMS = new Array(
     { id: "menacing", name: "Menacing (ゴ ゴ ゴ) Aura", cost: 15, desc: "Floating purple/gold kanji around your fighter when [R] Ultimate is at 100%." },
@@ -317,3 +319,5 @@ const AURA_ITEMS = new Array(
     }
   }, true);
 })();
+
+

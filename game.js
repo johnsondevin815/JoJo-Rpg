@@ -83,6 +83,19 @@ const CHARACTERS = {
       R: { name: "Unbreakable Fury", dmg: 17, type: "ult_barrage", desc: "Relentless Crazy Diamond rush + healing burst." }
     }
   },
+  polnareff: {
+    id: "polnareff", name: "Jean Pierre Polnareff", part: "Part 3: Stardust Crusaders",
+    color: "#cbd5e1", hair: "#f8fafc", accent: "#38bdf8",
+    standName: "Silver Chariot", standColor: "#e2e8f0",
+    maxHp: 112, maxStam: 120, speed: 274, baseDmg: 15,
+    skills: {
+      Z: { name: "Hora Hora Rush", cd: 5.2, stam: 20, dmg: 9.5, type: "barrage", windup: 0.12, desc: "Blinding needle rapier barrage that deflects projectiles." },
+      X: { name: "Shooting Star", cd: 6.4, stam: 22, dmg: 48, type: "dash_strike", windup: 0.14, desc: "Fires a wall-ricocheting rapier blade! Press [X] again to recall it." },
+      C: { name: "Million Pricks", cd: 8.2, stam: 26, dmg: 44, type: "aoe_front", windup: 0.16, desc: "Sword-On: 130-deg Million Pricks fan. Blade-Off: Acrobatic Cyclone spin." },
+      V: { name: "Chariot Parry", cd: 12.5, stam: 30, dmg: 62, type: "parry", windup: 0.10, desc: "Parry stance that negates hits & triggers a crit riposte." },
+      R: { name: "Armor Off: Afterimage Waltz", cd: 0, stam: 45, dmg: 135, type: "armor_off", windup: 0.25, desc: "Sheds armor in a shrapnel burst for 8s of hyper-speed." }
+    }
+  },
   caesar: {
     id: "caesar", name: "Caesar Zeppeli", part: "Part 2: Battle Tendency",
     color: "#38bdf8", hair: "#fde047", accent: "#facc15",
@@ -190,7 +203,11 @@ const UPGRADE_POOL = [
   { id: "l_dio3_x", name: "LEGENDARY [X]: Checkmate Arsenal", rarity: "legendary", maxCount: 3, char: "dio", cost: 160, desc: "[MAX 3] DIO [X]: +1 knife per hand (+2 total per two-handed swipe!) & +15% knife speed.", apply: s => { s.extraProj += 2; s.projSpeedMult = (s.projSpeedMult || 1) + 0.15; } },
   { id: "l_dio3_c", name: "LEGENDARY [C]: Sanguine Donut Impale", rarity: "legendary", maxCount: 3, char: "dio", cost: 160, desc: "[MAX 3] DIO [C]: +30% Teleport Donut warp range, +0.35s impale stun & +12% Blood Drain lifesteal.", apply: s => { s.aoeScale += 0.30; s.dioDonutStunBonus = (s.dioDonutStunBonus || 0) + 0.35; s.dioBloodDrainBonus = (s.dioBloodDrainBonus || 0) + 0.12; } },
   { id: "l_dio3_v", name: "LEGENDARY [V]: The World Dominion", rarity: "legendary", maxCount: 3, char: "dio", cost: 160, desc: "[MAX 3] DIO [V]: +1.2s longer Time Stop duration & +35% Time Stop zone.", apply: s => { s.tsBonus += 1.2; s.vRadiusMult += 0.35; } },
-    { id: "l_caesar_z", name: "LEGENDARY [Z]: Cascade Bubble Stream", rarity: "legendary", maxCount: 3, char: "caesar", cost: 160, desc: "[MAX 3] CAESAR [Z]: +40% fire rate & +35% pop radius.", apply: s => { s.caesarZRateBonus = (s.caesarZRateBonus || 0) + 0.40; s.aoeScale += 0.35; } },
+    { id: "l_polnareff_z", name: "LEGENDARY [Z]: Blinding Needle Storm", rarity: "legendary", maxCount: 3, char: "polnareff", cost: 160, desc: "[MAX 3] POLNAREFF [Z]: +25% Hora Rush needle/air-palm reach & wider barrage spread.", apply: s => { s.polnareffZSpread = (s.polnareffZSpread || 0) + 0.25; s.aoeScale += 0.25; } },
+  { id: "l_polnareff_x", name: "LEGENDARY [X]: Comet Ricochet", rarity: "legendary", maxCount: 2, char: "polnareff", cost: 160, desc: "[MAX 2] POLNAREFF [X]: +1 Shooting Star blade ricochet & +15% speed/dmg.", apply: s => { s.polnareffXChain = (s.polnareffXChain || 0) + 1; } },
+  { id: "l_polnareff_c", name: "LEGENDARY [C]: Crimson Perforation", rarity: "legendary", maxCount: 3, char: "polnareff", cost: 160, desc: "[MAX 3] POLNAREFF [C]: Million Pricks & Acrobatic Cyclone inflict 3s bleed & slow foes.", apply: s => { s.polnareffCBleed = (s.polnareffCBleed || 0) + 1; s.aoeScale += 0.2; } },
+  { id: "l_polnareff_v", name: "LEGENDARY [V]: Absolute Reflex", rarity: "legendary", maxCount: 2, char: "polnareff", cost: 160, desc: "[MAX 2] POLNAREFF [V]: +0.25s parry window, resets [X] CD & AoE riposte.", apply: s => { s.polnareffVWindow = (s.polnareffVWindow || 0) + 0.25; s.polnareffVAoe = 1; } },
+  { id: "l_caesar_z", name: "LEGENDARY [Z]: Cascade Bubble Stream", rarity: "legendary", maxCount: 3, char: "caesar", cost: 160, desc: "[MAX 3] CAESAR [Z]: +40% fire rate & +35% pop radius.", apply: s => { s.caesarZRateBonus = (s.caesarZRateBonus || 0) + 0.40; s.aoeScale += 0.35; } },
   { id: "l_caesar_x", name: "LEGENDARY [X]: Gliding Bubble Cutter", rarity: "legendary", maxCount: 3, char: "caesar", cost: 160, desc: "[MAX 3] CAESAR [X]: +1 Cutter & +1 wall bounce.", apply: s => { s.caesarExtraCutters = (s.caesarExtraCutters || 0) + 1; s.caesarCutterBounces = (s.caesarCutterBounces || 0) + 1; } },
   { id: "l_caesar_c", name: "LEGENDARY [C]: Suffocating Bubble Prison", rarity: "legendary", maxCount: 3, char: "caesar", cost: 160, desc: "[MAX 3] CAESAR [C]: +0.55s stun & +30% trap radius.", apply: s => { s.caesarTrapBonus = (s.caesarTrapBonus || 0) + 0.55; s.aoeScale += 0.30; } },
   { id: "l_caesar_v", name: "LEGENDARY [V]: Prismatic Repel Barrier", rarity: "legendary", maxCount: 3, char: "caesar", cost: 160, desc: "[MAX 3] CAESAR [V]: +0.8s duration & +75% reflect dmg.", apply: s => { s.caesarBarrierBonus = (s.caesarBarrierBonus || 0) + 0.8; s.caesarReflectBonus = (s.caesarReflectBonus || 0) + 0.75; } },
@@ -208,7 +225,13 @@ const UPGRADE_POOL = [
   // CHARACTER-EXCLUSIVE UNIQUE TRANSFORMATIONS (220 Lira • Rebalanced for True Build-Defining Parity!)
   { id: "uq_dio_checkmate", name: "UNIQUE [X / V / M1]: Checkmate — Time-Master's Dominion", rarity: "unique", unique: true, char: "dio", cost: 225, desc: "DIO [X], [V] & M1: [X] throws 14 piercing knives (+20% Dmg, -15% CD), spawns a 6-knife ring in [V] Time Stop (-35% CD), & 3rd M1 fires a piercing knife!", apply: s => { s.uniques.dio_checkmate = true; s.uniques.dio_knives = true; s.skillDmgMult += 0.20; s.cdrMult = Math.max(0.50, (s.cdrMult || 1) - 0.15); } },
   { id: "uq_dio_greatest_high", name: "UNIQUE [C / Z / R / M1]: THIS IS THE GREATEST HIGH!!", rarity: "unique", unique: true, char: "dio", cost: 225, desc: "DIO [C/Z/R] & M1: Permanent Greatest High (+25% Speed), [C] 150px Blood Shockwave + [Z] reset + 75% CD refund on kill/<35% HP, +40% [Z] Barrage & M1 lifesteal, + [R] OVA Oil Tanker!", apply: s => { s.uniques.dio_greatest_high = true; s.uniques.dio_tanker = true; if(state.player && typeof addFloater === "function") addFloater(state.player.x, state.player.y - 46, "THIS IS THE GREATEST HIGH!!", "#ef4444"); if(state.effects && state.player) state.effects.push({ type: "ring", x: state.player.x, y: state.player.y, r: 120, maxR: 120, color: "#ef4444", life: 0.45, maxLife: 0.45 }); s.speedMult = (s.speedMult || 1) + 0.25; s.barrageDmgMult = (s.barrageDmgMult || 1) + 0.40; s.ultDmgMult += 0.65; s.ultChargeMult = (s.ultChargeMult || 1) + 0.25; } },
-    { id: "uq_caesar_constellation", name: "UNIQUE: Shabon Lens — Solar Constellation",
+    { id: "uq_polnareff_unshackled", name: "UNIQUE: Unshackled Fencer - Bare-Knuckle Overdrive", rarity: "unique", unique: true, char: "polnareff", cost: 225,
+    desc: "POLNAREFF UNIQUE: Shooting Star impales the target & pulses needle-turret waves until they die (dropping the sword); Sword-Off grants 170px air-palm M1/Z & vault-dash C.",
+    apply: s => { s.uniques.polnareff_unshackled = true; } },
+  { id: "uq_polnareff_waltz", name: "UNIQUE: Phantom Waltz - Seven-Image Rush", rarity: "unique", unique: true, char: "polnareff", cost: 225,
+    desc: "POLNAREFF UNIQUE: Dashes (4.5s CD) spawn a Silver Chariot Clone that executes the full Sword-On Flash Perforation or Sword-Off Cyclone (65% dmg). Extends Armor Off to 12.5s with 0 CD!",
+    apply: s => { s.uniques.polnareff_waltz = true; } },
+  { id: "uq_caesar_constellation", name: "UNIQUE: Shabon Lens — Solar Constellation",
     rarity: "unique", unique: true, char: "caesar", cost: 225,
     desc: "TRANSFORMS KIT: [Z] hovers as 8 Solar Prisms; [X] fires a Refraction Laser that chains through ALL active Prisms; [R] lenses orbit Caesar for 4s!",
     apply: s => { s.uniques.caesar_constellation = true; } },
@@ -429,7 +452,7 @@ function renderMenuSelectors() {
       cctx.save(); cctx.scale(0.72, 0.72); drawChibiFighter(cctx, ch.id, 44, 42, -0.35, 0.25, false, 0, false); cctx.restore();
     }
 
-    const isDis = (ch.id === "caesar" && !(typeof isCaesarUnlocked === "function" && isCaesarUnlocked())); const hpPct = Math.max(20, Math.min(100, Math.round(((ch.maxHp - 105) / 35) * 100)));
+    const isDis = (ch.id === "polnareff" && !(typeof isPolnareffUnlocked === "function" && isPolnareffUnlocked())) || (ch.id === "caesar" && !(typeof isCaesarUnlocked === "function" && isCaesarUnlocked())); const hpPct = Math.max(20, Math.min(100, Math.round(((ch.maxHp - 105) / 35) * 100)));
     const stmPct = Math.max(20, Math.min(100, Math.round(((ch.maxStam - 105) / 25) * 100)));
     const dmgPct = Math.max(20, Math.min(100, Math.round(((ch.baseDmg - 14) / 5) * 100)));
 
@@ -798,7 +821,7 @@ function performPrimaryAttack() { if (state.player && state.player.barrageTimer 
   HFTFAudio.playSFX(isThird ? "m1_heavy" : "m1", selectedChar.id);
   const _adm = 1 + Math.max(0, ((state.stats && state.stats.speedMult ? state.stats.speedMult : 1) - 1) * 0.5); p.attackCd = (isThird ? 0.52 : 0.23) / _adm;
 
-  const _jSword = (selectedChar.id === "jonathan" && typeof isJonathanSwordActive === "function" && isJonathanSwordActive()); const range = selectedChar.id === "jonathan" ? (_jSword ? ((state.stats.uniques && state.stats.uniques.jonathan_swordmaster) ? 146 : 116) : 92) : selectedChar.id === "joseph" ? 118 : 90;
+  const _jSword = (selectedChar.id === "jonathan" && typeof isJonathanSwordActive === "function" && isJonathanSwordActive()); const range = selectedChar.id === "jonathan" ? (_jSword ? ((state.stats.uniques && state.stats.uniques.jonathan_swordmaster) ? 146 : 116) : 92) : selectedChar.id === "polnareff" ? ((typeof isPolnareffBladeActive === "function" && isPolnareffBladeActive()) ? (isThird ? 148 : 132) : ((state.stats.uniques && state.stats.uniques.polnareff_unshackled) ? 168 : 88)) : selectedChar.id === "joseph" ? 118 : 90;
   const coneWidth = selectedChar.id === "jonathan" ? 1.45 : 1.15;
   const { dmg, crit } = calcDamage(selectedChar.baseDmg * (isThird ? 1.6 : 1.0));
 
@@ -809,7 +832,7 @@ function performPrimaryAttack() { if (state.player && state.player.barrageTimer 
   } else if (selectedChar.id === "jonathan" && state.stats.uniques && state.stats.uniques.jonathan_sun) { state.effects.push({ type: "flame_breathing_m1", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.18, heavy: isThird, life: 0.25, maxLife: 0.25 }); } else if (selectedChar.id === "jonathan") { state.effects.push({ type: (typeof isThird !== "undefined" && isThird) ? "sun_ripple_thrust" : "sun_ripple_slash", x: p.x, y: p.y, angle: (typeof lockedAngle !== "undefined" ? lockedAngle : p.angle), dir: (p.comboStep === 1 ? -1 : 1), r: (typeof r !== "undefined" ? r : range * 1.15), life: 0.28, maxLife: 0.28 });
     state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? -1 : 1, r: range, heavy: isThird, color: "#fbbf24", life: 0.22, maxLife: 0.22 });
   } else {
-    if (isThird && typeof isShadowDioSelected === "function" && isShadowDioSelected()) p._shDioStandFinisherTimer = 0.26; const isFistFighter = (selectedChar.id === "jotaro" || (selectedChar.id === "dio" && (!(typeof isShadowDioSelected === "function" && isShadowDioSelected()) || isThird)) || selectedChar.id === "josuke" || selectedChar.id === "dio_p1" || (selectedChar.id === "jonathan" && !_jSword)); const m1Side = (p.comboStep === 1) ? -1 : 1; const standFwd = selectedChar.id === "dio_p1" ? 36 : 62; const perpA = p.angle + Math.PI / 2; const vfxX = isFistFighter ? (p.x + Math.cos(p.angle) * standFwd + Math.cos(perpA) * (m1Side * 18)) : p.x; const vfxY = isFistFighter ? (p.y + Math.sin(p.angle) * standFwd + Math.sin(perpA) * (m1Side * 18)) : p.y; state.effects.push({ type: isFistFighter ? "stand_m1_strike" : "stand_punch", x: vfxX, y: vfxY, angle: p.angle, dir: m1Side, r: isFistFighter ? (isThird ? 62 : 44) : range, heavy: isThird, color: (typeof isShadowDioSelected === "function" && isShadowDioSelected()) ? "#c084fc" : selectedChar.standColor, life: isThird ? 0.28 : 0.22, maxLife: isThird ? 0.28 : 0.22 }); if (_jSword) { state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.22, heavy: true, color: "#facc15", life: 0.24, maxLife: 0.24 }); state.effects.push({ type: "ring", x: p.x + Math.cos(p.angle) * (range * 0.7), y: p.y + Math.sin(p.angle) * (range * 0.7), r: 44, color: "#fde047", life: 0.20, maxLife: 0.20 }); } if (selectedChar.id === "jotaro" || selectedChar.id === "dio") { state.effects.push({ type: "sp_mach_ring", x: vfxX + Math.cos(p.angle) * 14, y: vfxY + Math.sin(p.angle) * 14, angle: p.angle, r: isThird ? 42 : 26, color: isThird ? "#facc15" : "#a855f7", life: 0.20, maxLife: 0.20 }); }
+    if (isThird && typeof isShadowDioSelected === "function" && isShadowDioSelected()) p._shDioStandFinisherTimer = 0.26; const isFistFighter = (selectedChar.id === "jotaro" || (selectedChar.id === "dio" && (!(typeof isShadowDioSelected === "function" && isShadowDioSelected()) || isThird)) || selectedChar.id === "josuke" || selectedChar.id === "dio_p1" || (selectedChar.id === "jonathan" && !_jSword)); const m1Side = (p.comboStep === 1) ? -1 : 1; const standFwd = selectedChar.id === "dio_p1" ? 36 : 62; const perpA = p.angle + Math.PI / 2; const vfxX = isFistFighter ? (p.x + Math.cos(p.angle) * standFwd + Math.cos(perpA) * (m1Side * 18)) : p.x; const vfxY = isFistFighter ? (p.y + Math.sin(p.angle) * standFwd + Math.sin(perpA) * (m1Side * 18)) : p.y; state.effects.push({ type: isFistFighter ? "stand_m1_strike" : "stand_punch", x: vfxX, y: vfxY, angle: p.angle, dir: m1Side, r: isFistFighter ? (isThird ? 62 : 44) : range, heavy: isThird, color: (typeof isShadowDioSelected === "function" && isShadowDioSelected()) ? "#c084fc" : selectedChar.standColor, life: isThird ? 0.28 : 0.22, maxLife: isThird ? 0.28 : 0.22 }); if (_jSword) { state.effects.push({ type: "sword_slash", x: p.x, y: p.y, angle: p.angle, dir: p.comboStep % 2 === 0 ? 1 : -1, r: range * 1.22, heavy: true, color: "#facc15", life: 0.24, maxLife: 0.24 }); state.effects.push({ type: "ring", x: p.x + Math.cos(p.angle) * (range * 0.7), y: p.y + Math.sin(p.angle) * (range * 0.7), r: 44, color: "#fde047", life: 0.20, maxLife: 0.20 }); } if (selectedChar.id === "jotaro" || selectedChar.id === "dio" || selectedChar.id === "polnareff") { state.effects.push({ type: "sp_mach_ring", x: vfxX + Math.cos(p.angle) * 14, y: vfxY + Math.sin(p.angle) * 14, angle: p.angle, r: isThird ? 42 : 26, color: isThird ? "#facc15" : "#a855f7", life: 0.20, maxLife: 0.20 }); }
   }
 
   state.enemies.forEach(en => { if (typeof dt !== "undefined" && state.player && state.player.brufordSnaredBy === en) return;
@@ -850,10 +873,10 @@ function useSkill(key) { if (state.player && state.player.talonPinTimer > 0) ret
     return;
   }
 
-  if (selectedChar && selectedChar.id === "jonathan" && (key === "X" || key === "C" || key === "V") && typeof handleJonathanSkill === "function") { if (handleJonathanSkill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "joseph" && (key === "X" || key === "C" || key === "V") && typeof handleJosephP2Skill === "function") { if (handleJosephP2Skill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "dio" && (key === "X" || key === "C") && typeof handleShadowDioSkill === "function" && handleShadowDioSkill(key, sk, p, p.angle)) return; if (selectedChar && selectedChar.id === "dio" && (key === "X" || key === "C") && typeof handleDioP3Skill === "function") { if (handleDioP3Skill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "caesar" && typeof handleCaesarSkill === "function") { if (handleCaesarSkill(key, sk, p.angle)) return; } if (key === "R") {
+  if (selectedChar && selectedChar.id === "jonathan" && (key === "X" || key === "C" || key === "V") && typeof handleJonathanSkill === "function") { if (handleJonathanSkill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "joseph" && (key === "X" || key === "C" || key === "V") && typeof handleJosephP2Skill === "function") { if (handleJosephP2Skill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "dio" && (key === "X" || key === "C") && typeof handleShadowDioSkill === "function" && handleShadowDioSkill(key, sk, p, p.angle)) return; if (selectedChar && selectedChar.id === "dio" && (key === "X" || key === "C") && typeof handleDioP3Skill === "function") { if (handleDioP3Skill(key, sk, p, p.angle)) return; } if (selectedChar && selectedChar.id === "polnareff" && typeof handlePolnareffSkill === "function") { if (handlePolnareffSkill(key, sk, p.angle)) return; } if (selectedChar && selectedChar.id === "caesar" && typeof handleCaesarSkill === "function") { if (handleCaesarSkill(key, sk, p.angle)) return; } if (key === "R") {
     if (p.ult < 100) return;
     p.ult = 0;
-    if (selectedChar && selectedChar.id === "caesar" && typeof handleCaesarSkill === "function") { handleCaesarSkill("R", sk, p.angle); return; } if (selectedChar && selectedChar.id === "jonathan" && typeof activateJonathanPluckUlt === "function") { activateJonathanPluckUlt(p); return; } if (selectedChar && selectedChar.id === "joseph" && typeof activateJosephBiplaneUlt === "function") { activateJosephBiplaneUlt(p); return; }
+    if (selectedChar && selectedChar.id === "polnareff" && typeof handlePolnareffSkill === "function") { handlePolnareffSkill("R", sk, p.angle); return; } if (selectedChar && selectedChar.id === "caesar" && typeof handleCaesarSkill === "function") { handleCaesarSkill("R", sk, p.angle); return; } if (selectedChar && selectedChar.id === "jonathan" && typeof activateJonathanPluckUlt === "function") { activateJonathanPluckUlt(p); return; } if (selectedChar && selectedChar.id === "joseph" && typeof activateJosephBiplaneUlt === "function") { activateJosephBiplaneUlt(p); return; }
     p.ultLock = 1.6;
     p.invuln = 1.5; p.standExtend = 1.5; state.shake = 15;
     const { dmg, crit } = calcDamage(sk.dmg, false, true);
@@ -1565,7 +1588,7 @@ function update(dt) { dt = Math.min(Math.max(dt || 0, 0), 0.05); if (state.effec
   if (typeof tuneTrafficVehicles === 'function') tuneTrafficVehicles(dt);
   if (state.player && Math.max(state.player.barrageTimer||0, state.player.barrage||0, state.player.oraTimer||0) <= 0.05) state.player._barrageHold = false;
   if (typeof stepJonathanMoves === 'function') stepJonathanMoves(dt);
-  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepCaesar === "function") stepCaesar(dt);
+  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepPolnareff === "function") stepPolnareff(dt); if (typeof stepCaesar === "function") stepCaesar(dt);
   if (typeof applyStandArrowRunBonuses === 'function') applyStandArrowRunBonuses();
   if (typeof stepAndDrawArrowAuras === 'function') stepAndDrawArrowAuras(null, dt);
   if (typeof stepStraizoAndNYStage === 'function') stepStraizoAndNYStage(dt);
@@ -1577,7 +1600,7 @@ function update(dt) { dt = Math.min(Math.max(dt || 0, 0), 0.05); if (state.effec
   if (typeof tuneTrafficVehicles === 'function') tuneTrafficVehicles(dt);
   if (state.player && Math.max(state.player.barrageTimer||0, state.player.barrage||0, state.player.oraTimer||0) <= 0.05) state.player._barrageHold = false;
   if (typeof stepJonathanMoves === 'function') stepJonathanMoves(dt);
-  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepCaesar === "function") stepCaesar(dt);
+  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepPolnareff === "function") stepPolnareff(dt); if (typeof stepCaesar === "function") stepCaesar(dt);
   if (typeof applyStandArrowRunBonuses === 'function') applyStandArrowRunBonuses();
   if (typeof stepAndDrawArrowAuras === 'function') stepAndDrawArrowAuras(null, dt);
   if (typeof stepStraizoAndNYStage === 'function') stepStraizoAndNYStage(dt);
@@ -1750,7 +1773,21 @@ function update(dt) { dt = Math.min(Math.max(dt || 0, 0), 0.05); if (state.effec
     if (en.stun > 0) { en.stun -= dt; en.windup = 0; en.activeMove = null; return; }
     if (en.superArmor > 0) en.superArmor -= dt;
     if (en.comboResetTimer > 0) { en.comboResetTimer -= dt; if (en.comboResetTimer <= 0) en.comboHitsTaken = 0; }
-    if (en.burnTimer > 0) { en.burnTimer -= dt; en.hp -= en.burnDmg * dt; if (en.hp <= 0) damageEnemy(en, 1); }
+    if (en.burnTimer > 0) {
+        en.burnTimer -= dt; en.hp -= (en.burnDmg || 8) * dt; en._burnFxT = (en._burnFxT || 0) - dt;
+        if (en._burnFxT <= 0) { en._burnFxT = 0.18; state.effects.push({ type: "ring", x: en.x + (Math.random()-0.5)*14, y: en.y - 6, r: 4, maxR: 16, color: "#f97316", life: 0.28, maxLife: 0.28 }); }
+        if (en.hp <= 0) damageEnemy(en, 1);
+      }
+      if (en.bleedTimer > 0) {
+        en.bleedTimer -= dt; en.hp -= (en.bleedDmg || 8) * dt; en._bleedFxT = (en._bleedFxT || 0) - dt;
+        if (en._bleedFxT <= 0) { en._bleedFxT = 0.24; state.effects.push({ type: "ring", x: en.x + (Math.random()-0.5)*16, y: en.y + 6, r: 4, maxR: 15, color: "#ef4444", life: 0.26, maxLife: 0.26 }); }
+        if (en.hp <= 0) damageEnemy(en, 1);
+      }
+      if (en.poisonTimer > 0) {
+        en.poisonTimer -= dt; en.hp -= (en.poisonDmg || 8) * dt; en._poisFxT = (en._poisFxT || 0) - dt;
+        if (en._poisFxT <= 0) { en._poisFxT = 0.22; state.effects.push({ type: "ring", x: en.x + (Math.random()-0.5)*16, y: en.y - 8, r: 4, maxR: 16, color: "#a855f7", life: 0.3, maxLife: 0.3 }); }
+        if (en.hp <= 0) damageEnemy(en, 1);
+      }
     const aimSlow = state.tsAiming ? 0.25 : 1.0;
     if (en.standExtend > 0) en.standExtend = Math.max(0, en.standExtend - dt);
 
@@ -3788,7 +3825,7 @@ function drawChibiFighter(ctx, charId, x, y, angle, standExtend, blocking, windu
   const hairCol = (charId === "dio" || charId === "dio_p1") ? "#fde047" : charId === "kars" ? "#3b0764" : charId === "joseph" ? "#451a03" : charId === "jonathan" ? "#1e3a8a" : "#090d16";
   const accentCol = charId === "josuke" ? "#ec4899" : charId === "dio" ? "#16a34a" : charId === "dio_p1" ? "#ef4444" : charId === "kars" ? "#facc15" : "#facc15";
 
-  if (charId === "caesar" && typeof drawCaesarModel === "function") { drawCaesarModel(ctx, standExtend, barraging, pulse); } else if (charId === "joseph" && typeof drawPart2JosephModel === "function") { const _jm1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); drawPart2JosephModel(ctx, _jm1.l, _jm1.r, barraging, standExtend); } else if (charId === "dio") { if (typeof isShadowDioSelected === "function" && isShadowDioSelected() && typeof drawShadowDioModel === "function") drawShadowDioModel(ctx, standExtend, barraging); else drawPart3DioModel(ctx, standExtend, barraging, (typeof isDioP3GreatestHigh === "function" && isDioP3GreatestHigh())); } else if (charId === "jotaro") { drawJotaroModel(ctx, standExtend, barraging); } else if (charId === "josuke") { drawJosukeModel(ctx, standExtend, barraging); } else if (charId === "dio_p1") { const isGrabbing = !!(state.player && state.player.dioBloodDrainGrab); const _m1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); const lPunch = isGrabbing ? 16 : _m1.l, rPunch = isGrabbing ? 16 : _m1.r; drawDioBrandoModel(ctx, lPunch, rPunch, barraging, standExtend); } else if (charId === "kars") { const mProg = (standExtend > 0 && !barraging) ? (1 - Math.max(0, Math.min(1, standExtend / 0.30))) : 0; const kSide = (state.player && state.player.comboStep ? (state.player.comboStep % 2 === 0 ? 1 : -1) : 1); const isApexBeam = !!(state.player && state.player.apexBeamTimer > 0); const hasAjaMask = !!(state.player && state.player.ajaMaskTimer > 0); drawDetailedKarsModel(ctx, (state.player && state.player.wingTimer > 0) || barraging, isApexBeam || mProg > 0.01 || barraging, isApexBeam ? -3 : (barraging ? -2 : mProg), 1.0, true, kSide, hasAjaMask);
+  if (charId === "polnareff" && typeof drawPolnareffModel === "function") { drawPolnareffModel(ctx, standExtend, barraging, pulse); } else if (charId === "caesar" && typeof drawCaesarModel === "function") { drawCaesarModel(ctx, standExtend, barraging, pulse); } else if (charId === "joseph" && typeof drawPart2JosephModel === "function") { const _jm1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); drawPart2JosephModel(ctx, _jm1.l, _jm1.r, barraging, standExtend); } else if (charId === "dio") { if (typeof isShadowDioSelected === "function" && isShadowDioSelected() && typeof drawShadowDioModel === "function") drawShadowDioModel(ctx, standExtend, barraging); else drawPart3DioModel(ctx, standExtend, barraging, (typeof isDioP3GreatestHigh === "function" && isDioP3GreatestHigh())); } else if (charId === "jotaro") { drawJotaroModel(ctx, standExtend, barraging); } else if (charId === "josuke") { drawJosukeModel(ctx, standExtend, barraging); } else if (charId === "dio_p1") { const isGrabbing = !!(state.player && state.player.dioBloodDrainGrab); const _m1 = getM1PunchOffsets(standExtend, barraging, pulse, 5, 28, 40); const lPunch = isGrabbing ? 16 : _m1.l, rPunch = isGrabbing ? 16 : _m1.r; drawDioBrandoModel(ctx, lPunch, rPunch, barraging, standExtend); } else if (charId === "kars") { const mProg = (standExtend > 0 && !barraging) ? (1 - Math.max(0, Math.min(1, standExtend / 0.30))) : 0; const kSide = (state.player && state.player.comboStep ? (state.player.comboStep % 2 === 0 ? 1 : -1) : 1); const isApexBeam = !!(state.player && state.player.apexBeamTimer > 0); const hasAjaMask = !!(state.player && state.player.ajaMaskTimer > 0); drawDetailedKarsModel(ctx, (state.player && state.player.wingTimer > 0) || barraging, isApexBeam || mProg > 0.01 || barraging, isApexBeam ? -3 : (barraging ? -2 : mProg), 1.0, true, kSide, hasAjaMask);
   } else {
     // Flowing Capes, Coats & Scarves Behind User
     if (charId === "jotaro") {
@@ -4655,7 +4692,7 @@ function draw() { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; if (s
   }
 
   if (typeof drawJonathanCustomVFX === 'function') drawJonathanCustomVFX(ctx);
-  if (typeof drawJosephP2VFX === 'function') drawJosephP2VFX(ctx); if (typeof drawDioP3VFX === 'function') drawDioP3VFX(ctx); if (typeof drawShadowDioVFX === 'function') drawShadowDioVFX(ctx); if (typeof drawCaesarVFX === "function") drawCaesarVFX(ctx);
+  if (typeof drawJosephP2VFX === 'function') drawJosephP2VFX(ctx); if (typeof drawDioP3VFX === 'function') drawDioP3VFX(ctx); if (typeof drawShadowDioVFX === 'function') drawShadowDioVFX(ctx); if (typeof drawPolnareffVFX === "function") drawPolnareffVFX(ctx); if (typeof drawCaesarVFX === "function") drawCaesarVFX(ctx);
   if (typeof stepAndDrawArrowAuras === 'function') stepAndDrawArrowAuras(ctx, 0);
   if (typeof drawStraizoAndNYVFX === 'function') drawStraizoAndNYVFX(ctx);
   if (typeof drawSantanaVFX === 'function') drawSantanaVFX(ctx);
@@ -4913,7 +4950,31 @@ if (ef.type === "toxic_pool" && !ef.isBoilingBlood) { drawToxicAcidPool(ctx, ef,
       ctx.restore();
     }
 
-    if (en.bloodFlashTimer > 0) { en.bloodFlashTimer = Math.max(0, en.bloodFlashTimer - 0.016); ctx.save(); ctx.fillStyle = "rgba(239, 68, 68, 0.68)"; ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 22; ctx.beginPath(); ctx.arc(0, 0, en.r + 6, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); }
+    const _stNow = performance.now() * 0.006, _stR = (en.r || 16) + 7;
+      if (en.burnTimer > 0) {
+        ctx.save(); ctx.shadowColor = "#f97316"; ctx.shadowBlur = 14; ctx.strokeStyle = "#f97316"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, _stR + Math.sin(_stNow * 3) * 2, 0, 6.283); ctx.stroke();
+        for (let f = 0; f < 4; f++) { const fa = _stNow * 1.6 + f * 1.57, fx = Math.cos(fa) * (_stR - 2), fy = Math.sin(fa) * (_stR - 2); ctx.fillStyle = f % 2 ? "#fef08a" : "#fb923c"; ctx.beginPath(); ctx.arc(fx, fy - 3, 3.2, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+      }
+      if (en.bleedTimer > 0) {
+        ctx.save(); ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 12; ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.arc(0, 0, _stR + 2, 0, 6.283); ctx.stroke();
+        ctx.strokeStyle = "#fca5a5"; ctx.lineWidth = 2;
+        [-0.65, 0.65].forEach(sa => { ctx.beginPath(); ctx.moveTo(-Math.cos(sa)*_stR*0.65, -Math.sin(sa)*_stR*0.65); ctx.lineTo(Math.cos(sa)*_stR*0.65, Math.sin(sa)*_stR*0.65); ctx.stroke(); });
+        ctx.restore();
+      }
+      if (en.poisonTimer > 0) {
+        const pst = Math.min(3, en.poisonStacks || 1);
+        ctx.save(); ctx.shadowColor = "#a855f7"; ctx.shadowBlur = 14; ctx.strokeStyle = "#a855f7"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(0, 0, _stR + 3, 0, 6.283); ctx.stroke();
+        for (let k = 0; k < pst; k++) { const oa = _stNow * 1.5 + (k / pst) * 6.283; ctx.fillStyle = "#e879f9"; ctx.beginPath(); ctx.arc(Math.cos(oa)*(_stR+4), Math.sin(oa)*(_stR+4), 3.8, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+      }
+      if (en.stun > 0) {
+        ctx.save(); ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -_stR - 4, 7, _stNow, _stNow + 4.2); ctx.stroke(); ctx.restore();
+      }
+      if (en.bloodFlashTimer > 0) { en.bloodFlashTimer = Math.max(0, en.bloodFlashTimer - 0.016); ctx.save(); ctx.fillStyle = "rgba(239, 68, 68, 0.68)"; ctx.shadowColor = "#ef4444"; ctx.shadowBlur = 22; ctx.beginPath(); ctx.arc(0, 0, en.r + 6, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore(); }
     if (en.iceBlockTimer > 0) { ctx.save(); const crackPct = 1 - Math.max(0, (en.iceBlockHp || 1) / Math.max(1, en.iceBlockMaxHp || 1)); const bR = en.r + 10; ctx.shadowColor = "#38bdf8"; ctx.shadowBlur = 20; ctx.fillStyle = "rgba(186, 230, 253, 0.56)"; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.roundRect(-bR, -bR, bR * 2, bR * 2, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = "rgba(255, 255, 255, 0.52)"; ctx.beginPath(); ctx.moveTo(-bR + 4, -bR + 4); ctx.lineTo(bR * 0.45, -bR + 4); ctx.lineTo(-bR + 4, bR * 0.45); ctx.closePath(); ctx.fill(); if (crackPct > 0.15) { ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2.0; ctx.beginPath(); ctx.moveTo(-bR * 0.6, -bR * 0.5); ctx.lineTo(0, 0); ctx.lineTo(bR * 0.5, -bR * 0.4); if (crackPct > 0.5) { ctx.moveTo(0, 0); ctx.lineTo(-bR * 0.3, bR * 0.7); ctx.moveTo(0, 0); ctx.lineTo(bR * 0.65, bR * 0.5); } ctx.stroke(); } ctx.restore(); }
     // Telegraphed Attack Windup Ring
     if (en.windup > 0) {
@@ -5968,7 +6029,7 @@ window.addEventListener("keydown", e => {
   if (state.mode !== "playing") return;
   const p = state.player;
   if (e.repeat) return;
-  if (e.code === "Space" && p.dashCd <= 0 && p.stam >= 18) { if (p.barrageTimer > 0) { p.barrageTimer = 0; p.standExtend = 0; } p.stam -= 18; p.dashTimer = 0.18; p.dashCd = 0.85 / (1 + Math.max(0, ((state.stats && state.stats.speedMult ? state.stats.speedMult : 1) - 1) * 0.5)); p.invuln = Math.max(p.invuln || 0, 0.33); HFTFAudio.playSFX("dash"); triggerDirectionalDash(p); }
+  if (e.code === "Space" && p.dashCd <= 0 && p.stam >= 18) { if (p.barrageTimer > 0) { p.barrageTimer = 0; p.standExtend = 0; } p.stam -= 18; p.dashTimer = 0.18; p.dashCd = 0.85 / (1 + Math.max(0, ((state.stats && state.stats.speedMult ? state.stats.speedMult : 1) - 1) * 0.5)); p.invuln = Math.max(p.invuln || 0, 0.33); HFTFAudio.playSFX("dash"); triggerDirectionalDash(p); if(typeof onPolnareffDash === "function") onPolnareffDash(p.x, p.y, p.angle); }
   if (e.code === "KeyF" && p.stam > 5) { if (!p.blocking) p.blockStartTime = performance.now(); p.blocking = true; }
   if (e.repeat && (e.code === "KeyZ" || e.code === "KeyX" || e.code === "KeyC" || e.code === "KeyV" || e.code === "KeyR")) return; if (e.code === "KeyZ") useSkill("Z");
   if (e.code === "KeyX") useSkill("X");
@@ -7011,3 +7072,16 @@ window.addEventListener("keydown", function(ev) { const p = window.state && stat
 
 
 window.addEventListener("keydown", function(ev) { const p = window.state && state.player; if (!p || state.mode !== "playing") return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "jotaro" && !(p.cds && p.cds.C > 0) && (p.stam || 0) >= 28 && !p._crusherReleasing) { p._aimingStarCrusher = true; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); window.addEventListener("keyup", function(ev) { const p = window.state && state.player; if (!p) return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && p._aimingStarCrusher) { p._aimingStarCrusher = false; p._crusherReleasing = true; try { if (typeof useSkill === "function") useSkill("C"); } finally { p._crusherReleasing = false; } ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); function _unusedDrawAbilityMaxRangeRings(ctx) { if (typeof state === "undefined" || state.mode !== "playing" || !state.player) return; const p = state.player, k = typeof keys !== "undefined" ? keys : {}; const chId = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : ""; const mx = typeof mouse !== "undefined" ? mouse.x : p.x, my = typeof mouse !== "undefined" ? mouse.y : p.y; if (chId === "jotaro" && (p._aimingStarCrusher || k["KeyC"]) && !(p.cds && p.cds.C > 0)) { const maxCr = 265, dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxCr ? p.x + (dx / d) * maxCr : mx, ty = d > maxCr ? p.y + (dy / d) * maxCr : my; ctx.save(); ctx.strokeStyle = "rgba(192,132,252,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxCr, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 38, 0, 6.283); ctx.stroke(); ctx.restore(); } if ((chId === "jotaro" || chId === "dio") && (state.tsAiming || k["KeyV"]) && !(p.cds && p.cds.V > 0)) { const maxTs = 320 * (state.stats && state.stats.vRadiusMult ? state.stats.vRadiusMult : 1), dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxTs ? p.x + (dx / d) * maxTs : mx, ty = d > maxTs ? p.y + (dy / d) * maxTs : my; ctx.save(); ctx.strokeStyle = "rgba(250,204,21,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxTs, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
