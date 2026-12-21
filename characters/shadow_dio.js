@@ -201,6 +201,26 @@
       });
     }
   }
+  window.onShadowDioPrimaryAttack = function(p, isThird){
+    if(!isShadowDioSelected() || !isThird) return;
+    const u = (state.stats && state.stats.uniques) ? state.stats.uniques : {};
+    if(u.dio_greatest_high){
+      const tx = p.x + Math.cos(p.angle) * 56, ty = p.y + Math.sin(p.angle) * 56;
+      if(state.effects) state.effects.push({ type: "ring", x: tx, y: ty, r: 46, maxR: 46, color: "#ef4444", life: 0.24, maxLife: 0.24 });
+      let hitAny = false;
+      (state.enemies || new Array()).forEach(en => {
+        if(en && en.hp > 0 && Math.hypot(en.x - tx, en.y - ty) <= 58){
+          hitAny = true;
+          const bonus = Math.round(24 * ((state.stats && state.stats.dmgMult) || 1));
+          if(typeof damageEnemy === "function") damageEnemy(en, bonus, true, p.angle); else en.hp -= bonus;
+        }
+      });
+      if(hitAny && p){
+        p.hp = Math.min(p.maxHp, p.hp + 14);
+        if(typeof addFloater === "function") addFloater(p.x, p.y - 34, "+14 HP", "#22c55e");
+      }
+    }
+  };
   window.handleShadowDioSkill = function(key, sk, p, lockedAngle){
     if(!isShadowDioSelected()) return false;
     const s = state.stats || {};
@@ -250,6 +270,18 @@
         });
         if(hitEn){
           sl.state = "impale"; sl.holdT = 0.45; sl.sprayT = 0; sl.target = hitEn; sl.dist = Math.max(20, Math.hypot(hitEn.x - p.x, hitEn.y - p.y) - 34); shFx.push({ kind: "blood_gush", x: hitEn.x, y: hitEn.y, angle: sl.angle, life: 0.45, maxLife: 0.45 });
+          if(s.uniques && s.uniques.dio_greatest_high){
+            if(p.cds) p.cds.Z = 0;
+            if((hitEn.hp <= 0 || hitEn.hp <= hitEn.maxHp * 0.35) && p.cds) p.cds.C *= 0.25;
+            if(state.effects) state.effects.push({ type: "ring", x: hitEn.x, y: hitEn.y, r: 150, maxR: 150, color: "#dc2626", life: 0.38, maxLife: 0.38 });
+            (state.enemies || new Array()).forEach(oe => {
+              if(oe && oe !== hitEn && oe.hp > 0 && Math.hypot(oe.x - hitEn.x, oe.y - hitEn.y) <= 150){
+                const sdmg = Math.round(sl.dmg * 0.65);
+                if(typeof damageEnemy === "function") damageEnemy(oe, sdmg, false, sl.angle); else oe.hp -= sdmg;
+                oe.stun = Math.max(oe.stun || 0, 0.75);
+              }
+            });
+          }
           hitEn.stun = Math.max(hitEn.stun || 0, 1.25 + (s.dioDonutStunBonus || 0));
           hitEn.vx = 0; hitEn.vy = 0;
           if(typeof damageEnemy === "function") damageEnemy(hitEn, sl.dmg, true, sl.angle); else hitEn.hp -= sl.dmg;

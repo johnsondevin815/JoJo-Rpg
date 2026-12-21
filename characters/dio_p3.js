@@ -2,7 +2,7 @@
   const dioP3Fx = new Array(), dioP3Drops = new Array();
   let knifeThrowSeq = null, dioDonutSeq = null, _dioPrevM1 = 0;
   window.isPart3DioPlayer = () => !!(typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "dio");
-  window.isDioP3GreatestHigh = () => !!(isPart3DioPlayer() && state.player && state.player.hp <= state.player.maxHp * 0.50);
+  window.isDioP3GreatestHigh = () => !!(isPart3DioPlayer() && state.player && ((state.stats && state.stats.uniques && state.stats.uniques.dio_greatest_high) || state.player.hp <= state.player.maxHp * 0.50));
   window.getDioP3KnifeAnim = () => knifeThrowSeq; window.isDioP3DonutImpaling = () => !!(isPart3DioPlayer() && dioDonutSeq);
   function spawnKnifeFan(p, ang, count, spread, dmg, inTs){
     const s = state.stats || {};
@@ -24,7 +24,7 @@
       const kd = Math.round(18 * (s.dmgMult || 1));
       if(state.projectiles) state.projectiles.push({ fromPlayer: true, shape: "knife", x: p.x + Math.cos(p.angle)*34, y: p.y + Math.sin(p.angle)*34, vx: Math.cos(p.angle)*900, vy: Math.sin(p.angle)*900, r: 7, dmg: kd, color: "#facc15", life: 1.4, pierce: 2 });
     }
-    if(u.dio_greatest_high){
+    if(u.dio_greatest_high){ if(state.effects) state.effects.push({ type: "ring", x: p.x + Math.cos(p.angle)*48, y: p.y + Math.sin(p.angle)*48, r: 44, maxR: 44, color: "#ef4444", life: 0.22, maxLife: 0.22 });
       const tx = p.x + Math.cos(p.angle)*56, ty = p.y + Math.sin(p.angle)*56;
       dioP3Fx.push({ kind: "donut_impale", x: tx, y: ty, angle: p.angle, life: 0.22, maxLife: 0.22 });
       let hitCount = 0;
@@ -49,7 +49,7 @@
       const inTs = (state.timeStopTimer || 0) > 0;
       const baseCnt = (s.uniques && (s.uniques.dio_knives || s.uniques.dio_checkmate)) ? 7 : (3 + Math.floor((s.extraProj || 0) * 0.5));
       const dmg = Math.round((sk.dmg || 22) * (s.dmgMult || 1) * (s.skillDmgMult || 1));
-      knifeThrowSeq = { t: 0, dur: 0.84, angle: lockedAngle, rThrown: false, lThrown: false, cnt: Math.max(3, baseCnt), dmg: Math.round(dmg * 1.25), inTs: inTs }; if(state.effects) state.effects.push({ type: "ring", x: p.x, y: p.y, r: 54, color: "#facc15", life: 0.28, maxLife: 0.28 });
+      knifeThrowSeq = { t: 0, dur: 0.84, angle: lockedAngle, rThrown: false, lThrown: false, cnt: Math.max(3, baseCnt), dmg: Math.round(dmg * 0.55), inTs: inTs }; if(state.effects) state.effects.push({ type: "ring", x: p.x, y: p.y, r: 54, color: "#facc15", life: 0.28, maxLife: 0.28 });
       if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("dash");
       if(inTs && (s.uniques && s.uniques.dio_checkmate)){ const mx = typeof mouse !== "undefined" ? mouse.x : p.x + Math.cos(lockedAngle)*160, my = typeof mouse !== "undefined" ? mouse.y : p.y + Math.sin(lockedAngle)*160; for(let k = 0; k < 6; k++){ const ra = (k / 6) * 6.283, kx = mx + Math.cos(ra)*95, ky = my + Math.sin(ra)*95, ia = Math.atan2(my - ky, mx - kx); if(state.projectiles) state.projectiles.push({ fromPlayer: true, suspendedInTs: true, shape: "knife", x: kx, y: ky, vx: Math.cos(ia)*940, vy: Math.sin(ia)*940, r: 7, dmg: dmg, color: "#facc15", life: 1.75, pierce: 2 }); } if(p.cds && p.cds.X > 0) p.cds.X *= 0.50; }
       if(inTs && (s.dioTsKnifeSpam || 0) > 0){
@@ -88,6 +88,18 @@
         const healAmt = Math.round(dmg * (0.22 + (s.dioBloodDrainBonus || 0) + (isDioP3GreatestHigh() ? 0.08 : 0)));
         if(healAmt > 0) p.hp = Math.min(p.maxHp, p.hp + healAmt);
         dioDonutSeq = { target: best, t: 0, dur: 1.05, angle: p.angle, tick: 0 };
+          if(s.uniques && s.uniques.dio_greatest_high){
+            if(p.cds) p.cds.Z = 0;
+            if((best.hp <= 0 || best.hp <= best.maxHp * 0.35) && p.cds) p.cds.C *= 0.25;
+            if(state.effects) state.effects.push({ type: "ring", x: best.x, y: best.y, r: 150, maxR: 150, color: "#dc2626", life: 0.38, maxLife: 0.38 });
+            (state.enemies || new Array()).forEach(oe => {
+              if(oe && oe !== best && oe.hp > 0 && Math.hypot(oe.x - best.x, oe.y - best.y) <= 150){
+                const sdmg = Math.round(dmg * 0.65);
+                if(typeof damageEnemy === "function") damageEnemy(oe, sdmg, false, p.angle); else oe.hp -= sdmg;
+                oe.stun = Math.max(oe.stun || 0, 0.75);
+              }
+            });
+          }
         if(typeof addFloater === "function") addFloater(best.x, best.y - 44, "SHINEI!! DONUT IMPALE!! (+" + healAmt + " HP)", "#ef4444");
       } else {
         p.x = Math.max(50, Math.min(cw - 50, p.x + Math.cos(lockedAngle) * 180));
