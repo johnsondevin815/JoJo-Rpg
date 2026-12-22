@@ -1,4 +1,9 @@
-﻿## v12.8.2 - SHOP ECONOMY & PRICE SCALING HOTFIX (Dec 21, 2026)
+﻿## v12.9.0 - OLD JOSEPH REWORK & ARMORY OVERHAUL (Dec 22, 2026)
+- **Old Joseph Joestar (Part 3 — Hermit Purple):** Rebuilt from the ground up in characters/joseph_p3.js (22 Stand Arrows) with a sculpted top-down model, flexible S-curve thorny bullwhip M1s + Grapple Haymaker, Z Thorny Vine Flurry, X Hermit Grapple Overdrive Throw & Side-Profile Dropkick, C Hamon Vine Snare, V Hermit Divination, and R steerable **1934 Cadillac V-16 Convertible**.
+- **Old Joseph Legendaries & Uniques:** Added 4 Skill Legendaries and 2 build-defining Uniques (**Living Hamon Tesla Web** & **Stardust Roadtrip Overdrive**).
+- **Stand Arrow Armory Overhaul:** Rebalanced all 6 Starting Run Relics, added Rank 5 Mastery milestones + **Tarot Resonance**, and added the **Vampire's Cursed Night (2.5x)** Challenge Contract.
+- **Performance & Bug Fixes:** Added offscreen stage background caching, shadowBlur cap, hidden-tab sleep, and fixed incoming vehicle lane warning badges.
+## v12.8.2 - SHOP ECONOMY & PRICE SCALING HOTFIX (Dec 21, 2026)
 - Added progressive wave and owned-upgrade Lira price scaling (+4.5% per wave and +2.5% per owned upgrade) across all Tarot shop cards.
 - Scaled shop reroll starting cost and per-reroll increments progressively by wave across all modes.
 ## v12.8.1 - SAGA & JOSEPH PART 2 HOTFIX (Dec 21, 2026)
@@ -57,6 +62,7 @@
 - finished full vanilla ice & cream rework (void erasure spiral, ricochet aim-dash, blind-spot ambush into throat-grab + cream sucker punch, and phase 2 spiral erasure of doom at 50%, 30%, and 15% hp)
 - fixed player knockback physics globally so heavy hits actually send you flying
 - upgraded F8 bug clip tool with live telemetry HUD and hooked up the player bug inbox
+
 
 
 

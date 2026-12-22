@@ -1,56 +1,62 @@
 ﻿(function(){
   const META_KEY = "jojo_meta_profile_v1";
   const DEFAULT_UPG = {
-    relics: {}, equippedRelic: null,
-    mastery: { vitality: 0, stamina: 0, freeReroll: 0, fifthSlot: 0 }, masteryEnabled: { vitality: true, stamina: true, freeReroll: true, fifthSlot: true },
-    auras: {}, equippedAura: null,
-    contracts: {}, activeContracts: { bloodOath: false, heavenTrial: false }
-  };
-  window.getArrowShopData = function(){
-    let m = {};
-    try { m = JSON.parse(localStorage.getItem(META_KEY) || "{}"); } catch(e){}
-    m.arrows = m.arrows || 0; m.wins = m.wins || 0; m.sagaWins = m.sagaWins || 0;
-    m.shop = Object.assign({}, DEFAULT_UPG, m.shop || {});
-    m.shop.relics = Object.assign({}, m.shop.relics);
-    m.shop.mastery = Object.assign({}, DEFAULT_UPG.mastery, m.shop.mastery); m.shop.masteryEnabled = Object.assign({}, DEFAULT_UPG.masteryEnabled, m.shop.masteryEnabled);
-    m.shop.auras = Object.assign({}, m.shop.auras);
-    m.shop.contracts = Object.assign({}, m.shop.contracts);
-    m.shop.activeContracts = Object.assign({}, DEFAULT_UPG.activeContracts, m.shop.activeContracts);
-    return m;
-  };
-  window.saveArrowShopData = function(m){
-    try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch(e){}
-  };
-  const RELIC_ITEMS = new Array(
-    { id: "fedora", name: "Speedwagon's Fedora", cost: 12, desc: "Start every run with +45 Lira and +10% Speedwagon Shop discount." },
-    { id: "aja_shard", name: "Red Stone of Aja Fragment", cost: 25, desc: "Start every run with +12% Ultimate Charge Rate and +10% Skill Damage." },
-    { id: "stone_mask", name: "Stone Mask Shard", cost: 25, desc: "Gain +4% Life Steal on all attacks, at the cost of -12 Max HP." },
-    { id: "birthmark", name: "Joestar Birthmark Charm", cost: 30, desc: "Start every run with 1 Free Revival (50% HP + golden Hamon shockwave on fatal hit)." }
-  );
-  const MASTERY_ITEMS = new Array(
-    { id: "vitality", name: "Hamon / Stand Vitality", cost: 8, max: 5, desc: "+8 Max HP per rank (up to +40 Max HP)." },
-    { id: "stamina", name: "Stamina Conditioning", cost: 8, max: 5, desc: "+6 Max Stamina & +5% Stamina Regen per rank." },
-    { id: "freeReroll", name: "Shop Reroll Voucher", cost: 15, max: 1, desc: "Your first Speedwagon Shop reroll every run is FREE (0g)." },
-    { id: "fifthSlot", name: "Speedwagon VIP 5th Slot", cost: 35, max: 1, desc: "Unlocks a 5th upgrade card slot in the in-run Speedwagon Shop!" }
-  );
-  const FIGHTER_ITEMS = new Array(
+  relics: {}, equippedRelic: null,
+  mastery: { vitality: 0, stamina: 0, freeReroll: 0, fifthSlot: 0, tarotRes: 0 },
+  masteryEnabled: { vitality: true, stamina: true, freeReroll: true, fifthSlot: true, tarotRes: true },
+  auras: {}, equippedAura: null,
+  contracts: {}, activeContracts: { bloodOath: false, nightContract: false, heavenTrial: false }
+};
+window.getArrowShopData = function(){
+  let m = {};
+  try { m = JSON.parse(localStorage.getItem(META_KEY) || "{}"); } catch(e){}
+  m.arrows = m.arrows || 0; m.wins = m.wins || 0; m.sagaWins = m.sagaWins || 0;
+  m.shop = Object.assign({}, DEFAULT_UPG, m.shop || {});
+  m.shop.relics = Object.assign({}, m.shop.relics);
+  m.shop.mastery = Object.assign({}, DEFAULT_UPG.mastery, m.shop.mastery);
+  m.shop.masteryEnabled = Object.assign({}, DEFAULT_UPG.masteryEnabled, m.shop.masteryEnabled);
+  m.shop.auras = Object.assign({}, m.shop.auras);
+  m.shop.contracts = Object.assign({}, m.shop.contracts);
+  m.shop.activeContracts = Object.assign({}, DEFAULT_UPG.activeContracts, m.shop.activeContracts);
+  return m;
+};
+window.saveArrowShopData = function(m){
+  try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch(e){}
+};
+const RELIC_ITEMS = new Array(
+  { id: "fedora", name: "Speedwagon's Fedora", cost: 14, desc: "Start with +35 Lira, +10% shop discount & every 5th wave drops a Supply Crate (+15 HP, +20 Lira & +15% speed for 6s)." },
+  { id: "aja_shard", name: "Red Stone of Aja Fragment", cost: 22, desc: "+12% Ultimate Charge Rate & casting [R] fires 3 refracted golden solar lasers (45 dmg + 2.5s Burn)." },
+  { id: "stone_mask", name: "Stone Mask Shard", cost: 22, desc: "-18 Max HP; defeated enemies drop crimson Blood Orbs (+5 HP, +8 Stamina & +10% dmg for 2s)." },
+  { id: "birthmark", name: "Joestar Birthmark Charm", cost: 24, desc: "Once per run, survive a fatal hit at 1 HP with a 180px golden Hamon knockback shockwave & 2.0s invulnerability." },
+  { id: "steel_ball", name: "Steel Ball Fragment", cost: 22, desc: "Every 8th hit (6s CD) triggers a Golden Spin Pulse (+18% bonus damage, 0.3s stagger & spiral ring)." },
+  { id: "arrow_splinter", name: "Stand Arrow Splinter", cost: 24, desc: "Start Wave 1 with 1 random Rare or Epic Tarot Card unlocked, at -15% Lira earned during Waves 1-5." }
+);
+const MASTERY_ITEMS = new Array(
+  { id: "vitality", name: "Hamon / Stand Vitality", cost: 8, max: 5, desc: "+6 Max HP per rank (up to +30 HP). Rank 5 Milestone: +2 HP/sec recovery when no enemies are near." },
+  { id: "stamina", name: "Stamina Conditioning", cost: 8, max: 5, desc: "+5 Max Stamina & +4% Stamina Regen per rank. Rank 5 Milestone: Dashing costs 20% less stamina." },
+  { id: "freeReroll", name: "Shop Reroll Voucher", cost: 15, max: 1, desc: "Your first Speedwagon Shop reroll every wave is FREE (0g)." },
+  { id: "tarotRes", name: "Tarot Resonance", cost: 14, max: 3, desc: "+3% Rare/Epic/Legendary Tarot odds per rank & +10 bonus Lira when buying out a shop." },
+  { id: "fifthSlot", name: "Speedwagon VIP 5th Slot", cost: 35, max: 1, desc: "Unlocks a 5th upgrade card slot in the in-run Speedwagon Shop!" }
+);
+const FIGHTER_ITEMS = new Array(
+  { id: "joseph_p3", name: "FIGHTER: Old Joseph Joestar (Part 3)", cost: 22, desc: "Unlocks Old Joseph (Part 3) & Hermit Purple: Thorny Whip Flurry [Z], Hermit Grapple & Dropkick [X], Hamon Vine Snare [C], Hermit Divination [V] & 1934 Cadillac Roadtrip [R]!" },
   { id: "polnareff", name: "FIGHTER: Jean Pierre Polnareff", cost: 24, desc: "Unlocks Polnareff & Silver Chariot: Hora Rush [Z], Shooting Star [X], Million Pricks [C], Chariot Parry [V] & Armor Off [R]!" },
-    { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22,
-    desc: "Unlocks Caesar Zeppeli: Shabon Launcher [Z], Bubble Cutter [X], Bubble Trap [C], Barrier [V] & Lens [R]!" }
+  { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22, desc: "Unlocks Caesar Zeppeli: Shabon Launcher [Z], Bubble Cutter [X], Bubble Trap [C], Barrier [V] & Lens [R]!" }
 );
 const SKIN_ITEMS = new Array(
-  { id: "anubis_polnareff_echo", name: "ECHO SKIN: Anubis Polnareff (HFTF)", cost: 18, desc: "Unlocks Polnareff's Heritage for the Future Anubis Echo Skin: golden-blonde hair, crimson top, dark-gilded Chariot, back scabbard & dual-wielded Anubis scimitar, Two-Step Phase Cleave [C], Counter-Learning [V] & Cursed Poison [X]!" },
-    { id: "shadow_dio_echo", name: "ECHO SKIN: Shadow DIO (HFTF)", cost: 18, desc: "Unlocks DIO's Heritage for the Future Shadow Echo Skin: shirtless HFTF model, 16-FPS fist combos, Shadow Portal Knives [X] & Shadow The World Remote Donut Lunge [C]!" }
+  { id: "anubis_polnareff_echo", name: "ECHO SKIN: Anubis Polnareff (HFTF)", cost: 18, desc: "Unlocks Polnareff's Heritage for the Future Anubis Echo Skin: golden-blonde hair, crimson top, dark-gilded Chariot, back scabbard, dual-wielded Anubis scimitar, Two-Step Phase Cleave [C], Counter-Learning [V] & Cursed Poison [X]!" },
+  { id: "shadow_dio_echo", name: "ECHO SKIN: Shadow DIO (HFTF)", cost: 18, desc: "Unlocks DIO's Heritage for the Future Shadow Echo Skin: shirtless HTTF model, 16-FPS fist combos, Shadow Portal Knives [X] & Shadow The World Remote Donut Lunge [C]!" }
 );
 const AURA_ITEMS = new Array(
-    { id: "menacing", name: "Menacing (ゴ ゴ ゴ) Aura", cost: 15, desc: "Floating purple/gold kanji around your fighter when [R] Ultimate is at 100%." },
-    { id: "hamon_steps", name: "Hamon Ripple Footsteps", cost: 12, desc: "Golden Hamon ripple rings under your boots while moving or dashing." },
-    { id: "vamp_mist", name: "Crimson Vampire Mist Trail", cost: 15, desc: "Dark crimson-gold afterimage rings whenever you dash." }
-  );
-  const CONTRACT_ITEMS = new Array(
-    { id: "bloodOath", name: "Contract: Pillar Man Blood Oath", cost: 10, desc: "Enemies & Bosses gain +40% HP & +15% Damage. Victory pays 2x Stand Arrows!" },
-    { id: "heavenTrial", name: "Contract: 1-HP Heaven Trial", cost: 20, desc: "Lock Max HP to 1 HP for the ultimate test. Victory pays 3x Stand Arrows!" }
-  );  window.openStandArrowShop = function(){
+  { id: "menacing", name: "Menacing (ゴ ゴ ゴ) Aura", cost: 15, desc: "Floating purple/gold kanji around your fighter when [R] Ultimate is at 100%." },
+  { id: "hamon_steps", name: "Hamon Ripple Footsteps", cost: 12, desc: "Golden Hamon ripple rings under your boots while moving or dashing." },
+  { id: "vamp_mist", name: "Crimson Vampire Mist Trail", cost: 15, desc: "Dark crimson-gold afterimage rings whenever you dash." }
+);
+const CONTRACT_ITEMS = new Array(
+  { id: "bloodOath", name: "Contract: Pillar Man Blood Oath", cost: 10, desc: "Enemies & Bosses gain +40% HP & +15% Damage. Victory pays 2x Stand Arrows!" },
+  { id: "nightContract", name: "Contract: Vampire's Cursed Night", cost: 14, desc: "Enemies move +25% faster, Stamina regen -30% & foes burst on death. Victory pays 2.5x Stand Arrows!" },
+  { id: "heavenTrial", name: "Contract: 1-HP Heaven Trial", cost: 20, desc: "Lock Max HP to 1 HP for the ultimate test. Victory pays 3x Stand Arrows!" }
+);window.openStandArrowShop = function(){
     let modal = document.getElementById("jojo-arrow-shop-modal");
     if(!modal){
       modal = document.createElement("div"); modal.id = "jojo-arrow-shop-modal";
@@ -154,46 +160,119 @@ const AURA_ITEMS = new Array(
     saveArrowShopData(m); renderStandArrowShop();
   };
   window.applyStandArrowRunBonuses = function(){
-    if(typeof state === "undefined" || !state || !state.player || state._arrowMetaApplied) return;
-    state._arrowMetaApplied = true;
-    const sh = getArrowShopData().shop, p = state.player, s = state.stats || {};
-    const me = sh.masteryEnabled || {}; const hpBonus = (me.vitality !== false ? (sh.mastery.vitality || 0) : 0) * 8;
-    const stmBonus = (me.stamina !== false ? (sh.mastery.stamina || 0) : 0) * 6;
-    p.maxHp += hpBonus; p.hp += hpBonus;
-    p.maxStam += stmBonus; p.stam += stmBonus;
-    s.stamRegenMult = (s.stamRegenMult || 1) + (me.stamina !== false ? (sh.mastery.stamina || 0) : 0) * 0.05;
-    if(me.freeReroll !== false && sh.mastery.freeReroll > 0) state.rerollCost = 0;
-    if(sh.equippedRelic === "fedora"){ state.lira = (state.lira || 0) + 45; s.shopDiscount = (s.shopDiscount || 0) + 0.10; }
-    if(sh.equippedRelic === "aja_shard"){ s.ultGainMult = (s.ultGainMult || 1) + 0.12; s.skillDmgMult = (s.skillDmgMult || 1) + 0.10; }
-    if(sh.equippedRelic === "stone_mask"){ s.lifeSteal = (s.lifeSteal || 0) + 0.04; p.maxHp = Math.max(40, p.maxHp - 12); p.hp = Math.min(p.hp, p.maxHp); }
-    if(sh.equippedRelic === "birthmark"){ state.revives = (state.revives || 0) + 1; }
-    if(sh.activeContracts && sh.activeContracts.heavenTrial){ p.maxHp = 1; p.hp = 1; }
-  };
-  const auraFx = new Array(); let auraTick = 0;
-  window.stepAndDrawArrowAuras = function(ctx, dt){
-    if(typeof state === "undefined" || !state || !state.player || state.mode !== "playing") return;
-    const sh = getArrowShopData().shop, p = state.player; if(sh.activeContracts && sh.activeContracts.heavenTrial && (p.maxHp !== 1 || p.hp > 1)){ p.maxHp = 1; p.hp = Math.min(1, p.hp); }
-    if(dt > 0 && sh.equippedAura){
-      auraTick += dt;
-      if(sh.equippedAura === "menacing" && (p.ult || 0) >= 100 && auraTick >= 0.36){
-        auraTick = 0; auraFx.push({ kind: "menacing", x: p.x + (Math.random()-0.5)*46, y: p.y - 16, life: 0.9, maxLife: 0.9 });
-      } else if(sh.equippedAura === "hamon_steps" && auraTick >= 0.22){
-        auraTick = 0; auraFx.push({ kind: "hamon_step", x: p.x, y: p.y + 10, r: 22, life: 0.45, maxLife: 0.45 });
-      } else if(sh.equippedAura === "vamp_mist" && (p.dashTimer || 0) > 0 && auraTick >= 0.06){
-        auraTick = 0; auraFx.push({ kind: "vamp_step", x: p.x, y: p.y, r: 24, life: 0.35, maxLife: 0.35 });
+  if(typeof state === "undefined" || !state || !state.player || state._arrowMetaApplied) return;
+  state._arrowMetaApplied = true;
+  const sh = getArrowShopData().shop, p = state.player, s = state.stats || {};
+  const me = sh.masteryEnabled || {};
+  const vitLv = me.vitality !== false ? (sh.mastery.vitality || 0) : 0;
+  const stmLv = me.stamina !== false ? (sh.mastery.stamina || 0) : 0;
+  p.maxHp += vitLv * 6; p.hp += vitLv * 6;
+  p.maxStam += stmLv * 5; p.stam += stmLv * 5;
+  s.stamRegenMult = (s.stamRegenMult || 1) + stmLv * 0.04;
+  if(me.freeReroll !== false && sh.mastery.freeReroll > 0) state.rerollCost = 0;
+  if(sh.equippedRelic === "fedora"){ state.lira = (state.lira || 0) + 35; s.shopDiscount = (s.shopDiscount || 0) + 0.10; }
+  if(sh.equippedRelic === "aja_shard"){ s.ultGainMult = (s.ultGainMult || 1) + 0.12; }
+  if(sh.equippedRelic === "stone_mask"){ p.maxHp = Math.max(40, p.maxHp - 18); p.hp = Math.min(p.hp, p.maxHp); }
+  if(sh.equippedRelic === "birthmark"){ state.revives = (state.revives || 0) + 1; }
+  if(sh.equippedRelic === "arrow_splinter" && typeof UPGRADE_POOL !== "undefined"){
+    const cid = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : "";
+    const pool = UPGRADE_POOL.filter(u => (u.rarity === "rare" || u.rarity === "epic") && (!u.char || u.char === cid));
+    if(pool.length > 0){
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      pick.apply(s); state.ownedUpgrades.push(pick.id);
+      if(typeof addFloater === "function") addFloater(p.x, p.y - 38, "SPLINTER: " + pick.name, "#c084fc");
+    }
+  }
+  if(sh.activeContracts && sh.activeContracts.nightContract){ s.stamRegenMult = Math.max(0.35, (s.stamRegenMult || 1) * 0.7); }
+  if(sh.activeContracts && sh.activeContracts.heavenTrial){ p.maxHp = 1; p.hp = 1; }
+};
+const auraFx = new Array(), metaDrops = new Array(); let auraTick = 0, spinHits = 0, spinCd = 0, maskSurgeT = 0, crateSpeedT = 0, lastCrateWave = 0;
+window.onMetaUltCast = function(){
+  if(typeof state === "undefined" || !state || !state.player) return;
+  const sh = getArrowShopData().shop, p = state.player;
+  if(sh.equippedRelic !== "aja_shard") return;
+  const dmg = Math.round(45 * (state.stats?.dmgMult || 1));
+  const foes = (state.enemies || new Array()).filter(e => e && e.hp > 0).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y)).slice(0, 3);
+  foes.forEach(en => {
+    if(typeof damageEnemy === "function") damageEnemy(en, dmg, true, 160, Math.atan2(en.y - p.y, en.x - p.x)); else en.hp -= dmg;
+    en.burnTimer = Math.max(en.burnTimer || 0, 2.5); en.burnDmg = Math.max(en.burnDmg || 0, Math.round(dmg * 0.25));
+    auraFx.push({ kind: "laser", x1: p.x, y1: p.y, x2: en.x, y2: en.y, life: 0.35, maxLife: 0.35 });
+  });
+  if(foes.length > 0 && typeof addFloater === "function") addFloater(p.x, p.y - 38, "AJA SOLAR REFRACTION!", "#facc15");
+};
+window.onMetaEnemyHit = function(en, dmg){
+  if(typeof state === "undefined" || !state || !state.player || !en) return;
+  const sh = getArrowShopData().shop, p = state.player;
+  if(sh.equippedRelic === "steel_ball" && spinCd <= 0){
+    spinHits++;
+    if(spinHits >= 8){
+      spinHits = 0; spinCd = 6.0;
+      const bonus = Math.max(6, Math.round((dmg || 15) * 0.18));
+      en.hp -= bonus; if((en.superArmor || 0) <= 0) en.stun = Math.max(en.stun || 0, 0.3);
+      auraFx.push({ kind: "hamon_step", x: en.x, y: en.y, r: 44, life: 0.35, maxLife: 0.35 });
+      if(typeof addFloater === "function") addFloater(en.x, en.y - 26, "GOLDEN SPIN +" + bonus, "#facc15");
+    }
+  }
+  if(en.hp <= 0){
+    if(sh.equippedRelic === "stone_mask") metaDrops.push({ kind: "orb", x: en.x, y: en.y, life: 4.5 });
+    if(sh.activeContracts && sh.activeContracts.nightContract){
+      auraFx.push({ kind: "vamp_step", x: en.x, y: en.y, r: 65, life: 0.35, maxLife: 0.35 });
+      if(Math.hypot(p.x - en.x, p.y - en.y) <= 68 && (p.invuln || 0) <= 0){ p.hp = Math.max(1, p.hp - Math.round(8 + (state.wave || 1) * 0.8)); }
+    }
+  }
+};
+window.stepAndDrawArrowAuras = function(ctx, dt){
+  if(typeof state === "undefined" || !state || !state.player || state.mode !== "playing") return;
+  const sh = getArrowShopData().shop, p = state.player, me = sh.masteryEnabled || {};
+  if(sh.activeContracts && sh.activeContracts.heavenTrial && (p.maxHp !== 1 || p.hp > 1)){ p.maxHp = 1; p.hp = Math.min(1, p.hp); }
+  if(dt > 0){
+    if(spinCd > 0) spinCd -= dt;
+    if(maskSurgeT > 0) maskSurgeT -= dt;
+    if(crateSpeedT > 0) crateSpeedT -= dt;
+    if(me.vitality !== false && (sh.mastery.vitality || 0) >= 5 && p.hp < p.maxHp){
+      const near = (state.enemies || new Array()).some(e => e && e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) < 260);
+      if(!near) p.hp = Math.min(p.maxHp, p.hp + 2.0 * dt);
+    }
+    if(sh.equippedRelic === "fedora" && (state.wave || 1) % 5 === 0 && lastCrateWave !== state.wave){
+      lastCrateWave = state.wave;
+      metaDrops.push({ kind: "crate", x: Math.max(80, Math.min(canvas.width - 80, p.x + 70)), y: p.y, life: 12.0 });
+    }
+    if(sh.activeContracts && sh.activeContracts.nightContract){
+      (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0 && !e._ncSpd){ e._ncSpd = true; e.speed = (e.speed || 90) * 1.25; } });
+    }
+    for(let i = metaDrops.length - 1; i >= 0; i--){
+      const d = metaDrops[i]; d.life -= dt;
+      if(Math.hypot(p.x - d.x, p.y - d.y) <= 36){
+        if(d.kind === "orb"){ p.hp = Math.min(p.maxHp, p.hp + 5); p.stam = Math.min(p.maxStam, p.stam + 8); maskSurgeT = 2.0; if(typeof addFloater === "function") addFloater(p.x, p.y - 28, "+5 HP BLOOD ORB!", "#f43f5e"); }
+        else if(d.kind === "crate"){ p.hp = Math.min(p.maxHp, p.hp + 15); state.lira = (state.lira || 0) + 20; crateSpeedT = 6.0; if(typeof addFloater === "function") addFloater(p.x, p.y - 32, "SPEEDWAGON SUPPLY (+15 HP / +20g)!", "#facc15"); }
+        metaDrops.splice(i, 1); continue;
       }
+      if(d.life <= 0) metaDrops.splice(i, 1);
     }
-    if(!ctx) return;
-    for(let i = auraFx.length - 1; i >= 0; i--){
-      const f = auraFx.at(i); f.life -= 0.016; if(f.life <= 0){ auraFx.splice(i, 1); continue; }
-      const t = 1 - (f.life / f.maxLife); ctx.save(); ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-      if(f.kind === "menacing"){ ctx.fillStyle = "#c084fc"; ctx.font = "900 14px sans-serif"; ctx.fillText("ゴ", f.x, f.y - t * 24); }
-      else if(f.kind === "hamon_step"){ ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * (0.4 + t * 0.7), f.r * 0.45 * (0.4 + t * 0.7), 0, 0, 6.283); ctx.stroke(); }
-      else if(f.kind === "vamp_step"){ ctx.fillStyle = "rgba(185,28,28,0.45)"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1 - t * 0.4), 0, 6.283); ctx.fill(); }
-      ctx.restore();
+    if(sh.equippedAura){
+      auraTick += dt;
+      if(sh.equippedAura === "menacing" && (p.ult || 0) >= 100 && auraTick >= 0.36){ auraTick = 0; auraFx.push({ kind: "menacing", x: p.x + (Math.random()-0.5)*46, y: p.y - 16, life: 0.9, maxLife: 0.9 }); }
+      else if(sh.equippedAura === "hamon_steps" && auraTick >= 0.22){ auraTick = 0; auraFx.push({ kind: "hamon_step", x: p.x, y: p.y + 10, r: 22, life: 0.45, maxLife: 0.45 }); }
+      else if(sh.equippedAura === "vamp_mist" && (p.dashTimer || 0) > 0 && auraTick >= 0.06){ auraTick = 0; auraFx.push({ kind: "vamp_step", x: p.x, y: p.y, r: 24, life: 0.35, maxLife: 0.35 }); }
     }
-  };
-  window.addEventListener("DOMContentLoaded", () => {
+  }
+  if(!ctx) return;
+  metaDrops.forEach(d => {
+    ctx.save();
+    if(d.kind === "orb"){ ctx.shadowColor = "#f43f5e"; ctx.shadowBlur = 12; ctx.fillStyle = "#f43f5e"; ctx.beginPath(); ctx.arc(d.x, d.y, 7, 0, 6.283); ctx.fill(); ctx.fillStyle = "#fecdd3"; ctx.beginPath(); ctx.arc(d.x - 2, d.y - 2, 2.5, 0, 6.283); ctx.fill(); }
+    else { ctx.shadowColor = "#facc15"; ctx.shadowBlur = 12; ctx.fillStyle = "#ca8a04"; ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(d.x - 11, d.y - 9, 22, 18, 4); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  });
+  for(let i = auraFx.length - 1; i >= 0; i--){
+    const f = auraFx[i]; f.life -= 0.016; if(f.life <= 0){ auraFx.splice(i, 1); continue; }
+    const t = 1 - (f.life / f.maxLife); ctx.save(); ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
+    if(f.kind === "menacing"){ ctx.fillStyle = "#c084fc"; ctx.font = "900 14px sans-serif"; ctx.fillText("ゴ", f.x, f.y - t * 24); }
+    else if(f.kind === "hamon_step"){ ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(f.x, f.y, f.r * (0.4 + t * 0.7), f.r * 0.45 * (0.4 + t * 0.7), 0, 0, 6.283); ctx.stroke(); }
+    else if(f.kind === "vamp_step"){ ctx.fillStyle = "rgba(185,28,28,0.45)"; ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1 - t * 0.4), 0, 6.283); ctx.fill(); }
+    else if(f.kind === "laser"){ ctx.shadowColor = "#facc15"; ctx.shadowBlur = 16; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 6 * (1 - t); ctx.beginPath(); ctx.moveTo(f.x1, f.y1); ctx.lineTo(f.x2, f.y2); ctx.stroke(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.5 * (1 - t); ctx.beginPath(); ctx.moveTo(f.x1, f.y1); ctx.lineTo(f.x2, f.y2); ctx.stroke(); }
+    ctx.restore();
+  }
+};window.addEventListener("DOMContentLoaded", () => {
     setInterval(() => {
       const badge = document.getElementById("jojo-meta-badge");
       if(badge && !badge.dataset.shopBound){
@@ -319,5 +398,8 @@ const AURA_ITEMS = new Array(
     }
   }, true);
 })();
+
+
+
 
 
