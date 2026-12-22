@@ -1,4 +1,9 @@
-﻿## v12.8 - SILVER CHARIOT & ANUBIS ECHO (Dec 21, 2026)
+﻿## v12.8.1 - SAGA & JOSEPH PART 2 HOTFIX (Dec 21, 2026)
+- Fixed Full Saga Part 1 Stage 2 (Waves 6–10) rendering the German Bunker Laboratory instead of **Windknight's Lot Zombie Graveyard**.
+- Fixed stale stage props and market carts bleeding across Saga stage transitions.
+- Separated **Joseph Joestar (Part 2)** and **Old Joseph (Part 3)** Skill Legendaries so Part 2 Joseph properly rolls Clacker Boomerang, Chicago Overdrive, Ripple Tripwire, and Your Next Line Is upgrades.
+- Tightened late-Saga (Waves 20–60) HP and damage scaling across every 10-wave bracket.
+## v12.8 - SILVER CHARIOT & ANUBIS ECHO (Dec 21, 2026)
 - Added unlockable fighter **Jean Pierre Polnareff & Silver Chariot** (24 Stand Arrows) with a dynamic **Sword-On vs. Sword-Off** kit: fencing thrusts / bare-knuckle martial M1s, Hora Hora Rush [Z], wall-ricocheting Shooting Star blade launch & magnetic recall [X], Million Pricks: Flash Perforation / 360-deg Acrobatic Cyclone [C], Chariot Parry & Blade-Catch Riposte [V], and Armor Off: Afterimage Waltz [R].
 - Added **4 Polnareff Skill Legendaries** ([Z], [X], [C], [V]) and **2 Uniques**: **Unshackled Fencer** (impales target with a pulsing needle-turret blade until death + 170px air-palms & vault-dash Cyclone) and **Phantom Waltz** (dashes spawn Afterimage Clones executing full Sword-On/Off [C] combos, with 0 CD & 12.5s duration during Armor Off).
 - Added unlockable Heritage for the Future Echo Skin **Anubis Polnareff** (18 Stand Arrows) featuring dual-wielded Anubis scimitar + rapier, Two-Step Phase Cleave [C], Counter-Learning Parry [V], Cursed Poison [X], and Possessed Armor Off [R].
@@ -49,4 +54,5 @@
 - finished full vanilla ice & cream rework (void erasure spiral, ricochet aim-dash, blind-spot ambush into throat-grab + cream sucker punch, and phase 2 spiral erasure of doom at 50%, 30%, and 15% hp)
 - fixed player knockback physics globally so heavy hits actually send you flying
 - upgraded F8 bug clip tool with live telemetry HUD and hooked up the player bug inbox
+
 
