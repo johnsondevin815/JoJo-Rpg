@@ -1346,7 +1346,7 @@ function openShop() {
   syncBossTestToolbar();
   HFTFAudio.setTrack("shop");
   HFTFAudio.playSFX("buy");
-  state.mode = "shop"; state.rerollCost = 12; rollShopCards();
+  state.mode = "shop"; state.rerollCost = 12 + Math.floor(Math.max(0, (state.wave || 1) - 1) * 1.5); rollShopCards();
   hideAllScreens(); document.getElementById("screen-shop").classList.remove("hidden"); renderShop();
 }
 
@@ -1394,14 +1394,14 @@ function rollShopCards() {
     }
     if (!chosen) chosen = UPGRADE_POOL[0];
     usedInRoll.add(chosen.id);
-    state.shopOffers[i] = { ...chosen, bought: false };
+    const _pScale = 1 + Math.max(0, (state.wave || 1) - 1) * 0.045 + (state.ownedUpgrades ? state.ownedUpgrades.length : 0) * 0.025; state.shopOffers[i] = { ...chosen, cost: Math.round((chosen.cost || 80) * _pScale / 5) * 5, bought: false };
   }
 }
 
 function rerollShop() {
   if (state.lira < state.rerollCost) return;
   state.lira -= state.rerollCost;
-  state.rerollCost += 6;
+  state.rerollCost += 6 + Math.floor((state.wave || 1) * 0.25);
   rollShopCards();
   renderShop();
 }
@@ -7072,6 +7072,7 @@ window.addEventListener("keydown", function(ev) { const p = window.state && stat
 
 
 window.addEventListener("keydown", function(ev) { const p = window.state && state.player; if (!p || state.mode !== "playing") return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "jotaro" && !(p.cds && p.cds.C > 0) && (p.stam || 0) >= 28 && !p._crusherReleasing) { p._aimingStarCrusher = true; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); window.addEventListener("keyup", function(ev) { const p = window.state && state.player; if (!p) return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && p._aimingStarCrusher) { p._aimingStarCrusher = false; p._crusherReleasing = true; try { if (typeof useSkill === "function") useSkill("C"); } finally { p._crusherReleasing = false; } ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); function _unusedDrawAbilityMaxRangeRings(ctx) { if (typeof state === "undefined" || state.mode !== "playing" || !state.player) return; const p = state.player, k = typeof keys !== "undefined" ? keys : {}; const chId = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : ""; const mx = typeof mouse !== "undefined" ? mouse.x : p.x, my = typeof mouse !== "undefined" ? mouse.y : p.y; if (chId === "jotaro" && (p._aimingStarCrusher || k["KeyC"]) && !(p.cds && p.cds.C > 0)) { const maxCr = 265, dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxCr ? p.x + (dx / d) * maxCr : mx, ty = d > maxCr ? p.y + (dy / d) * maxCr : my; ctx.save(); ctx.strokeStyle = "rgba(192,132,252,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxCr, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 38, 0, 6.283); ctx.stroke(); ctx.restore(); } if ((chId === "jotaro" || chId === "dio") && (state.tsAiming || k["KeyV"]) && !(p.cds && p.cds.V > 0)) { const maxTs = 320 * (state.stats && state.stats.vRadiusMult ? state.stats.vRadiusMult : 1), dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxTs ? p.x + (dx / d) * maxTs : mx, ty = d > maxTs ? p.y + (dy / d) * maxTs : my; ctx.save(); ctx.strokeStyle = "rgba(250,204,21,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxTs, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); } }
+
 
 
 

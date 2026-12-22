@@ -1,4 +1,7 @@
-﻿## v12.8.1 - SAGA & JOSEPH PART 2 HOTFIX (Dec 21, 2026)
+﻿## v12.8.2 - SHOP ECONOMY & PRICE SCALING HOTFIX (Dec 21, 2026)
+- Added progressive wave and owned-upgrade Lira price scaling (+4.5% per wave and +2.5% per owned upgrade) across all Tarot shop cards.
+- Scaled shop reroll starting cost and per-reroll increments progressively by wave across all modes.
+## v12.8.1 - SAGA & JOSEPH PART 2 HOTFIX (Dec 21, 2026)
 - Fixed Full Saga Part 1 Stage 2 (Waves 6–10) rendering the German Bunker Laboratory instead of **Windknight's Lot Zombie Graveyard**.
 - Fixed stale stage props and market carts bleeding across Saga stage transitions.
 - Separated **Joseph Joestar (Part 2)** and **Old Joseph (Part 3)** Skill Legendaries so Part 2 Joseph properly rolls Clacker Boomerang, Chicago Overdrive, Ripple Tripwire, and Your Next Line Is upgrades.
@@ -54,5 +57,6 @@
 - finished full vanilla ice & cream rework (void erasure spiral, ricochet aim-dash, blind-spot ambush into throat-grab + cream sucker punch, and phase 2 spiral erasure of doom at 50%, 30%, and 15% hp)
 - fixed player knockback physics globally so heavy hits actually send you flying
 - upgraded F8 bug clip tool with live telemetry HUD and hooked up the player bug inbox
+
 
 
