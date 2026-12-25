@@ -17,7 +17,7 @@ const HFTFAudio = (() => {
   }
 
   function tone(freq, endFreq, dur, type = "sawtooth", vol = 0.16, delay = 0) {
-    if (muted) return;
+    if (muted || document.hidden || (typeof state !== "undefined" && state && state.mode === "paused")) return;
     init();
     if (!ctx) return;
     const t0 = ctx.currentTime + delay;
@@ -37,7 +37,7 @@ const HFTFAudio = (() => {
   }
 
   function noise(dur, vol = 0.18, filterFreq = 1200, delay = 0) {
-    if (muted) return;
+    if (muted || document.hidden || (typeof state !== "undefined" && state && state.mode === "paused")) return;
     init();
     if (!ctx) return;
     const t0 = ctx.currentTime + delay;
@@ -64,7 +64,7 @@ const HFTFAudio = (() => {
 
   // HFTF Combat Sound Effects
   function playSFX(name, charId = "jotaro") {
-    if (muted) return;
+    if (muted || document.hidden || (typeof state !== "undefined" && state && state.mode === "paused")) return;
     init();
     if (name === "m1") {
       if (charId === "joseph") { noise(0.11, 0.22, 2400); tone(520, 190, 0.09, "triangle", 0.14); }
@@ -132,7 +132,7 @@ const HFTFAudio = (() => {
     step = 0;
     const ms = fastPhase ? Math.round(tr.tempo * 0.84) : tr.tempo;
     bgmTimer = setInterval(() => {
-      if (muted) return;
+      if (muted || document.hidden || (typeof state !== "undefined" && state && state.mode === "paused")) return;
       const idx = step % tr.bass.length;
       const bFreq = tr.bass[idx];
       const lFreq = tr.lead[idx];
@@ -162,3 +162,4 @@ const HFTFAudio = (() => {
 
   return { init, playSFX, setTrack, stopBGM, toggleMute, isMuted: () => muted };
 })();
+

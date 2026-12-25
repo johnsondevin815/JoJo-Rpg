@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg-dark: #0e0a16;
   --panel: rgba(20, 14, 34, 0.94);
   --border: #7c3aed;
@@ -99,7 +99,16 @@ h1.title {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  height: 495px !important;
+  max-height: 495px !important;
+  overflow-y: auto !important;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: #facc15 #0f172a;
 }
+.arc-list::-webkit-scrollbar, .char-list::-webkit-scrollbar { width: 6px; }
+.arc-list::-webkit-scrollbar-track, .char-list::-webkit-scrollbar-track { background: #0f172a; border-radius: 4px; }
+.arc-list::-webkit-scrollbar-thumb, .char-list::-webkit-scrollbar-thumb { background: #facc15; border-radius: 4px; }
 
 .select-item {
   background: rgba(255, 255, 255, 0.04);
@@ -468,4 +477,8 @@ button.sm {
 .rarity-uncommon { border-color: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.18); }
 .rarity-legendary { border-color: #fb923c; box-shadow: 0 0 20px rgba(251, 146, 60, 0.35); background: linear-gradient(180deg, rgba(67, 20, 7, 0.92), rgba(20, 14, 34, 0.96)); }
 .rarity-unique { border-color: #f43f5e; box-shadow: 0 0 26px rgba(244, 63, 94, 0.55); background: linear-gradient(180deg, rgba(76, 5, 25, 0.95), rgba(20, 14, 34, 0.98)); }
+
+
+
+.hud-top button, #hud button, button[id*='sfx'], button[id*='pause'], button[id*='menu'] { background: rgba(15, 23, 42, 0.90) !important; color: #f8fafc !important; border: 1.5px solid #475569 !important; box-shadow: 0 2px 8px rgba(0,0,0,0.45); }
 

@@ -283,7 +283,7 @@
       cFx.push({ x: p.x, y: p.y, r: 68, life: 0.32, maxLife: 0.32, col: "#38bdf8" });
       if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("dash"); return true;
     }
-    if(key === "R"){
+    if(key === "R"){ if(!state.debugInfCd && (p.ult || 0) < 100) return true; if(!state.debugInfCd) p.ult = 0;
       cAnim = { type: "R", t: 0, dur: 0.72 };
       const dmg = Math.round((sk.dmg || 145) * (s.dmgMult || 1) * (s.ultDmgMult || 1));
       const cx = typeof mouse !== "undefined" ? mouse.x : p.x + Math.cos(ang)*160;
@@ -605,3 +605,5 @@
     });
   };
 })();
+
+

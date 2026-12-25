@@ -41,7 +41,8 @@ const MASTERY_ITEMS = new Array(
 const FIGHTER_ITEMS = new Array(
   { id: "joseph_p3", name: "FIGHTER: Old Joseph Joestar (Part 3)", cost: 22, desc: "Unlocks Old Joseph (Part 3) & Hermit Purple: Thorny Whip Flurry [Z], Hermit Grapple & Dropkick [X], Hamon Vine Snare [C], Hermit Divination [V] & 1934 Cadillac Roadtrip [R]!" },
   { id: "polnareff", name: "FIGHTER: Jean Pierre Polnareff", cost: 24, desc: "Unlocks Polnareff & Silver Chariot: Hora Rush [Z], Shooting Star [X], Million Pricks [C], Chariot Parry [V] & Armor Off [R]!" },
-  { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22, desc: "Unlocks Caesar Zeppeli: Shabon Launcher [Z], Bubble Cutter [X], Bubble Trap [C], Barrier [V] & Lens [R]!" }
+  { id: "caesar", name: "FIGHTER: Caesar Anthonio Zeppeli", cost: 22, desc: "Unlocks Caesar Zeppeli: Shabon Launcher [Z], Bubble Cutter [X], Bubble Trap [C], Barrier [V] & Lens [R]!" },
+  { id: "koichi", name: "FIGHTER: Koichi Hirose (Echoes ACT 0-3)", cost: 22, desc: "Unlocks Koichi Hirose: Evolves from Egg Barrel Roll [ACT 0] -> Sound Imprint [ACT 1] -> Sizzle/Boing/Whoosh [ACT 2] -> THREE FREEZE [ACT 3]!" }
 );
 const SKIN_ITEMS = new Array(
   { id: "anubis_polnareff_echo", name: "ECHO SKIN: Anubis Polnareff (HFTF)", cost: 18, desc: "Unlocks Polnareff's Heritage for the Future Anubis Echo Skin: golden-blonde hair, crimson top, dark-gilded Chariot, back scabbard, dual-wielded Anubis scimitar, Two-Step Phase Cleave [C], Counter-Learning [V] & Cursed Poison [X]!" },
@@ -398,6 +399,7 @@ window.stepAndDrawArrowAuras = function(ctx, dt){
     }
   }, true);
 })();
+
 
 
 
