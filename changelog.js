@@ -1,5 +1,14 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.1 - HOTFIX & BALANCE",
+    date: "Dec 27, 2026",
+    notes: [
+      "UNIVERSAL ULT GAIN & BARRAGE BALANCE: Made Ultimate charge flat per-hit instead of scaling with raw damage, and tuned barrage and summon Ult gain.",
+      "DIO BRANDO (PART 1) TUNING: Fixed M1 claw hitbox and arm animation during Blood-High, capped active zombies at 5 with shorter lifespans and balanced damage, and fixed Zombie Master commands.",
+      "RINGO ROADAGAIN FIX: Fixed a bug where dashing granted +2 extra revolver bullets."
+    ]
+  },
+  {
     ver: "v14.0 - JOTARO EVOLUTION, DIO BRANDO & JONATHAN VFX",
     date: "Dec 27, 2026",
     notes: [
@@ -53,6 +62,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

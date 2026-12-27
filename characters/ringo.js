@@ -555,7 +555,7 @@
     }
 
         const dashing = (p.dashTimer || 0) > 0.01;
-    if(dashing && !p._rWasDash){ rAmmo = Math.min(6, rAmmo + 2); if(rAmmo > 0) rReloadT = 0; }
+    
     p._rWasDash = dashing;
 
     if(rShvSwingT > 0){
@@ -1152,6 +1152,7 @@
     ctx.restore();
   };
 })();
+
 
 
 
