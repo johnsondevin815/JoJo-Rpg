@@ -1,4 +1,13 @@
-﻿window.GAME_CHANGELOG = [{
+﻿window.GAME_CHANGELOG = [
+  {
+    ver: "v14.0 - JOTARO EVOLUTION, DIO BRANDO & JONATHAN VFX",
+    date: "Dec 27, 2026",
+    notes: [
+      "JOTARO KUJO (PART 3 & PART 4): Added Part 4 Jotaro Stand Arrow Evolution, refreshed Part 3 Jotaro animations & 2.5D VFX, and added Spark of Heaven & Time-Skipped Meteor Uniques.",
+      "DIO BRANDO (PART 1) REFRESH: Overhauled Dio Brando with holdable Space Ripper Stingy Eyes, Vaporization Freeze + Ice-Breakers, Carotid Blood-Drain, Undead Legion (Bruford, Tarkus & Knights), and Vampire King / Zombie Master Uniques.",
+      "JONATHAN VFX & CLEAN UNIQUE CARDS: Upgraded Jonathan's Hamon & Luck & Pluck 2.5D VFX and simplified all Unique card titles and descriptions."
+    ]
+  },{
   ver: "v13.0 - PART 4: DIAMOND IS UNBREAKABLE",
   date: "Dec 25, 2026",
   notes: [
@@ -44,6 +53,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 
