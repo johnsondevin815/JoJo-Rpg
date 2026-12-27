@@ -302,10 +302,7 @@ window.stepAndDrawArrowAuras = function(ctx, dt){
     }
     return false;
   }
-  window.getJojoDifficulty = function(){
-    const m = getArrowShopData();
-    return DIFF_CFG[m.difficulty] || DIFF_CFG.easy;
-  };
+  window.getJojoDifficulty = function(){ const m = getArrowShopData(), base = DIFF_CFG[m.difficulty] || DIFF_CFG.easy, bo = !!(m.activeContracts && m.activeContracts.bloodOath); return Object.assign({}, base, { hp: base.hp * (bo ? 1.4 : 1), dmg: base.dmg * (bo ? 1.15 : 1) }); };
   window.setJojoDifficulty = function(id){
     if(!DIFF_CFG[id]) return;
     if(isDifficultyLocked()){
@@ -400,6 +397,8 @@ window.stepAndDrawArrowAuras = function(ctx, dt){
     }
   }, true);
 })();
+
+
 
 
 

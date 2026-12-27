@@ -1,5 +1,14 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.2 — WAVE & BOSS SCALING BALANCE",
+    date: "Dec 27, 2026",
+    notes: [
+      "EQUALIZED BOSS HP TIERS (PARTS 1–4): Standardized base boss HP across all four Parts (1,500 Wave 5 / 2,200 Wave 10 / 3,000 Wave 15 / 3,500 Wave 19 / 4,200 Finale).",
+      "LATE-WAVE & DIFFICULTY SCALING: Added Wave 10+ boss HP (+8.5%/wave) & damage (+5.5%/wave) scaling, Part 4 Full Saga tier multipliers, and wired Difficulty + Pillar Man Blood Oath (+40% HP / +15% DMG) directly into all boss spawns.",
+      "BOSS STUN DIMINISHING RETURNS & DIO BEATDOWN FIX: Capped repeat boss stuns/freezes with immunity windows, made Hyper-Armor shatter ice blocks, and prevented Dio Brando's Beatdown [R] from self-charging Ultimate meter."
+    ]
+  },
+  {
     ver: "v14.1 - HOTFIX & BALANCE",
     date: "Dec 27, 2026",
     notes: [
@@ -62,6 +71,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

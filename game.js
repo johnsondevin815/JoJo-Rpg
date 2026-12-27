@@ -316,20 +316,20 @@ const CHARACTERS = {
 
 const BOSS_ROSTER = [
   { id: "test_dummy", part: 1, wave: 0, name: "Strict Test Dummy (Training)", hp: 999999, dmg: 0, speed: 0, color: "#94a3b8", weapon: "dummy" },
-  { id: "p1_5", part: 1, wave: 5, name: "Tarkus (Black Knight)", hp: 1150, dmg: 32, speed: 175, color: "#334155", weapon: "greatsword" },
-  { id: "p1_10", part: 1, wave: 10, name: "Bruford (Danse Macabre)", hp: 1650, dmg: 38, speed: 225, color: "#1e3a8a", weapon: "hair" },
-  { id: "p1_15", part: 1, wave: 15, name: "Wang Chan (Alchemist)", hp: 2150, dmg: 44, speed: 205, color: "#4d7c0f", weapon: "claws" },
-  { id: "p1_20", part: 1, wave: 20, name: "Dio Brando (Vampire)", hp: 3400, dmg: 55, speed: 245, color: "#7e22ce", weapon: "vampire", isFinal: true },
-  { id: "p2_5", part: 2, wave: 5, name: "Straizo (Space Ripper)", hp: 1250, dmg: 34, speed: 205, color: "#9333ea", weapon: "straizo" },
-  { id: "p2_10", part: 2, wave: 10, name: "Santana (Rib Blades)", hp: 1650, dmg: 38, speed: 200, color: "#9a3412", weapon: "blades" },
-  { id: "p2_15", part: 2, wave: 15, name: "Esidisi (Boiling Blood)", hp: 2150, dmg: 44, speed: 222, color: "#b91c1c", weapon: "flame" },
+  { id: "p1_5", part: 1, wave: 5, name: "Tarkus (Black Knight)", hp: 1500, dmg: 32, speed: 175, color: "#334155", weapon: "greatsword" },
+  { id: "p1_10", part: 1, wave: 10, name: "Bruford (Danse Macabre)", hp: 2200, dmg: 38, speed: 225, color: "#1e3a8a", weapon: "hair" },
+  { id: "p1_15", part: 1, wave: 15, name: "Wang Chan (Alchemist)", hp: 3000, dmg: 44, speed: 205, color: "#4d7c0f", weapon: "claws" },
+  { id: "p1_20", part: 1, wave: 20, name: "Dio Brando (Vampire)", hp: 4200, dmg: 55, speed: 245, color: "#7e22ce", weapon: "vampire", isFinal: true },
+  { id: "p2_5", part: 2, wave: 5, name: "Straizo (Space Ripper)", hp: 1500, dmg: 34, speed: 205, color: "#9333ea", weapon: "straizo" },
+  { id: "p2_10", part: 2, wave: 10, name: "Santana (Rib Blades)", hp: 2200, dmg: 38, speed: 200, color: "#9a3412", weapon: "blades" },
+  { id: "p2_15", part: 2, wave: 15, name: "Esidisi (Boiling Blood)", hp: 3000, dmg: 44, speed: 222, color: "#b91c1c", weapon: "flame" },
   { id: "p2_19", part: 2, wave: 19, name: "Wamuu (Sandstorm)", hp: 2750, dmg: 50, speed: 242, color: "#15803d", weapon: "wind" },
-  { id: "p2_20", part: 2, wave: 20, name: "Ultimate Lifeform Kars", hp: 3900, dmg: 60, speed: 265, color: "#a21caf", weapon: "lightblade", isFinal: true },
-  { id: "p3_5", part: 3, wave: 5, name: "Imposter Captain Tennille", hp: 1550, dmg: 38, speed: 215, color: "#0284c7", weapon: "bluemoon" },
-  { id: "p3_10", part: 3, wave: 10, name: "Wheel of Fortune (ZZ)", hp: 1850, dmg: 42, speed: 245, color: "#991b1b", weapon: "car" },
-  { id: "p3_15", part: 3, wave: 15, name: "Pet Shop (Horus)", hp: 2250, dmg: 46, speed: 260, color: "#38bdf8", weapon: "horus" },
+  { id: "p2_20", part: 2, wave: 20, name: "Ultimate Lifeform Kars", hp: 4200, dmg: 60, speed: 265, color: "#a21caf", weapon: "lightblade", isFinal: true },
+  { id: "p3_5", part: 3, wave: 5, name: "Imposter Captain Tennille", hp: 1500, dmg: 38, speed: 215, color: "#0284c7", weapon: "bluemoon" },
+  { id: "p3_10", part: 3, wave: 10, name: "Wheel of Fortune (ZZ)", hp: 2200, dmg: 42, speed: 245, color: "#991b1b", weapon: "car" },
+  { id: "p3_15", part: 3, wave: 15, name: "Pet Shop (Horus)", hp: 3000, dmg: 46, speed: 260, color: "#38bdf8", weapon: "horus" },
   { id: "p3_19", part: 3, wave: 19, name: "Vanilla Ice (Cream)", hp: 2850, dmg: 54, speed: 250, color: "#581c87", weapon: "cream" },
-  { id: "p3_20", part: 3, wave: 20, name: "DIO (The World)", hp: 4500, dmg: 68, speed: 270, color: "#ca8a04", weapon: "theworld", isFinal: true }
+  { id: "p3_20", part: 3, wave: 20, name: "DIO (The World)", hp: 4200, dmg: 68, speed: 270, color: "#ca8a04", weapon: "theworld", isFinal: true }
 ];
 
 const UPGRADE_POOL = [
@@ -927,9 +927,9 @@ function spawnEnemy() { const effectivePart = state.debugBgPart ? state.debugBgP
 
 function spawnBoss(b) {
   // Super-hard Boss multipliers for Full Saga Mode (Part 2 = 2.2x HP / 1.45x DMG, Part 3 = 3.8x HP / 1.9x DMG)
-  const hpMult = 1.35 * (!state.isMarathon ? 1 : (selectedArc.id === 3 ? 3.8 : selectedArc.id === 2 ? 2.2 : 1.15));
-  const dmgMult = 1.2 * (!state.isMarathon ? 1 : (selectedArc.id === 3 ? 1.9 : selectedArc.id === 2 ? 1.45 : 1.1));
-  const spdMult = !state.isMarathon ? 1 : (selectedArc.id === 3 ? 1.18 : selectedArc.id === 2 ? 1.1 : 1);
+  const hpMult = 1.35 * (!state.isMarathon ? 1 : (selectedArc.id === 4 ? 4.6 : selectedArc.id === 3 ? 3.8 : selectedArc.id === 2 ? 2.2 : 1.15));
+  const dmgMult = 1.2 * (!state.isMarathon ? 1 : (selectedArc.id === 4 ? 2.15 : selectedArc.id === 3 ? 1.9 : selectedArc.id === 2 ? 1.45 : 1.1));
+  const spdMult = !state.isMarathon ? 1 : (selectedArc.id === 4 ? 1.22 : selectedArc.id === 3 ? 1.18 : selectedArc.id === 2 ? 1.1 : 1);
 
   var _eDiff = (typeof getJojoDifficulty === "function") ? getJojoDifficulty() : { hp: 1, dmg: 1 }; var _eDiff = (typeof getJojoDifficulty === "function") ? getJojoDifficulty() : { hp: 1, dmg: 1 }; state.enemies.push({
     x: canvas.width / 2, y: b.weapon === "dummy" ? (canvas.height / 2) : 155, r: Math.round((b.isFinal ? 34 : 28) * (b.id === "p1_10" ? 1.5 : 1)),
@@ -946,7 +946,7 @@ function triggerBossHyperArmor(en) {
   const p = state.player;
   en.breakawayCd = 7.0;
   en.comboHitsTaken = 0;
-  en.stun = 0;
+  en.stun = 0; en.iceBlockTimer = 0;
   en.superArmor = 2.2;
   en.windup = 0.25;
   en.queuedMove = { id: "nova_blast", label: "HYPER ARMOR COUNTER!", windup: 0.25 };
@@ -969,13 +969,13 @@ function damageEnemy(en, amount, crit = false, knockback = 0, angle = 0) {
     if (en.phase === 2) scaledAmt *= 0.85;
   }
   const finalDmg = Math.max(1, Math.round(scaledAmt));
-  if (en.superArmor > 0) { en.stun = 0; en.stunTimer = 0; en.hitstun = 0; }
+  if (en.superArmor > 0) { en.stun = 0; en.iceBlockTimer = 0; en.stunTimer = 0; en.hitstun = 0; }
   if (en.type === "boss" && en.hp - finalDmg > 0) {
     const nowMs = performance.now();
     if (!en._burstStart || nowMs - en._burstStart > 2800) { en._burstStart = nowMs; en._burstAcc = 0; }
     en._burstAcc += finalDmg;
     if (en._burstAcc >= (en.maxHp || 1000) * 0.35 && (!en._burstCd || nowMs - en._burstCd > 6500)) {
-      en._burstCd = nowMs; en._burstAcc = 0; en.stun = 0; en.superArmor = Math.max(en.superArmor || 0, 1.4);
+      en._burstCd = nowMs; en._burstAcc = 0; en.stun = 0; en.iceBlockTimer = 0; en.superArmor = Math.max(en.superArmor || 0, 1.4);
       state.shake = Math.max(state.shake || 0, 14);
       state.effects.push({ type: "water_ripple", x: en.x, y: en.y, r: 210, color: "#facc15", life: 0.45, maxLife: 0.45 });
       if (state.player && Math.hypot(state.player.x - en.x, state.player.y - en.y) <= 220) {
@@ -1002,7 +1002,7 @@ function damageEnemy(en, amount, crit = false, knockback = 0, angle = 0) {
   }
 
   // Anti-Infinite Combo Hyper-Armor check for Mini-Bosses & Final Bosses
-  if (en.type === "boss" && en.superArmor <= 0) {
+  if (en.type === "boss" && en.stun > 0) { const _nowS = performance.now(); const _repS = (_nowS - (en._lastBossStun || 0)) < 6500; const _capS = _repS ? 0.65 : 1.35; if (en.stun > _capS) en.stun = _capS; if (!en._stunStamped) { en._stunStamped = true; en._lastBossStun = _nowS; } } else if (en.type === "boss") { en._stunStamped = false; } if (en.type === "boss" && en.superArmor <= 0) {
     en.comboHitsTaken = (en.comboHitsTaken || 0) + 1;
     en.comboResetTimer = 1.2;
     if (en.breakawayCd <= 0 && (en.comboHitsTaken >= 4 || en.stun > 0)) {
@@ -2281,7 +2281,7 @@ function update(dt) { dt = Math.min(Math.max(dt || 0, 0), 0.05); if (state.effec
       // Tactical Movement
       const regTick = window.getRegisteredBoss && window.getRegisteredBoss(en); if (regTick && regTick.tick && regTick.tick(en, ang, dist, dt)) return;
       if (en.dbmDiveCd > 0) en.dbmDiveCd -= dt; if (en.dbmState && tickDbmDiveState(en, dt)) return; if (en.wofState && tickWofState(en, dt)) return; if (typeof tickPart4EnemyAI === "function" && tickPart4EnemyAI(en, dt, ang, dist)) return; en.angle = ang;
-      if (en._donutSeq || en._offscreen) { en.vx = 0; en.vy = 0; return; } if (en.weapon === "car") { updateWheelOfFortuneAI(en, ang, dist, dt); return; } if (en.weapon === "cream") { const r = en.hp / (en.maxHp || 1); if (r <= 0.5 && !en.vcP2_50) { en.vcP2_50 = true; execVanillaIcePhase2(en, ang, 1); } else if (r <= 0.3 && !en.vcP2_30) { en.vcP2_30 = true; execVanillaIcePhase2(en, ang, 2); } else if (r <= 0.15 && !en.vcP2_15) { en.vcP2_15 = true; execVanillaIcePhase2(en, ang, 3); } if (en.vcState === "neutral") { en.superArmor = 0; } else { en.stun = 0; en.stunTimer = 0; en.hitstun = 0; } if (en.vcHitCd > 0) en.vcHitCd = Math.max(0, en.vcHitCd - dt); if (en.vcAmbushCd > 0) en.vcAmbushCd = Math.max(0, en.vcAmbushCd - dt); if (tickVanillaIceMove(en, dt)) return; if (updateVanillaIceSearchAI(en, state.player, dt)) { en.windup = 0; return; } } if (en.weapon === "horus" && en.horusStreetFreezeCd > 0) en.horusStreetFreezeCd = Math.max(0, en.horusStreetFreezeCd - dt); if (en.weapon === "horus" && en.talonHoldTimer > 0) { en.talonHoldTimer = Math.max(0, en.talonHoldTimer - dt); return; } if (en.weapon === "horus" && tickHorusFrostCone(en, dt)) return; if (en.weapon === "horus" && tickHorusStreetBeam(en, dt)) return; const idealDist = (en.weapon === "water" || en.weapon === "ice" || en.weapon === "horus") ? 285 : 185;
+      if (en._donutSeq || en._offscreen) { en.vx = 0; en.vy = 0; return; } if (en.weapon === "car") { updateWheelOfFortuneAI(en, ang, dist, dt); return; } if (en.weapon === "cream") { const r = en.hp / (en.maxHp || 1); if (r <= 0.5 && !en.vcP2_50) { en.vcP2_50 = true; execVanillaIcePhase2(en, ang, 1); } else if (r <= 0.3 && !en.vcP2_30) { en.vcP2_30 = true; execVanillaIcePhase2(en, ang, 2); } else if (r <= 0.15 && !en.vcP2_15) { en.vcP2_15 = true; execVanillaIcePhase2(en, ang, 3); } if (en.vcState === "neutral") { en.superArmor = 0; } else { en.stun = 0; en.iceBlockTimer = 0; en.stunTimer = 0; en.hitstun = 0; } if (en.vcHitCd > 0) en.vcHitCd = Math.max(0, en.vcHitCd - dt); if (en.vcAmbushCd > 0) en.vcAmbushCd = Math.max(0, en.vcAmbushCd - dt); if (tickVanillaIceMove(en, dt)) return; if (updateVanillaIceSearchAI(en, state.player, dt)) { en.windup = 0; return; } } if (en.weapon === "horus" && en.horusStreetFreezeCd > 0) en.horusStreetFreezeCd = Math.max(0, en.horusStreetFreezeCd - dt); if (en.weapon === "horus" && en.talonHoldTimer > 0) { en.talonHoldTimer = Math.max(0, en.talonHoldTimer - dt); return; } if (en.weapon === "horus" && tickHorusFrostCone(en, dt)) return; if (en.weapon === "horus" && tickHorusStreetBeam(en, dt)) return; const idealDist = (en.weapon === "water" || en.weapon === "ice" || en.weapon === "horus") ? 285 : 185;
       const strafeDir = Math.sin(performance.now() * 0.002 + en.r) > 0 ? 1 : -1;
       const moveAng = dist > idealDist + 40 ? ang : dist < idealDist - 40 ? ang + Math.PI : ang + (Math.PI / 2) * strafeDir;
       en.x += Math.cos(moveAng) * en.speed * 0.85 * dt;
@@ -5674,7 +5674,7 @@ if (ef.type === "toxic_pool" && !ef.isBoilingBlood) { drawToxicAcidPool(ctx, ef,
         // Dark-Purple Helmet Plume
         ctx.fillStyle = "#581c87";
         ctx.beginPath(); ctx.moveTo(3, 0); ctx.lineTo(-11, -4); ctx.lineTo(-9, 0); ctx.lineTo(-11, 4); ctx.closePath(); ctx.fill();
-      } else if (window.getRegisteredBoss && window.getRegisteredBoss(en) && window.getRegisteredBoss(en).draw) { window.getRegisteredBoss(en).draw(ctx, en); } else if (en.weapon === "cream") { const r = en.hp / (en.maxHp || 1); if (r <= 0.5 && !en.vcP2_50) { en.vcP2_50 = true; execVanillaIcePhase2(en, ang, 1); } else if (r <= 0.3 && !en.vcP2_30) { en.vcP2_30 = true; execVanillaIcePhase2(en, ang, 2); } else if (r <= 0.15 && !en.vcP2_15) { en.vcP2_15 = true; execVanillaIcePhase2(en, ang, 3); } if (en.vcState === "neutral") { en.superArmor = 0; } else { en.stun = 0; en.stunTimer = 0; en.hitstun = 0; } drawVanillaIceAndCreamModel(ctx, en); } else if (false) {
+      } else if (window.getRegisteredBoss && window.getRegisteredBoss(en) && window.getRegisteredBoss(en).draw) { window.getRegisteredBoss(en).draw(ctx, en); } else if (en.weapon === "cream") { const r = en.hp / (en.maxHp || 1); if (r <= 0.5 && !en.vcP2_50) { en.vcP2_50 = true; execVanillaIcePhase2(en, ang, 1); } else if (r <= 0.3 && !en.vcP2_30) { en.vcP2_30 = true; execVanillaIcePhase2(en, ang, 2); } else if (r <= 0.15 && !en.vcP2_15) { en.vcP2_15 = true; execVanillaIcePhase2(en, ang, 3); } if (en.vcState === "neutral") { en.superArmor = 0; } else { en.stun = 0; en.iceBlockTimer = 0; en.stunTimer = 0; en.hitstun = 0; } drawVanillaIceAndCreamModel(ctx, en); } else if (false) {
         // WAVE 15: VANILLA ICE & CREAM (Skull-Crowned Void Stand + Vanilla Ice)
         // Cream Hovering Over Shoulder
         ctx.save();
@@ -7663,6 +7663,9 @@ window.addEventListener("keydown", function(ev) { const p = window.state && stat
 
 
 window.addEventListener("keydown", function(ev) { const p = window.state && state.player; if (!p || state.mode !== "playing") return; if (false && (ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "jotaro" && !(typeof JoJoEvolutions !== "undefined" && JoJoEvolutions.isEvolved("jotaro")) && !(p.cds && p.cds.C > 0) && (p.stam || 0) >= 28 && !p._crusherReleasing) { if (false) p._aimingStarCrusher = true; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); window.addEventListener("keyup", function(ev) { const p = window.state && state.player; if (!p) return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && p._aimingStarCrusher) { p._aimingStarCrusher = false; p._crusherReleasing = true; try { if (typeof useSkill === "function") useSkill("C"); } finally { p._crusherReleasing = false; } ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); function _unusedDrawAbilityMaxRangeRings(ctx) { if (typeof state === "undefined" || state.mode !== "playing" || !state.player) return; const p = state.player, k = typeof keys !== "undefined" ? keys : {}; const chId = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : ""; const mx = typeof mouse !== "undefined" ? mouse.x : p.x, my = typeof mouse !== "undefined" ? mouse.y : p.y; if (chId === "jotaro" && (p._aimingStarCrusher || k["KeyC"]) && !(p.cds && p.cds.C > 0)) { const maxCr = 265, dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxCr ? p.x + (dx / d) * maxCr : mx, ty = d > maxCr ? p.y + (dy / d) * maxCr : my; ctx.save(); ctx.strokeStyle = "rgba(192,132,252,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxCr, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 38, 0, 6.283); ctx.stroke(); ctx.restore(); } if ((chId === "jotaro" || chId === "dio") && (state.tsAiming || k["KeyV"]) && !(p.cds && p.cds.V > 0)) { const maxTs = 320 * (state.stats && state.stats.vRadiusMult ? state.stats.vRadiusMult : 1), dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxTs ? p.x + (dx / d) * maxTs : mx, ty = d > maxTs ? p.y + (dy / d) * maxTs : my; ctx.save(); ctx.strokeStyle = "rgba(250,204,21,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxTs, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); } }
+
+
+
 
 
 
