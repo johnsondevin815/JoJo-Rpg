@@ -478,13 +478,7 @@ if(j4Wall){
     ctx.fillStyle = st.trim; ctx.fillRect(-3, -7, 6, 14);
     ctx.restore();
   });
-  j4Shots.forEach(b => {
-    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.ang);
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(4, 0); ctx.stroke();
-    ctx.fillStyle = "#f8fafc"; ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.arc(0, 0, 7, 0, 6.283); ctx.fill(); ctx.stroke();
-    ctx.restore();
-  });
+  j4Shots.forEach(b => { if(typeof drawSteelBearingProjectile === "function") drawSteelBearingProjectile(ctx, b.x, b.y, b.ang, b.rail ? 1.28 : 1.0, false, b.rail ? "#f472b6" : "#38bdf8"); });
   j4Shards.forEach(sh => {
     if(sh.trail.length > 1){
       ctx.save(); ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 3.5;
@@ -543,6 +537,7 @@ ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3 * a; ctx.stroke();
   });
 };
 })();
+
 
 
 

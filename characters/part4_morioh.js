@@ -4264,7 +4264,7 @@ window.tickAndDrawKiraBossVFX = function(ctx, ef){
         ef.boss.hp = Math.round(ef.startHp + (ef.targetHp - ef.startHp) * rFrac);
       }
     }
-    if(p && prog < 0.86){
+    if(p && !ef.isPlayerBtd && prog < 0.86){
       p.vx = 0; p.vy = 0; p.kbVx = 0; p.kbVy = 0;
       p.stun = Math.max(p.stun || 0, 0.25); p.stunTimer = Math.max(p.stunTimer || 0, 0.25);
       if(prog >= 0.55){
@@ -4284,18 +4284,6 @@ window.tickAndDrawKiraBossVFX = function(ctx, ef){
       const radW = ((wr * 145 + prog * 340) % 760) + 60;
       ctx.strokeStyle = wr % 2 === 0 ? "rgba(16,185,129," + (0.28 * env).toFixed(3) + ")" : "rgba(168,85,247," + (0.26 * env).toFixed(3) + ")";
       ctx.lineWidth = 2.0; ctx.beginPath(); ctx.arc(cx, cy, radW, 0, 6.283); ctx.stroke();
-    }
-    // 64 High-Velocity Spatial Warp Lines (Emerald-Green, Gold & Violet Curved Streaks)
-    for(let st = 0; st < 64; st++){
-      const sa = (st / 64) * 6.283 - prog * (st % 2 === 0 ? 4.2 : 3.1);
-      const rIn = 55 + ((st * 29) % 90);
-      const rOut = 880;
-      const curve = (st % 2 === 0 ? 0.28 : -0.22);
-      ctx.strokeStyle = st % 4 === 0 ? "rgba(250,204,21," + (0.62 * env).toFixed(3) + ")" : (st % 3 === 0 ? "rgba(192,132,252," + (0.58 * env).toFixed(3) + ")" : "rgba(16,185,129," + (0.68 * env).toFixed(3) + ")");
-      ctx.lineWidth = st % 5 === 0 ? 4.8 : (st % 2 === 0 ? 3.2 : 2.0);
-      ctx.beginPath(); ctx.moveTo(cx + Math.cos(sa) * rIn, cy + Math.sin(sa) * rIn);
-      ctx.quadraticCurveTo(cx + Math.cos(sa + curve * 0.5) * 420, cy + Math.sin(sa + curve * 0.5) * 420, cx + Math.cos(sa + curve) * rOut, cy + Math.sin(sa + curve) * rOut);
-      ctx.stroke();
     }
     // Floating dimensional void particles & glowing spatial dust motes
     for(let pt = 0; pt < 36; pt++){
@@ -4326,18 +4314,18 @@ window.tickAndDrawKiraBossVFX = function(ctx, ef){
     ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(hourHand) * 94, Math.sin(hourHand) * 94); ctx.stroke();
     ctx.restore();
     // 3. Act 2 (prog 0.22..0.56): Miniature Killer Queen Diving Into the Player's Eye!
-    if(p && typeof drawKillerQueenStand === "function" && prog >= 0.20 && prog <= 0.60){
+    const _btdVictim = (ef.isPlayerBtd && ef.victim && ef.victim.hp > 0) ? ef.victim : p; if(_btdVictim && typeof drawKillerQueenStand === "function" && prog >= 0.20 && prog <= 0.60){
       const diveP = Math.min(1, Math.max(0, (prog - 0.20) / 0.35));
-      const mqX = ef.startKx + (p.x - ef.startKx) * diveP;
-      const mqY = ef.startKy + (p.y - ef.startKy) * diveP - Math.sin(diveP * Math.PI) * 56;
+      const mqX = ef.startKx + (_btdVictim.x - ef.startKx) * diveP;
+      const mqY = ef.startKy + (_btdVictim.y - ef.startKy) * diveP - Math.sin(diveP * Math.PI) * 56;
       const mqScale = 1.05 * (1 - diveP * 0.72);
       ctx.save(); ctx.translate(mqX, mqY);
-      drawKillerQueenStand(ctx, 0, 0, Math.atan2(p.y - mqY, p.x - mqX), true, 1.0, prog * 30, Math.max(0.26, mqScale));
+      drawKillerQueenStand(ctx, 0, 0, Math.atan2(_btdVictim.y - mqY, _btdVictim.x - mqX), false, 0, prog * 30, Math.max(0.26, mqScale));
       ctx.restore();
       if(diveP >= 0.95 && !ef.eyeHit){
         ef.eyeHit = true;
-        if(typeof window.spawnKiraBossExplosion === "function") window.spawnKiraBossExplosion(p.x, p.y, 145, "#f472b6");
-        if(typeof addFloater === "function") addFloater(p.x, p.y - 46, "KILLER QUEEN IS INSIDE YOUR EYE!!", "#facc15");
+        if(typeof window.spawnKiraBossExplosion === "function") window.spawnKiraBossExplosion(_btdVictim.x, _btdVictim.y, 165, "#f472b6"); if(ef.isPlayerBtd && typeof damageEnemy === "function") damageEnemy(_btdVictim, ef.dmg || 220, true, 480, 0);
+        if(typeof addFloater === "function") addFloater(_btdVictim.x, _btdVictim.y - 46, "KILLER QUEEN IS INSIDE YOUR EYE!!", "#facc15");
         if(typeof hurtPlayer === "function") hurtPlayer(ef.dmg);
       }
     }
@@ -4361,7 +4349,7 @@ window.tickAndDrawKiraBossVFX = function(ctx, ef){
       if(boomIdx > ef.boomStep && ef.boomStep < 5){
         ef.boomStep++;
         const ba = (ef.boomStep / 5) * 6.283 + prog * 2;
-        if(typeof window.spawnKiraBossExplosion === "function") window.spawnKiraBossExplosion(cx + Math.cos(ba) * 185, cy + Math.sin(ba) * 145, 145, ef.boomStep % 2 === 0 ? "#f472b6" : "#facc15");
+        const bx = (ef.isPlayerBtd ? ef.startKx : cx) + Math.cos(ba) * 195, by = (ef.isPlayerBtd ? ef.startKy : cy) + Math.sin(ba) * 155; if(typeof window.spawnKiraBossExplosion === "function") window.spawnKiraBossExplosion(bx, by, 155, ef.boomStep % 2 === 0 ? "#f472b6" : "#facc15"); if(ef.isPlayerBtd && typeof damageEnemy === "function") (state.enemies || new Array()).forEach(en => { if(en && en.hp > 0 && Math.hypot(en.x - bx, en.y - by) <= 165) damageEnemy(en, Math.round((ef.dmg || 220) * 0.45), false, 360, ba); });
       }
     }
     // Highlight Kira & Player inside the void with vibrant magenta/gold temporal auras
@@ -4429,6 +4417,11 @@ window.triggerKiraAmbulanceDefeat = function(en){
   const amb = (typeof state !== "undefined" && state.props) ? state.props.find(pr => pr && pr.kind === "morioh_ambulance") : null;
   state.effects.push({ type: "kira_ambulance_finisher", boss: en, kx: en.x, ky: en.y, startX: amb ? amb.x : en.x + 280, startY: amb ? amb.y : en.y + 80, life: 2.15, maxLife: 2.15, crushed: false });
 };
+
+
+
+
+
 
 
 

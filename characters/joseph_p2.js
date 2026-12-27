@@ -10,7 +10,7 @@
     if(typeof addFloater === "function") addFloater(p.x, p.y - 48, "1938 BIPLANE STRAFE: OVERHEAD BULLET RAIN!!", "#facc15");
     josBiplane = { x: p.x - 420, y: p.y - 110, t: 0, dur: 2.8, tick: 0, angle: p.angle, dmgBase: 9 * (s.dmgMult || 1) * (s.ultDmgMult || 1) };
   };
-  window.handleJosephP2Skill = function(key, sk, p, lockedAngle){
+  window.handleJosephP2Skill = function(key, sk, p, lockedAngle){ if(key !== "X" && key !== "C" && key !== "V") return false;
     if(key === "C"){
       if(josSpool){
         josTraps.push({ x1: josSpool.x1, y1: josSpool.y1, x2: p.x, y2: p.y, life: 7.5 + (s.josWireDur || 0), tick: 0, dmg: josSpool.dmg });
@@ -19,7 +19,7 @@
         if(typeof addFloater === "function") addFloater(p.x, p.y - 38, "HAMON TRIPWIRE SET!!", "#facc15");
         return true;
       }
-      if(!state.debugInfCd){
+      if(!state.debugInfCd && !(state.isBossArena && state.testInfCd)){
         if((p.cds && p.cds.C > 0) || (p.stam || 0) < (sk.stam || 0)) return true;
         p.stam -= (sk.stam || 0); if(!p.cds) p.cds = {};
         p.cds.C = (sk.cd || 8.5) * (state.stats && state.stats.cdMult ? state.stats.cdMult : 1);
@@ -30,7 +30,7 @@
       if(typeof addFloater === "function") addFloater(p.x, p.y - 38, "SPOOLING HAMON WIRE — WALK TO STRETCH!!", "#facc15");
       return true;
     }
-    if(!state.debugInfCd){
+    if(!state.debugInfCd && !(state.isBossArena && state.testInfCd)){
       if((p.cds && p.cds[key] > 0) || (p.stam || 0) < (sk.stam || 0)) return true;
       p.stam -= (sk.stam || 0); if(!p.cds) p.cds = {};
       p.cds[key] = (sk.cd || 6) * (state.stats && state.stats.cdMult ? state.stats.cdMult : 1);
@@ -444,3 +444,4 @@
   if(typeof renderMenuSelectors === "function") renderMenuSelectors();
   window.addEventListener("load", () => { if(typeof renderMenuSelectors === "function") renderMenuSelectors(); });
 })();
+
