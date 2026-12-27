@@ -73,6 +73,17 @@
     else { const knt = kind === "knight"; state.allies.push({ ghoulType: state.allies.length % 3, isKnight: knt, _dio1Ghoul: true, x: gx, y: gy, r: knt ? 19 : 15, hp: knt ? 280 : 145, maxHp: knt ? 280 : 145, dmg: Math.round(baseD * (knt ? 0.46 : 0.32)), speed: knt ? 265 : 235, attackCd: 0.38, life: 20.0, maxLife: 20.0 }); }
   }
 
+  function commandD1Undead(tx, ty, dmg){
+    if(!hasZM() || d1CmdCd > 0 || !state.allies || state.allies.length === 0) return;
+    const xr0 = (state.stats && state.stats.dio1XRank) || 0, zr0 = (state.stats && state.stats.dio1ZRank) || 0;
+    d1CmdCd = Math.max(1.4, 3.2 - xr0 * 0.6); dmg = Math.round(dmg * (1 + zr0 * 0.20));
+    state.allies.forEach(al => {
+      if(!al || al.hp <= 0) return; const a0 = Math.atan2(ty - al.y, tx - al.x); al.angle = a0;
+      if(al.isBruford){ d1Whips.push({ x1: al.x, y1: al.y, x2: tx, y2: ty, life: 0.34, maxLife: 0.34 }); (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= 135){ e.x += (tx - e.x) * 0.55; e.y += (ty - e.y) * 0.55; e.stun = Math.max(e.stun || 0, 1.2); if(typeof damageEnemy === "function") damageEnemy(e, Math.round(dmg * 0.55), true, 0, a0); } }); }
+      else if(al._isTarkus){ al.x = tx - Math.cos(a0) * 28; al.y = ty - Math.sin(a0) * 28; al.standExtend = 0.42; state.shake = Math.max(state.shake || 0, 22); d1Fx.push({ type: "eclipse_pulse", x: tx, y: ty, r: 130, life: 0.36, maxLife: 0.36 }); (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0 && Math.hypot(e.x - tx, e.y - ty) <= 130){ shatterD1Enemy(e, dmg, a0); if(typeof damageEnemy === "function") damageEnemy(e, Math.round(dmg * 0.75), true, 240, a0); } }); }
+      else { al.x += Math.cos(a0) * 52; al.y += Math.sin(a0) * 52; }
+    });
+  }
   window.stepDioP1 = function(dt){
     if(!isDio1()){ window._dio1Pose = null; return; } if(typeof CHARACTERS !== "undefined" && CHARACTERS.dio_p1 && CHARACTERS.dio_p1.skills && CHARACTERS.dio_p1.skills.R){ const want = hasKing() ? "Vampire Beatdown" : "Night of Windknight's Lot"; if(CHARACTERS.dio_p1.skills.R.name !== want) CHARACTERS.dio_p1.skills.R.name = want; }
     const p = state.player, s = state.stats || {}; if(!p) return;
@@ -198,6 +209,7 @@ function stepD1VBeat(f, p, dt){
   if(d1Act && d1Act.type === "drain" && d1Act.phase === 1 && d1Act.tgt && p){ const tg = d1Act.tgt, hx0 = p.x + Math.cos(d1Act.ang) * 28, hy0 = p.y + Math.sin(d1Act.ang) * 28; ctx.save(); ctx.strokeStyle = "#fca5a5"; ctx.fillStyle = "rgba(220,38,38,0.65)"; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.ellipse(hx0, hy0, 8 + Math.sin(performance.now() * 0.04) * 2, 13, d1Act.ang, 0, 6.283); ctx.fill(); ctx.stroke(); for(let v = 0; v < 4; v++){ const ph = ((performance.now() * 0.0065) + v * 0.25) % 1, vx0 = tg.x + (p.x - tg.x) * ph, vy0 = tg.y + (p.y - tg.y) * ph + Math.sin(ph * 6.28 + v) * 6; ctx.strokeStyle = (d1Act.wasFrozen && v % 2 === 1) ? "#38bdf8" : (v % 2 === 0 ? "#dc2626" : "#f43f5e"); ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(tg.x, tg.y); ctx.quadraticCurveTo((tg.x + p.x) * 0.5, (tg.y + p.y) * 0.5 - 12 + v * 8, p.x, p.y); ctx.stroke(); ctx.fillStyle = "#fecaca"; ctx.beginPath(); ctx.arc(vx0, vy0, 4.0, 0, 6.283); ctx.fill(); } ctx.restore(); }
 };
 })();
+
 
 
 
