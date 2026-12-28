@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.2.1 — BOSS HYPER-ARMOR & STUN FIX",
+    date: "Dec 27, 2026",
+    notes: [
+      "BOSS HYPER-ARMOR STUN NEGATION: Enforced per-frame stun and freeze immunity while Boss Hyper Armor is active, lowered breakaway cooldown from 7.0s to 3.8s (at 3 hits or any stun/freeze), and increased Hyper Armor duration to 3.0s.",
+      "JOTARO BEATDOWN ULT FIX: Prevented Jotaro's Beatdown [R] ticks from self-charging Ultimate meter."
+    ]
+  },
+  {
     ver: "v14.2 — WAVE & BOSS SCALING BALANCE",
     date: "Dec 27, 2026",
     notes: [
@@ -71,6 +79,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

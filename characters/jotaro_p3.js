@@ -216,7 +216,7 @@
         const dx = e.x - ox, dy = e.y - oy, dist = Math.hypot(dx, dy), df = Math.abs(Math.atan2(Math.sin(Math.atan2(dy, dx) - a), Math.cos(Math.atan2(dy, dx) - a)));
         if(dist <= 270 && df <= 0.78){
           const pa = Math.atan2(pullY - e.y, pullX - e.x); e.x += Math.cos(pa) * 340 * dt; e.y += Math.sin(pa) * 340 * dt; e.stun = Math.max(e.stun || 0, 0.45);
-          if(jp3Act.tick <= 0 && typeof damageEnemy === "function") damageEnemy(e, Math.max(3, Math.round(jp3Act.dmg * 0.28)), false, 0, pa);
+          if(jp3Act.tick <= 0 && typeof damageEnemy === "function"){ window._noUltGain = true; try { damageEnemy(e, Math.max(3, Math.round(jp3Act.dmg * 0.28)), false, 0, pa); } finally { window._noUltGain = false; } }
         }
       });
       if(state.projectiles){ for(let pi = state.projectiles.length - 1; pi >= 0; pi--){ const pr = state.projectiles[pi]; if(pr && !pr.fromPlayer && Math.hypot(pr.x - ox, pr.y - oy) <= 250){ const df = Math.abs(Math.atan2(Math.sin(Math.atan2(pr.y - oy, pr.x - ox) - a), Math.cos(Math.atan2(pr.y - oy, pr.x - ox) - a))); if(df <= 0.82) state.projectiles.splice(pi, 1); } } }
@@ -405,6 +405,7 @@ if(jp3Imp && jp3Imp.isFin){ const iu = jp3Imp.t / jp3Imp.dur, inv = iu < 0.52; c
 }
 };
 })();
+
 
 
 

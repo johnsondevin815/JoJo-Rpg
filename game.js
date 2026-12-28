@@ -944,10 +944,10 @@ function spawnBoss(b) {
 
 function triggerBossHyperArmor(en) {
   const p = state.player;
-  en.breakawayCd = 7.0;
+  en.breakawayCd = 3.8;
   en.comboHitsTaken = 0;
   en.stun = 0; en.iceBlockTimer = 0;
-  en.superArmor = 2.2;
+  en.superArmor = 3.0;
   en.windup = 0.25;
   en.queuedMove = { id: "nova_blast", label: "HYPER ARMOR COUNTER!", windup: 0.25 };
   state.shake = 10;
@@ -1005,7 +1005,7 @@ function damageEnemy(en, amount, crit = false, knockback = 0, angle = 0) {
   if (en.type === "boss" && en.stun > 0) { const _nowS = performance.now(); const _repS = (_nowS - (en._lastBossStun || 0)) < 6500; const _capS = _repS ? 0.65 : 1.35; if (en.stun > _capS) en.stun = _capS; if (!en._stunStamped) { en._stunStamped = true; en._lastBossStun = _nowS; } } else if (en.type === "boss") { en._stunStamped = false; } if (en.type === "boss" && en.superArmor <= 0) {
     en.comboHitsTaken = (en.comboHitsTaken || 0) + 1;
     en.comboResetTimer = 1.2;
-    if (en.breakawayCd <= 0 && (en.comboHitsTaken >= 4 || en.stun > 0)) {
+    if (en.breakawayCd <= 0 && (en.comboHitsTaken >= 3 || en.stun > 0 || en.iceBlockTimer > 0)) {
       triggerBossHyperArmor(en);
     }
   }
@@ -1816,7 +1816,7 @@ function update(dt) { dt = Math.min(Math.max(dt || 0, 0), 0.05); if (state.effec
   if (typeof tuneTrafficVehicles === 'function') tuneTrafficVehicles(dt);
   if (state.player && Math.max(state.player.barrageTimer||0, state.player.barrage||0, state.player.oraTimer||0) <= 0.05) state.player._barrageHold = false;
   if (typeof stepJonathanMoves === 'function') stepJonathanMoves(dt);
-  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepPolnareff === "function") stepPolnareff(dt); if (typeof stepJosephP3 === "function") stepJosephP3(dt); if (typeof stepJosuke === "function") stepJosuke(dt); if (typeof stepJotaroP4 === "function") stepJotaroP4(dt); if (typeof stepJotaroP3 === "function") stepJotaroP3(dt); if (typeof stepDioP1 === "function") stepDioP1(dt); if (typeof stepKira === "function") stepKira(dt); if (typeof stepCaesar === "function") stepCaesar(dt); if (typeof stepKoichi === "function") stepKoichi(dt); if (typeof stepRingo === "function") stepRingo(dt);
+  if (typeof stepJosephP2 === 'function') stepJosephP2(dt); if (typeof stepDioP3 === 'function') stepDioP3(dt); if (typeof stepShadowDio === 'function') stepShadowDio(dt); if (typeof stepPolnareff === "function") stepPolnareff(dt); if (typeof stepJosephP3 === "function") stepJosephP3(dt); if (typeof stepJosuke === "function") stepJosuke(dt); if (typeof stepJotaroP4 === "function") stepJotaroP4(dt); if (typeof stepJotaroP3 === "function") stepJotaroP3(dt); if (typeof stepDioP1 === "function") stepDioP1(dt); (state.enemies || new Array()).forEach(e => { if (e && e.type === "boss") { if (e.superArmor > 0) { e.stun = 0; e.iceBlockTimer = 0; } else if ((e.breakawayCd || 0) <= 0 && (e.stun > 0 || e.iceBlockTimer > 0) && typeof triggerBossHyperArmor === "function") { triggerBossHyperArmor(e); } } }); if (typeof stepKira === "function") stepKira(dt); if (typeof stepCaesar === "function") stepCaesar(dt); if (typeof stepKoichi === "function") stepKoichi(dt); if (typeof stepRingo === "function") stepRingo(dt);
   if (typeof applyStandArrowRunBonuses === 'function') applyStandArrowRunBonuses();
   if (typeof stepAndDrawArrowAuras === 'function') stepAndDrawArrowAuras(null, dt);
   if (typeof stepStraizoAndNYStage === 'function') stepStraizoAndNYStage(dt);
@@ -7663,6 +7663,7 @@ window.addEventListener("keydown", function(ev) { const p = window.state && stat
 
 
 window.addEventListener("keydown", function(ev) { const p = window.state && state.player; if (!p || state.mode !== "playing") return; if (false && (ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "jotaro" && !(typeof JoJoEvolutions !== "undefined" && JoJoEvolutions.isEvolved("jotaro")) && !(p.cds && p.cds.C > 0) && (p.stam || 0) >= 28 && !p._crusherReleasing) { if (false) p._aimingStarCrusher = true; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); window.addEventListener("keyup", function(ev) { const p = window.state && state.player; if (!p) return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && p._aimingStarCrusher) { p._aimingStarCrusher = false; p._crusherReleasing = true; try { if (typeof useSkill === "function") useSkill("C"); } finally { p._crusherReleasing = false; } ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); function _unusedDrawAbilityMaxRangeRings(ctx) { if (typeof state === "undefined" || state.mode !== "playing" || !state.player) return; const p = state.player, k = typeof keys !== "undefined" ? keys : {}; const chId = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : ""; const mx = typeof mouse !== "undefined" ? mouse.x : p.x, my = typeof mouse !== "undefined" ? mouse.y : p.y; if (chId === "jotaro" && (p._aimingStarCrusher || k["KeyC"]) && !(p.cds && p.cds.C > 0)) { const maxCr = 265, dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxCr ? p.x + (dx / d) * maxCr : mx, ty = d > maxCr ? p.y + (dy / d) * maxCr : my; ctx.save(); ctx.strokeStyle = "rgba(192,132,252,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxCr, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 38, 0, 6.283); ctx.stroke(); ctx.restore(); } if ((chId === "jotaro" || chId === "dio") && (state.tsAiming || k["KeyV"]) && !(p.cds && p.cds.V > 0)) { const maxTs = 320 * (state.stats && state.stats.vRadiusMult ? state.stats.vRadiusMult : 1), dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxTs ? p.x + (dx / d) * maxTs : mx, ty = d > maxTs ? p.y + (dy / d) * maxTs : my; ctx.save(); ctx.strokeStyle = "rgba(250,204,21,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxTs, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); } }
+
 
 
 
