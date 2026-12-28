@@ -1,5 +1,15 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.4 — COSMETIC UPDATE",
+    date: "Dec 27, 2026",
+    notes: [
+      "3-SLOT COSMETIC SYSTEM: Equip up to 3 cosmetics simultaneously (1 Fighter Aura + 1 Movement/Dash Trail + 1 Hit/K.O. Finisher) in the Stand Arrow Armory.",
+      "7 FIGHTER AURAS & 7 DASH TRAILS: Added Rumble (ドドドド) Pressure, Red Stone of Aja Prism, Top-Layer Golden Requiem Halo, Made in Heaven Arcs, Bird's-Eye Love Train, Purple Haze Toxic Mist, Time-Stop Clockwork Gears, Cached Starlight Afterimages, Silver Chariot Rapier Sparks, Morioh Sakura & Killer Queen Embers.",
+      "6 CINEMATIC HIT & K.O. FINISHERS: Added Manga Halftone Burst, Heaven's Door Page Scatter, To Be Continued... Gold Slash, Aimed The Hand Space-Scrape Tear, King Crimson Time-Skip Shards & RETIRED!! Manga Stamp.",
+      "RESTORED UNIQUES & SCROLL LOCK: Restored Polnareff's Phantom Waltz + Unshackled Fencer description, Jotaro Part 4's Morioh Hunter's Mark, and scroll-position preservation across all shops & menus."
+    ]
+  },
+  {
     ver: "v14.3.1 — PIXEL UI CONTRAST & MENU TEXTURE",
     date: "Dec 27, 2026",
     notes: [
@@ -96,6 +106,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

@@ -169,6 +169,24 @@
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", installPixelBorders);
   else installPixelBorders();
+const desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  if(desc && desc.set && !desc.set._scrollPreserved){
+    const origSet = desc.set;
+    const wrapped = function(val){
+      const saved = new Array();
+      if(this.scrollTop > 0) saved.push({ el: this, id: this.id, idx: -1, top: this.scrollTop });
+      const kids = this.querySelectorAll ? this.querySelectorAll("*") : new Array();
+      for(let i = 0; i < kids.length; i++){ if(kids[i].scrollTop > 0) saved.push({ el: kids[i], id: kids[i].id, idx: i, top: kids[i].scrollTop }); }
+      origSet.call(this, val);
+      if(saved.length){
+        const restore = () => {
+          const nk = this.querySelectorAll ? this.querySelectorAll("*") : new Array();
+          saved.forEach(s => { const t = s.idx === -1 ? this : (s.id ? document.getElementById(s.id) : nk[s.idx]); if(t) t.scrollTop = s.top; });
+        };
+        restore(); Promise.resolve().then(restore);
+      }
+    };
+    wrapped._scrollPreserved = true;
+    Object.defineProperty(Element.prototype, "innerHTML", { get: desc.get, set: wrapped, configurable: true });
+  }
 })();
-
-
