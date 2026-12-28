@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.5 — PART TROPHY RACK",
+    date: "Dec 28, 2026",
+    notes: [
+      "4x3 PART TOKEN TROPHY RACK: Added a 36x36 pixel-art Part Trophy Rack to the Main Menu tracking completions across Parts 1–4 (Stone Mask, Red Stone of Aja Mask, Jotaro Gold Palm Crest & Killer Queen Sunburst Skull).",
+      "3 ESCALATING DIFFICULTY TIERS: Unlock Hammered Bronze (Easy), Luminous Silver-Sapphire (Medium), and Radiant 24k Gold & Prism (Hard) tokens automatically upon clearing each Part."
+    ]
+  },
+  {
     ver: "v14.4.2 — EVOLUTION & UNIQUE SHOP FIXES",
     date: "Dec 28, 2026",
     notes: [
@@ -114,6 +122,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 
