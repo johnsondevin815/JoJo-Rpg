@@ -1,5 +1,14 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.3 — PIXEL UPGRADE",
+    date: "Dec 27, 2026",
+    notes: [
+      "STAND PROUD, JOJO — 32-BIT PIXEL TITLE SCREEN: Added a pre-baked 640x360 arcade pixel-art clash splash featuring Jotaro, Josuke & Jonathan vs. DIO, Kira & Dio Brando around the Stand-Arrow-pierced Stone Mask.",
+      "MULTI-STYLE 9-SLICE PIXEL UI BORDERS: Upgraded all menus, roster cards, 5 upgrade rarity tiers, Full Saga & Boss Review buttons, Saved Run banner, and HUD docks/vitals/skill slots with 21 custom pixel-art frames.",
+      "PIXELATED STAND ARROW META-SHOP: Added a custom tiled ancient-armory pixel backdrop and dedicated Relic, Mastery, Fighter & Equipped pixel card borders."
+    ]
+  },
+  {
     ver: "v14.2.1 — BOSS HYPER-ARMOR & STUN FIX",
     date: "Dec 27, 2026",
     notes: [
@@ -79,6 +88,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 
