@@ -145,7 +145,7 @@
       rule("button, .hud-top button", FRAMES.btnPrimary, 6, "7px", "background:none !important;color:#f8fafc !important;box-shadow:4px 4px 0 #05070e !important;font-family:'Press Start 2P','Chakra Petch',monospace;"),
       rule("button.gold, #spv-start-btn", FRAMES.btnGold, 6, "7px", "background:none !important;color:#090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
       rule("#screen-menu .btn-row > button:nth-child(2), button[style*='9333ea']", FRAMES.btnSaga, 6, "7px", "background:none !important;color:#fef08a !important;text-shadow:2px 2px 0 #090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
-      rule("#screen-menu .btn-row > button:nth-child(3)", FRAMES.btnBoss, 6, "7px", "background:none !important;color:#fecaca !important;text-shadow:2px 2px 0 #090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
+      rule("#btn-boss-review", FRAMES.btnBoss, 6, "7px", "background:none !important;color:#fecaca !important;text-shadow:2px 2px 0 #090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
       rule("button.secondary", FRAMES.btnSec, 6, "7px", "background:none !important;color:#e2e8f0 !important;box-shadow:4px 4px 0 #05070e !important;"),
       rule("#jojo-arrow-shop-modal button[style*='dc2626']", FRAMES.btnDanger, 6, "6px", "background:none !important;color:#ffffff !important;"),
       rule("#jojo-arrow-shop-modal button[style*='16a34a']", FRAMES.saveBanner, 6, "6px", "background:none !important;color:#ecfdf5 !important;"),
@@ -168,3 +168,4 @@
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", installPixelBorders);
   else installPixelBorders();
 })();
+
