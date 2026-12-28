@@ -157,9 +157,14 @@
       rule(".skill-slot.ready, .hud-bottom > div:nth-child(2) > div[style*='38bdf8'], .hud-bottom > div:nth-child(2) > div[style*='cyan']", FRAMES.skillReady, 6, "7px", "box-shadow:4px 4px 0 #05070e, 0 0 10px rgba(56,189,248,0.35) !important;"),
       rule(".skill-slot.ult.ready, .hud-bottom > div:nth-child(2) > div[style*='facc15'], .hud-bottom > div:nth-child(2) > div[style*='f43f5e']", FRAMES.skillUlt, 6, "7px", "box-shadow:4px 4px 0 #05070e, 0 0 14px rgba(250,204,21,0.45) !important;"),
       rule(".jah-boss", FRAMES.bossBar, 6, "8px", "box-shadow:5px 5px 0 #05070e !important;"),
-      ".vitals-col { display:flex !important; flex-direction:column !important; gap:6px !important; }",
-      ".bar-wrap { position:relative !important; height:19px !important; min-height:19px !important; margin:0 !important; box-sizing:border-box !important; border-radius:0 !important; border:2px solid #05070e !important; box-shadow:inset 0 0 0 1px #475569, 2px 2px 0 #05070e !important; overflow:hidden !important; transform:none !important; }",
-      ".bar-text { position:absolute !important; inset:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; line-height:1 !important; font-size:10.5px !important; font-weight:800 !important; text-shadow:1px 1px 0 #05070e !important; }",
+      ".hud-bottom { background:transparent !important; border:none !important; box-shadow:none !important; padding:0 8px 4px !important; }",
+      ".hud-bottom > div:first-child, .hud-bottom > div:last-child { padding:6px 10px !important; }",
+      "#jojo-top-portrait { width:48px !important; height:48px !important; left:6px !important; }",
+      ".hud-top > div:first-child { padding:6px 10px 6px 60px !important; min-width:210px !important; }",
+      ".vitals-col { display:flex !important; flex-direction:column !important; gap:4px !important; }",
+      ".bar-wrap { position:relative !important; height:16px !important; min-height:16px !important; margin:0 !important; box-sizing:border-box !important; border-radius:0 !important; border:2px solid #05070e !important; box-shadow:inset 0 0 0 1px #475569, 2px 2px 0 #05070e !important; overflow:hidden !important; transform:none !important; }",
+      ".bar-text { position:absolute !important; inset:0 !important; display:flex !important; align-items:center !important; justify-content:center !important; line-height:1 !important; font-size:10px !important; font-weight:800 !important; text-shadow:1px 1px 0 #05070e !important; }",
+      ".skill-slot, .hud-bottom > div:nth-child(2) > div { padding:4px 7px !important; }",
       ".jah-boss-bg { border-radius:0 !important; border:2px solid #05070e !important; box-shadow:inset 0 0 0 1px #7f1d1d !important; transform:none !important; }",
       ".section-label, .badge, .tag-rarity { border-radius:0 !important; clip-path:none !important; border:2px solid #05070e !important; box-shadow:3px 3px 0 #05070e !important; }",
       "button { font-size: 10.5px; letter-spacing: 0.5px; } button.sm, .hud-top button { font-size: 9px; padding: 5px 9px !important; }"
@@ -190,3 +195,4 @@ const desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
     Object.defineProperty(Element.prototype, "innerHTML", { get: desc.get, set: wrapped, configurable: true });
   }
 })();
+
