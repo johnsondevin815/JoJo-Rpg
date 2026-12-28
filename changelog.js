@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.5.2 — HOTFIXES",
+    date: "Dec 28, 2026",
+    notes: [
+      "PART TROPHY RACK VICTORY SYNC: Hooked Part 1–4 & Marathon token unlocks directly into victory reward completion across Easy, Medium, and Hard.",
+      "JONATHAN UPGRADE DESCRIPTIONS & VISUAL FIXES: Aligned Jonathan Joestar's [Z]/[X]/[C] Legendary upgrade names and descriptions with his actual moveset and fixed the draft horse snout proportions."
+    ]
+  },
+  {
     ver: "v14.5.1 — BALANCE CHANGE",
     date: "Dec 28, 2026",
     notes: [
@@ -130,6 +138,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

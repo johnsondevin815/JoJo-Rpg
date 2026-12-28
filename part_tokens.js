@@ -101,21 +101,10 @@
     
   }
 
-  setInterval(() => {
-    renderTokenRack();
-    if(typeof state !== "undefined" && state && state.mode === "victory" && !state._tokAwarded){
-      if(true){
-        state._tokAwarded = true;
-        const diff = (typeof getJojoDifficulty === "function" ? getJojoDifficulty().id : "easy") || "easy";
-        const _ra = (typeof selectedArc!=="undefined"&&selectedArc?selectedArc.id:(state.selectedArc&&state.selectedArc.id))||"part1"; const arcId = typeof _ra==="number"?("part"+_ra):String(_ra);
-        const cur = loadTokens();
-        if(arcId === "saga"){ cur["part1_" + diff] = true; cur["part2_" + diff] = true; cur["part3_" + diff] = true; }
-        else if(PARTS.some(x => x.id === arcId)){ cur[arcId + "_" + diff] = true; }
-        saveTokens(cur); renderTokenRack();
-      }
-    }
-  }, 450);
+  function grantPartToken(){ try{ const diff = (typeof getJojoDifficulty==="function"?getJojoDifficulty().id:"easy")||"easy"; const _ra = (typeof selectedArc!=="undefined"&&selectedArc?selectedArc.id:1); const aid = typeof _ra==="number"?("part"+_ra):String(_ra); const cur = loadTokens(); if(aid==="saga"||aid==="marathon"){ cur["part1_"+diff]=true; cur["part2_"+diff]=true; cur["part3_"+diff]=true; cur["part4_"+diff]=true; } else if(PARTS.some(x=>x.id===aid)){ cur[aid+"_"+diff]=true; } saveTokens(cur); renderTokenRack(); }catch(e){} } setInterval(() => { if(typeof window.awardVictoryCurrency==="function" && !window.awardVictoryCurrency._tokWrapped){ const orig = window.awardVictoryCurrency; window.awardVictoryCurrency = function(){ const pre = typeof state!=="undefined" && state && state._victoryRewarded; const r = orig.apply(this, arguments); if(!pre) grantPartToken(); return r; }; window.awardVictoryCurrency._tokWrapped = true; } }, 300);
+  setInterval(renderTokenRack, 500);
 })();
+
 
 
 
