@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.3.1 — PIXEL UI CONTRAST & MENU TEXTURE",
+    date: "Dec 27, 2026",
+    notes: [
+      "PIXEL BUTTON READABILITY: Added solid high-contrast fills behind 9-slice pixel buttons so BUY, LOCK, REROLL, and PROCEED TO NEXT WAVE buttons are always crisp and readable.",
+      "CHECKERED PIXEL BACKDROP: Applied the 24x24 checkered pixel texture across the Main Menu, Speedwagon Shop, Upgrade Index, and End screens."
+    ]
+  },
+  {
     ver: "v14.3 — PIXEL UPGRADE",
     date: "Dec 27, 2026",
     notes: [
@@ -88,6 +96,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

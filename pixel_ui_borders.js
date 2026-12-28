@@ -120,6 +120,7 @@
     const css = new Array(
       "canvas, img, .card-box, .modal-box, .char-card, .shop-card, .index-card, .skill-slot, button { image-rendering: pixelated; }",
       "#screen-menu { padding-bottom: 52px !important; }",
+      "#screen-menu, #screen-shop, #screen-index, #screen-boss-arena, #screen-end { background-image:" + TILES.armoryModalBackdrop + " !important; background-size:48px 48px !important; background-color:#070913 !important; image-rendering:pixelated !important; }",
       rule(".card-box, .modal-box, #jojo-changelog-modal > div", FRAMES.royal, 8, "10px", "box-shadow:6px 6px 0 #05070e !important;"),
       rule("#jojo-continue-bar, #jojo-vic-reward", FRAMES.saveBanner, 8, "9px", "background:none !important;margin:6px auto 12px auto !important;padding:8px 14px !important;box-shadow:5px 5px 0 #040a08 !important;"),
       rule("#jojo-continue-bar button:first-child", FRAMES.btnGold, 6, "6px", "background:none !important;color:#090d16 !important;"),
@@ -142,11 +143,12 @@
       rule(".shop-card.rarity-epic, .index-card.rarity-epic, .tarot-art-stage", FRAMES.epic, 8, "9px", "box-shadow:5px 5px 0 #05070e, 0 0 14px rgba(192,132,252,0.30) !important;"),
       rule(".shop-card.rarity-legendary, .index-card.rarity-legendary", FRAMES.legendary, 8, "9px", "box-shadow:5px 5px 0 #05070e, 0 0 16px rgba(250,204,21,0.35) !important;"),
       rule(".shop-card.rarity-unique, .index-card.rarity-unique, .shop-card.rarity-secret, .index-card.rarity-secret", FRAMES.unique, 8, "10px", "box-shadow:5px 5px 0 #05070e, 0 0 16px rgba(244,63,94,0.38) !important;"),
-      rule("button, .hud-top button", FRAMES.btnPrimary, 6, "7px", "background:none !important;color:#f8fafc !important;box-shadow:4px 4px 0 #05070e !important;font-family:'Press Start 2P','Chakra Petch',monospace;"),
-      rule("button.gold, #spv-start-btn", FRAMES.btnGold, 6, "7px", "background:none !important;color:#090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
+      rule("button, .hud-top button", FRAMES.btnPrimary, 6, "7px", "background-color:#312e81 !important;color:#ffffff !important;text-shadow:1px 1px 0 #05070e !important;box-shadow:4px 4px 0 #05070e !important;font-family:'Press Start 2P','Chakra Petch',monospace;"),
+      rule("button.gold, #spv-start-btn", FRAMES.btnGold, 6, "7px", "background-color:#eab308 !important;color:#090d16 !important;font-weight:900 !important;text-shadow:none !important;box-shadow:4px 4px 0 #05070e !important;"),
       rule("#screen-menu .btn-row > button:nth-child(2), button[style*='9333ea']", FRAMES.btnSaga, 6, "7px", "background:none !important;color:#fef08a !important;text-shadow:2px 2px 0 #090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
       rule("#btn-boss-review", FRAMES.btnBoss, 6, "7px", "background:none !important;color:#fecaca !important;text-shadow:2px 2px 0 #090d16 !important;box-shadow:4px 4px 0 #05070e !important;"),
-      rule("button.secondary", FRAMES.btnSec, 6, "7px", "background:none !important;color:#e2e8f0 !important;box-shadow:4px 4px 0 #05070e !important;"),
+      rule("button.secondary", FRAMES.btnSec, 6, "7px", "background-color:#1e293b !important;color:#f8fafc !important;text-shadow:1px 1px 0 #05070e !important;box-shadow:4px 4px 0 #05070e !important;"),
+      "button:disabled { opacity: 0.55 !important; filter: grayscale(0.45) !important; cursor: not-allowed !important; }",
       rule("#jojo-arrow-shop-modal button[style*='dc2626']", FRAMES.btnDanger, 6, "6px", "background:none !important;color:#ffffff !important;"),
       rule("#jojo-arrow-shop-modal button[style*='16a34a']", FRAMES.saveBanner, 6, "6px", "background:none !important;color:#ecfdf5 !important;"),
       rule("#jojo-arrow-shop-modal button[style*='facc15']", FRAMES.btnGold, 6, "6px", "background:none !important;color:#090d16 !important;"),
@@ -168,4 +170,5 @@
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", installPixelBorders);
   else installPixelBorders();
 })();
+
 
