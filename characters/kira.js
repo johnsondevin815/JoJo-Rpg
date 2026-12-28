@@ -261,7 +261,7 @@ window.handleKiraSkill = function(key, sk, ang){
       if(key === "V" && s.kosVRank) p.cds.V = Math.max(1.2, (p.cds.V || 0) - s.kosVRank * 0.6);
     }
   if(key === "X"){
-    const dmg = Math.round((sk.dmg || 74) * (s.dmgMult || 1) * (s.skillDmgMult || 1) * (1 + ((isKosaku() ? s.kosXRank : s.kiraXRank) || 0) * 0.32));
+    const dmg = Math.round((sk.dmg || 52) * (s.dmgMult || 1) * (s.skillDmgMult || 1) * (1 + ((isKosaku() ? s.kosXRank : s.kiraXRank) || 0) * 0.22));
     if(isKosaku()){
       p._kosAnim = { type: "thumb", t: 0, dur: 0.46, fired: false, ang: ang, dmg: Math.round(dmg * 0.92) };
       if(typeof addFloater === "function") addFloater(p.x, p.y - 34, "MEASURING DISTANCE...", "#6ee7b7");
@@ -287,7 +287,7 @@ window.handleKiraSkill = function(key, sk, ang){
       });
       const sa = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : ang;
       p.angle = sa;
-      const hitD = Math.round(((sk.dmg || 24) * 1.25) * (s.dmgMult || 1) * (s.skillDmgMult || 1) * (1 + ((s.kosCRank || 0) * 0.32)));
+      const hitD = Math.round(((sk.dmg || 24) * 0.72) * (s.dmgMult || 1) * (s.skillDmgMult || 1) * (1 + ((s.kosCRank || 0) * 0.20)));
       kqDash = { sx: p.x, sy: p.y, ang: sa, tgt: tgt, t: 0, dur: 0.18, hitDmg: hitD, ghosts: new Array() };
       p.invuln = Math.max(p.invuln || 0, 0.35);
       if(typeof addFloater === "function") addFloater(p.x, p.y - 34, "LOOK OVER HERE...!", "#f472b6");
@@ -582,7 +582,7 @@ window.stepKira = function(dt){
       if(typeof state !== "undefined") state.shake = fin ? 30 : 18;
       if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("m1_heavy");
       if(tgt && tgt.hp > 0){
-        const sd = fin ? Math.round(kqSmash.hitDmg * 1.9) : kqSmash.hitDmg;
+        const sd = fin ? Math.round(kqSmash.hitDmg * 1.35) : kqSmash.hitDmg;
         addKosakuBombStack(tgt, 1); if(fin && state.stats && state.stats.kosBitesUq){ tgt._kosHost = { t: 9.0, cd: 0.4 }; if(typeof addFloater === "function") addFloater(tgt.x, tgt.y - 42, "LIVING BOMB HOST IMPLANTED!!", "#f0abfc"); }
         kqCraters.push({ x: tgt.x, y: tgt.y + 4, r: fin ? 48 : 28, ang: sa, life: 1.8, maxLife: 1.8 });
         kqFx.push({ type: "skull_ring", x: tgt.x, y: tgt.y + 4, r: fin ? 68 : 40, life: 0.30, maxLife: 0.30 });
@@ -1063,6 +1063,7 @@ window.addEventListener("keydown", function(e){
   }
 }, true);
 })();
+
 
 
 

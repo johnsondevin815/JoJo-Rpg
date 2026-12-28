@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.5.1 — BALANCE CHANGE",
+    date: "Dec 28, 2026",
+    notes: [
+      "KIRA & KOSAKU TUNING: Reduced Kira's [X] Donut Impale damage (74 -> 52 base, 32% -> 22% rank scaling) and toned down Kosaku Kawajiri's [C] Head Slam damage (1.25x -> 0.72x per slam, 1.9x -> 1.35x finisher).",
+      "DIO & SHADOW DIO DONUT BUFF: Buffed Teleport Donut Impale base damage (58 -> 96) and added an 85px crimson shockwave cleave so it hits surrounding enemies too."
+    ]
+  },
+  {
     ver: "v14.5 — PART TROPHY RACK",
     date: "Dec 28, 2026",
     notes: [
@@ -122,6 +130,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 
