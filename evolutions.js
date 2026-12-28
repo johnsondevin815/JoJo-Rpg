@@ -48,9 +48,9 @@ window.JoJoEvolutions = (() => {
     }
     if (st.prog >= df.goal) {
       st.unlocked = true;
-      st.active = true;
+      if (typeof state === "undefined" || state.mode === "menu") st.active = true;
       if (typeof addFloater === "function" && typeof state !== "undefined" && state.player) {
-        addFloater(state.player.x, state.player.y - 54, "EVOLUTION UNLOCKED: " + df.evoName.toUpperCase() + "!!", df.evoColor);
+        addFloater(state.player.x, state.player.y - 54, "EVOLUTION UNLOCKED (EQUIP ON MENU): " + df.evoName.toUpperCase() + "!!", df.evoColor);
       }
       if (typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("wave");
     }
@@ -116,7 +116,7 @@ window.JoJoEvolutions = (() => {
     const ev = st.active;
     return el("div", { style: "margin-top:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:7px;background:linear-gradient(90deg,rgba(30,27,75,0.95),rgba(15,23,42,0.95));border:1.5px solid " + df.evoColor + ";box-shadow:0 0 12px " + df.evoColor + "33;" }, [
       el("div", { style: "display:flex;flex-direction:column;" }, [
-        el("span", { style: "font-size:10px;font-weight:900;color:" + df.evoColor + ";", text: ev ? ("EVOLVED: " + df.evoName.toUpperCase()) : ("EVOLUTION UNLOCKED: " + df.evoName.toUpperCase()) }),
+        el("span", { style: "font-size:10px;font-weight:900;color:" + df.evoColor + ";", text: ev ? ("EVOLVED: " + df.evoName.toUpperCase()) : ("EVOLUTION UNLOCKED (EQUIP ON MENU): " + df.evoName.toUpperCase()) }),
         el("span", { style: "font-size:9px;font-weight:700;color:#cbd5e1;", text: ev ? "Click button to switch back to Base Form" : "Click button to transform into Evolved Form" })
       ]),
       el("button", {
@@ -129,6 +129,7 @@ window.JoJoEvolutions = (() => {
 
   return { isEvolved, addProgress, toggle, syncAll, renderCardControl, _data: data, _save: save };
 })();
+
 
 
 

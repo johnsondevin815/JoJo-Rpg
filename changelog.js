@@ -1,5 +1,13 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v14.4.2 — EVOLUTION & UNIQUE SHOP FIXES",
+    date: "Dec 28, 2026",
+    notes: [
+      "NO MID-RUN EVOLUTION SWAP: Unlocking a character evolution mid-run now unlocks it for the Main Menu between runs instead of abruptly swapping your active skill kit mid-fight.",
+      "STRICT 1-COPY UNIQUE CAP: Enforced a hard 1-copy limit on all Unique upgrades across shop rolls, locked slots, and purchases so duplicate Uniques can never stack."
+    ]
+  },
+  {
     ver: "v14.4 — COSMETIC UPDATE",
     date: "Dec 27, 2026",
     notes: [
@@ -106,6 +114,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 

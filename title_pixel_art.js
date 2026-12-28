@@ -48,46 +48,55 @@
     px(c, x + 7.5 * s, y - 2, 1.5 * s, 2.5 * s, col); px(c, x + 9.5 * s, y - 2, 1.5 * s, 2.5 * s, col);
   }
 
+  const maskSt = { pull: 0, drag: false, sx: 0, sy: 0, rage: 0, flash: 0, claimed: false };
   function drawCenterMaskAndArrow(mainCtx, t){
-    const mx = 320, my = 178 + Math.round(Math.sin(t * 2.2) * 3);
-    for(let r = 82; r >= 44; r -= 12){
-      poly(mainCtx, new Array([mx, my - r], [mx + r * 0.78, my], [mx, my + r], [mx - r * 0.78, my]), r > 65 ? "rgba(124,58,237,0.16)" : "rgba(234,179,8,0.20)");
+    const raged = maskSt.pull >= 1; if(raged) maskSt.rage = Math.min(1, maskSt.rage + 0.04);
+    if(maskSt.flash > 0) maskSt.flash = Math.max(0, maskSt.flash - 0.06);
+    const shk = raged ? 3.5 : (maskSt.pull > 0 ? maskSt.pull * 2.5 : 0);
+    const mx = 320 + Math.round((Math.random()-0.5)*shk*2);
+    const my = 178 + Math.round(Math.sin(t * (raged?9:2.2)) * (raged?4:3));
+    for(let r = 86; r >= 44; r -= 12){
+      const col = raged ? (r > 65 ? "rgba(220,38,38,0.28)" : "rgba(250,204,21,0.28)") : (r > 65 ? "rgba(124,58,237,0.16)" : "rgba(234,179,8,0.20)");
+      poly(mainCtx, new Array([mx, my - r], [mx + r * 0.78, my], [mx, my + r], [mx - r * 0.78, my]), col);
     }
     drawOutlinedSprite(mainCtx, mx, my, (c, x, y) => {
-      ln(c, x - 68, y - 62, x - 6, y - 4, 7, "#451a03");
-      ln(c, x - 68, y - 62, x - 6, y - 4, 4, "#b45309");
-      ln(c, x - 68, y - 62, x - 6, y - 4, 2, "#fbbf24");
-      for(let w = 0; w < 5; w++) ln(c, x - 62 + w * 10, y - 54 + w * 9, x - 58 + w * 10, y - 58 + w * 9, 2, "#fde047");
-      poly(c, new Array([x - 30, y - 40], [x - 12, y - 54], [x + 12, y - 54], [x + 30, y - 40], [x + 34, y - 8], [x + 26, y + 26], [x + 12, y + 48], [x - 12, y + 48], [x - 26, y + 26], [x - 34, y - 8]), "#475569");
-      poly(c, new Array([x - 28, y - 38], [x - 11, y - 51], [x - 1, y - 51], [x - 2, y + 45], [x - 11, y + 45], [x - 23, y + 24], [x - 31, y - 8]), "#cbd5e1");
-      poly(c, new Array([x - 22, y - 34], [x - 8, y - 46], [x - 3, y - 46], [x - 4, y + 18], [x - 18, y + 14], [x - 25, y - 8]), "#e2e8f0");
-      poly(c, new Array([x + 1, y - 51], [x + 11, y - 51], [x + 28, y - 38], [x + 31, y - 8], [x + 23, y + 24], [x + 11, y + 45], [x + 1, y + 45]), "#64748b");
-      poly(c, new Array([x + 14, y - 36], [x + 28, y - 36], [x + 31, y - 8], [x + 23, y + 24], [x + 12, y + 42], [x + 15, y - 4]), "#334155");
-      ln(c, x - 18, y - 43, x - 8, y - 43, 2, "#475569"); ln(c, x - 18, y - 43, x - 18, y - 33, 2, "#475569");
-      ln(c, x - 18, y - 33, x - 10, y - 33, 2, "#475569"); ln(c, x - 10, y - 33, x - 10, y - 38, 2, "#475569");
-      poly(c, new Array([x - 25, y - 16], [x - 6, y - 11], [x - 7, y - 4], [x - 23, y - 8]), "#0f172a");
-      poly(c, new Array([x + 25, y - 16], [x + 6, y - 11], [x + 7, y - 4], [x + 23, y - 8]), "#0f172a");
-      px(c, x - 17, y - 11, 4, 3, "#ef4444"); px(c, x + 13, y - 11, 4, 3, "#ef4444");
-      px(c, x - 16, y - 10, 2, 1, "#fecaca"); px(c, x + 14, y - 10, 2, 1, "#fecaca");
-      poly(c, new Array([x - 4, y - 10], [x + 1, y - 10], [x - 1, y + 12], [x - 6, y + 12]), "#f1f5f9");
-      poly(c, new Array([x + 1, y - 10], [x + 5, y - 10], [x + 6, y + 12], [x + 1, y + 12]), "#334155");
-      poly(c, new Array([x - 13, y + 23], [x, y + 20], [x + 13, y + 23], [x + 10, y + 29], [x - 10, y + 29]), "#1e293b");
-      poly(c, new Array([x - 10, y + 25], [x - 6, y + 25], [x - 8, y + 35]), "#f8fafc");
-      poly(c, new Array([x + 6, y + 25], [x + 10, y + 25], [x + 8, y + 35]), "#e2e8f0");
-      ln(c, x - 6, y - 18, x - 19, y - 28, 1, "#1e293b"); ln(c, x - 4, y - 16, x + 14, y - 34, 1, "#1e293b");
-      ln(c, x - 24, y + 6, x - 12, y + 16, 1, "#1e293b"); ln(c, x + 10, y + 8, x + 22, y + 20, 1, "#0f172a");
-      px(c, x - 10, y - 19, 10, 9, "#090d16");
-      ln(c, x - 6, y - 15, x + 42, y + 33, 7, "#451a03");
-      ln(c, x - 6, y - 15, x + 42, y + 33, 4, "#d97706");
-      ln(c, x - 6, y - 15, x + 42, y + 33, 2, "#fde047");
-      const ax = x + 44, ay = y + 35;
-      ln(c, ax - 5, ay - 1, ax + 1, ay - 7, 4, "#facc15");
-      poly(c, new Array([ax + 28, ay + 28], [ax - 12, ay + 12], [ax - 4, ay + 7], [ax + 4, ay + 4], [ax + 7, ay - 4], [ax + 12, ay - 12]), "#f8fafc");
-      poly(c, new Array([ax + 24, ay + 24], [ax - 8, ay + 10], [ax + 3, ay + 3], [ax + 10, ay - 8]), "#eab308");
-      poly(c, new Array([ax + 23, ay + 23], [ax + 4, ay + 4], [ax + 10, ay - 7]), "#ca8a04");
-      poly(c, new Array([ax + 24, ay + 24], [ax - 7, ay + 10], [ax + 4, ay + 4]), "#fef08a");
-      px(c, ax + 6, ay + 6, 5, 5, "#1e1b4b"); px(c, ax + 10, ay + 10, 3, 3, "#1e1b4b");
+      if(!raged){ const po = Math.round(maskSt.pull * 34); ln(c, x-56+po, y-65+po, x-6+po, y-15+po, 7, "#451a03"); ln(c, x-56+po, y-65+po, x-6+po, y-15+po, 4, "#b45309"); ln(c, x-56+po, y-65+po, x-6+po, y-15+po, 2, "#fde047"); for(let f1=0;f1<3;f1++){ const fx=x-54+po+f1*6, fy=y-63+po+f1*6; ln(c, fx, fy, fx-8, fy+2, 2, "#facc15"); ln(c, fx, fy, fx+2, fy-8, 2, "#facc15"); } }
+      if(raged){
+        const spk = new Array([-34,-28,-54,-42],[-36,-6,-58,-8],[-32,18,-50,28],[34,-28,54,-42],[36,-6,58,-8],[32,18,50,28],[-14,-52,-20,-70],[14,-52,20,-70]);
+        spk.forEach(s => { poly(c, new Array([x+s[0],y+s[1]-4],[x+s[2],y+s[3]],[x+s[0],y+s[1]+4]), "#f8fafc"); poly(c, new Array([x+s[0],y+s[1]],[x+s[2],y+s[3]],[x+s[0],y+s[1]+4]), "#94a3b8"); });
+      }
+      poly(c, new Array([x-30,y-40],[x-12,y-54],[x+12,y-54],[x+30,y-40],[x+34,y-8],[x+26,y+26],[x+12,y+48],[x-12,y+48],[x-26,y+26],[x-34,y-8]), raged ? "#7f1d1d" : "#475569");
+      poly(c, new Array([x-28,y-38],[x-11,y-51],[x-1,y-51],[x-2,y+45],[x-11,y+45],[x-23,y+24],[x-31,y-8]), raged ? "#fca5a5" : "#cbd5e1");
+      poly(c, new Array([x+1,y-51],[x+11,y-51],[x+28,y-38],[x+31,y-8],[x+23,y+24],[x+11,y+45],[x+1,y+45]), raged ? "#b91c1c" : "#64748b");
+      ln(c, x-18, y-43, x-8, y-43, 2, raged?"#7f1d1d":"#475569"); ln(c, x-18, y-43, x-18, y-33, 2, raged?"#7f1d1d":"#475569"); ln(c, x-18, y-33, x-10, y-33, 2, raged?"#7f1d1d":"#475569");
+      if(raged){
+        poly(c, new Array([x-26,y-22],[x-4,y-11],[x-5,y-6],[x-25,y-14]), "#450a0a"); poly(c, new Array([x+26,y-22],[x+4,y-11],[x+5,y-6],[x+25,y-14]), "#450a0a");
+        poly(c, new Array([x-24,y-15],[x-6,y-9],[x-7,y-2],[x-22,y-6]), "#ef4444"); poly(c, new Array([x+24,y-15],[x+6,y-9],[x+7,y-2],[x+22,y-6]), "#ef4444");
+        px(c, x-18, y-10, 8, 4, "#ffffff"); px(c, x+10, y-10, 8, 4, "#ffffff");
+        poly(c, new Array([x-16,y+18],[x,y+14],[x+16,y+18],[x+14,y+36],[x-14,y+36]), "#450a0a");
+        poly(c, new Array([x-13,y+19],[x-8,y+19],[x-10,y+33]), "#ffffff"); poly(c, new Array([x+8,y+19],[x+13,y+19],[x+10,y+33]), "#ffffff");
+        poly(c, new Array([x-6,y+34],[x-3,y+34],[x-4,y+24]), "#fecaca"); poly(c, new Array([x+3,y+34],[x+6,y+34],[x+4,y+24]), "#fecaca");
+      } else {
+        poly(c, new Array([x-25,y-16],[x-6,y-11],[x-7,y-4],[x-23,y-8]), "#0f172a"); poly(c, new Array([x+25,y-16],[x+6,y-11],[x+7,y-4],[x+23,y-8]), "#0f172a");
+        px(c, x-17, y-11, 4, 3, "#ef4444"); px(c, x+13, y-11, 4, 3, "#ef4444");
+        poly(c, new Array([x-13,y+23],[x,y+20],[x+13,y+23],[x+10,y+29],[x-10,y+29]), "#1e293b");
+        poly(c, new Array([x-10,y+25],[x-6,y+25],[x-8,y+35]), "#f8fafc"); poly(c, new Array([x+6,y+25],[x+10,y+25],[x+8,y+35]), "#e2e8f0");
+      }
+      poly(c, new Array([x-4,y-10],[x+1,y-10],[x-1,y+12],[x-6,y+12]), raged?"#fecaca":"#f1f5f9");
+      poly(c, new Array([x+1,y-10],[x+5,y-10],[x+6,y+12],[x+1,y+12]), raged?"#991b1b":"#334155");
+      const crk = (raged || maskSt.pull > 0.1) ? "#ef4444" : "#1e293b";
+      ln(c, x-6, y-18, x-22, y-32, raged?2:1, crk); ln(c, x-4, y-16, x+18, y-36, raged?2:1, crk);
+      ln(c, x-26, y+4, x-10, y+18, raged?2:1, crk); ln(c, x+8, y+6, x+24, y+22, raged?2:1, crk);
+      px(c, x-10, y-19, 10, 9, raged ? "#ef4444" : "#090d16");
+      if(!raged){
+        const po = Math.round(maskSt.pull * 34);
+        ln(c, x-6, y-15, x+42+po, y+33+po, 7, "#451a03"); ln(c, x-6, y-15, x+42+po, y+33+po, 4, "#d97706"); ln(c, x-6, y-15, x+42+po, y+33+po, 2, "#fde047");
+        const ax = x+44+po, ay = y+35+po; ln(c, ax-5, ay-1, ax+1, ay-7, 4, "#facc15");
+        poly(c, new Array([ax+28,ay+28],[ax-12,ay+12],[ax-4,ay+7],[ax+4,ay+4],[ax+7,ay-4],[ax+12,ay-12]), "#f8fafc");
+        poly(c, new Array([ax+24,ay+24],[ax-8,ay+10],[ax+3,ay+3],[ax+10,ay-8]), "#eab308"); px(c, ax+6, ay+6, 5, 5, "#1e1b4b");
+      }
     });
+    
   }
 
   function drawDetailedFighter(mainCtx, f, t){
@@ -201,6 +210,34 @@
     if(kids[0]) topW.appendChild(kids[0]); if(kids[1]) topW.appendChild(kids[1]);
     kids.slice(2).forEach(k => { if(k.tagName === "DIV" && k.textContent.includes("ENTER")){ k.style.fontFamily = "'Press Start 2P',monospace"; k.style.fontSize = "8px"; k.style.textShadow = "2px 2px 0 #090d16"; } botW.appendChild(k); });
     ov.innerHTML = ""; ov.append(cv, topW, botW);
+        cv.style.pointerEvents = "auto";
+    function toGrid(e){ const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
+    function hitArrow(pt){ return maskSt.pull < 1 && pt.x > 308 && pt.x < 405 && pt.y > 158 && pt.y < 252; }
+    function playDemonicWry(){ try{ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return; const ac = new AC(); const t0 = ac.currentTime, dur = 1.35; const dst = ac.createWaveShaper(), cv0 = new Float32Array(256); for(let i=0;i<256;i++){ const x=i*2/256-1; cv0[i]=Math.tanh(x*3.5); } dst.curve = cv0; dst.connect(ac.destination); const o1 = ac.createOscillator(), o2 = ac.createOscillator(); const oSub = ac.createOscillator(), lfo = ac.createOscillator(); const lfoG = ac.createGain(), f1 = ac.createBiquadFilter(); const f2 = ac.createBiquadFilter(), mg = ac.createGain(); o1.type = "sawtooth"; o2.type = "square"; oSub.type = "sawtooth"; o1.frequency.setValueAtTime(210, t0); o1.frequency.exponentialRampToValueAtTime(640, t0+0.32); o1.frequency.linearRampToValueAtTime(560, t0+dur); o2.frequency.setValueAtTime(214, t0); o2.frequency.exponentialRampToValueAtTime(648, t0+0.32); o2.frequency.linearRampToValueAtTime(552, t0+dur); oSub.frequency.setValueAtTime(115, t0); oSub.frequency.exponentialRampToValueAtTime(155, t0+0.28); oSub.frequency.exponentialRampToValueAtTime(72, t0+dur); lfo.frequency.setValueAtTime(30, t0); lfo.frequency.linearRampToValueAtTime(9, t0+0.42); lfoG.gain.setValueAtTime(42, t0); lfoG.gain.exponentialRampToValueAtTime(12, t0+0.45); lfo.connect(lfoG); lfoG.connect(o1.frequency); f1.type = "bandpass"; f1.Q.value = 3.2; f1.frequency.setValueAtTime(340, t0); f1.frequency.exponentialRampToValueAtTime(2350, t0+0.3); f2.type = "lowpass"; f2.frequency.setValueAtTime(950, t0); mg.gain.setValueAtTime(0.01, t0); mg.gain.linearRampToValueAtTime(0.32, t0+0.08); mg.gain.setValueAtTime(0.28, t0+0.85); mg.gain.exponentialRampToValueAtTime(0.001, t0+dur); o1.connect(f1); o2.connect(f1); f1.connect(mg); oSub.connect(f2); f2.connect(mg); mg.connect(dst); o1.start(t0); o2.start(t0); oSub.start(t0); lfo.start(t0); o1.stop(t0+dur); o2.stop(t0+dur); oSub.stop(t0+dur); lfo.stop(t0+dur); }catch(e){} } function triggerRage(){ playDemonicWry();
+      maskSt.pull = 1; maskSt.drag = false; maskSt.flash = 1;
+      if(typeof HFTFAudio !== "undefined") try{ HFTFAudio.playSFX("wave"); }catch(e){}
+      if(!maskSt.claimed && !localStorage.getItem("spv_mask_secret")){
+        maskSt.claimed = true; localStorage.setItem("spv_mask_secret", "1");
+        try{ const k = "jojo_meta_v1", m = JSON.parse(localStorage.getItem(k)||"{}"); m.arrows = (m.arrows||0) + 5; localStorage.setItem(k, JSON.stringify(m)); }catch(e){}
+      }
+    }
+    cv.addEventListener("pointermove", e => {
+      const pt = toGrid(e); cv.style.cursor = hitArrow(pt) ? "grab" : "default";
+      if(maskSt.drag && maskSt.pull < 1){
+        const d0 = ((pt.x - maskSt.sx) + (pt.y - maskSt.sy)) * 0.018;
+        maskSt.pull = Math.max(0.15, Math.min(1, d0));
+        if(maskSt.pull >= 1) triggerRage();
+      }
+    });
+    cv.addEventListener("pointerdown", e => {
+      const pt = toGrid(e); if(!hitArrow(pt)) return;
+      e.stopPropagation();
+      if(maskSt.pull >= 1) return;
+      maskSt.drag = true; maskSt.sx = pt.x - maskSt.pull * 45; maskSt.sy = pt.y - maskSt.pull * 45;
+      maskSt.pull = Math.min(1, maskSt.pull + 0.36);
+      if(maskSt.pull >= 1) triggerRage();
+    });
+    window.addEventListener("pointerup", () => { if(maskSt.drag && maskSt.pull < 1){ maskSt.drag = false; } });
     const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
     function frame(now){
       if(!cv.isConnected) return;
@@ -215,6 +252,21 @@
       }
       ln(c, 320, 0, 292, H, 6, "#78350f"); ln(c, 320, 0, 292, H, 3, "#facc15"); ln(c, 320, 0, 292, H, 1, "#ffffff");
       drawCenterMaskAndArrow(c, t);
+      if(maskSt.pull >= 1){
+        const ey = 169 + Math.round(Math.sin(t*9)*4);
+        ln(c, 304, ey, 238, ey - 10 + Math.round(Math.sin(t*18)*4), 3, "#ef4444");
+        ln(c, 304, ey, 238, ey - 10, 1, "#ffffff");
+        ln(c, 336, ey, 402, ey - 10 + Math.round(Math.cos(t*18)*4), 3, "#ef4444");
+        ln(c, 336, ey, 402, ey - 10, 1, "#ffffff");
+        for(let f0 = 0; f0 < 18; f0++){
+          const fx = 282 + ((f0 * 19 + Math.round(t * 23)) % 76), fy = 230 - ((Math.round(t * 55) + f0 * 17) % 120);
+          px(c, fx, fy, 3, 5, f0 % 2 ? "#ef4444" : "#facc15");
+        }
+        const GLY = { W:["10001","10001","10101","10101","11011"], R:["11110","10001","11110","10100","10010"], Y:["10001","01010","00100","00100","00100"], "!":["00100","00100","00100","00000","00100"] }; px(c, 260, 93, 120, 15, "#080510"); px(c, 262, 95, 116, 11, "#dc2626"); "WRYYYYY!!".split("").forEach((ch, idx) => { const g = GLY[ch]; if(!g) return; for(let r=0;r<5;r++) for(let cl=0;cl<5;cl++) if(g[r][cl]==="1") px(c, 268+idx*12+cl*2, 97+r*1.5, 2, 2, "#fef08a"); });
+        if(maskSt.flash > 0){ c.fillStyle = "rgba(239,68,68," + (maskSt.flash * 0.45).toFixed(2) + ")"; c.fillRect(0, 0, W, H); }
+      } else if(maskSt.pull > 0){
+        const PG = { P:["1110","1001","1110","1000","1000"], U:["1001","1001","1001","1001","1111"], L:["1000","1000","1000","1000","1111"], A:["0110","1001","1111","1001","1001"], R:["1110","1001","1110","1010","1001"], O:["0110","1001","1001","1001","0110"], W:["10001","10001","10101","10101","11011"], "!":["1","1","1","0","1"] }; let pxX = 310; "PULL ARROW!!".split("").forEach(ch => { if(ch===" "){ pxX+=5; return; } const g=PG[ch]; if(!g) return; for(let r=0;r<5;r++) for(let cl=0;cl<g[r].length;cl++) if(g[r][cl]==="1") px(c, pxX+cl*2, 250+r*2, 2, 2, "#fef08a"); pxX += g[0].length*2 + 2; });
+      }
       ROSTER_CLASH.forEach(f => drawDetailedFighter(c, f, t));
       const gy = Math.round(Math.sin(t * 3.2) * 4);
       drawGlyphGo(c, 242, 62 + gy, 2, "#c084fc"); drawGlyphGo(c, 382, 66 - gy, 2, "#f472b6");
@@ -231,4 +283,10 @@
   else setTimeout(mountPixelTitle, 20);
   const _ti = setInterval(() => { mountPixelTitle(); if(document.getElementById("spv-pixel-bg")) clearInterval(_ti); }, 120);
 })();
+
+
+
+
+
+
 

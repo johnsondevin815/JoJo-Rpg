@@ -1597,7 +1597,7 @@ function rollShopCards() {
         if (u.rarity !== chosenRarity) return false;
         if (u.char && u.char !== selectedChar.id) return false; if (u.char && u.evoReq !== undefined && u.evoReq !== (typeof JoJoEvolutions !== "undefined" && JoJoEvolutions.isEvolved(selectedChar.id))) return false;
         if (u.chars && !u.chars.includes(selectedChar.id)) return false;
-     if (u.unique && (state.ownedUniqueIds.size >= 1 || usedInRoll.has(u.id))) return false;
+     if (u.unique && ((state.upgradeCounts[u.id] || 0) >= 1 || state.ownedUniqueIds.size >= 1 || usedInRoll.has(u.id))) return false;
         const count = state.upgradeCounts[u.id] || 0;
         const pending = usedInRoll.has(u.id) ? 1 : 0;
         if (u.maxCount && (count + pending) >= u.maxCount) return false;
@@ -1640,7 +1640,7 @@ function renderShop() {
   state.shopOffers.forEach((card, idx) => {
     if (!card) return;
     const locked = state.lockedSlots[idx];
-    const blockedUnique = !!(card.unique && state.ownedUniqueIds && state.ownedUniqueIds.size >= 1); const canBuy = !card.bought && !blockedUnique && state.lira >= card.cost;
+    const blockedUnique = !!(card.unique && ((state.upgradeCounts[card.id] || 0) >= 1 || (state.ownedUniqueIds && state.ownedUniqueIds.size >= 1))); const canBuy = !card.bought && !blockedUnique && state.lira >= card.cost;
     const ownedCount = state.upgradeCounts[card.id] || 0;
     const capTag = card.maxCount ? (" (" + ownedCount + "/" + card.maxCount + ")") : "";
 
@@ -1660,7 +1660,7 @@ function renderShop() {
           style: "flex:1;" + (canBuy ? "" : "opacity:0.42;cursor:not-allowed;filter:grayscale(0.6);"),
           text: card.bought ? "OWNED" : ("Buy " + card.cost + " \u2022"),
           onClick: () => {
-            if (!canBuy) return;
+            if (!canBuy || (card.unique && ((state.upgradeCounts[card.id] || 0) >= 1 || (state.ownedUniqueIds && state.ownedUniqueIds.size >= 1)))) return;
             state.lira -= card.cost;
             card.bought = true;
             state.lockedSlots[idx] = false;
@@ -7667,6 +7667,7 @@ window.addEventListener("keydown", function(ev) { const p = window.state && stat
 
 
 window.addEventListener("keydown", function(ev) { const p = window.state && state.player; if (!p || state.mode !== "playing") return; if (false && (ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "jotaro" && !(typeof JoJoEvolutions !== "undefined" && JoJoEvolutions.isEvolved("jotaro")) && !(p.cds && p.cds.C > 0) && (p.stam || 0) >= 28 && !p._crusherReleasing) { if (false) p._aimingStarCrusher = true; ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); window.addEventListener("keyup", function(ev) { const p = window.state && state.player; if (!p) return; if ((ev.code === "KeyC" || (ev.key || "").toLowerCase() === "c") && p._aimingStarCrusher) { p._aimingStarCrusher = false; p._crusherReleasing = true; try { if (typeof useSkill === "function") useSkill("C"); } finally { p._crusherReleasing = false; } ev.preventDefault(); ev.stopImmediatePropagation(); } }, true); function _unusedDrawAbilityMaxRangeRings(ctx) { if (typeof state === "undefined" || state.mode !== "playing" || !state.player) return; const p = state.player, k = typeof keys !== "undefined" ? keys : {}; const chId = typeof selectedChar !== "undefined" && selectedChar ? selectedChar.id : ""; const mx = typeof mouse !== "undefined" ? mouse.x : p.x, my = typeof mouse !== "undefined" ? mouse.y : p.y; if (chId === "jotaro" && (p._aimingStarCrusher || k["KeyC"]) && !(p.cds && p.cds.C > 0)) { const maxCr = 265, dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxCr ? p.x + (dx / d) * maxCr : mx, ty = d > maxCr ? p.y + (dy / d) * maxCr : my; ctx.save(); ctx.strokeStyle = "rgba(192,132,252,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxCr, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.beginPath(); ctx.arc(tx, ty, 38, 0, 6.283); ctx.stroke(); ctx.restore(); } if ((chId === "jotaro" || chId === "dio") && (state.tsAiming || k["KeyV"]) && !(p.cds && p.cds.V > 0)) { const maxTs = 320 * (state.stats && state.stats.vRadiusMult ? state.stats.vRadiusMult : 1), dx = mx - p.x, dy = my - p.y, d = Math.hypot(dx, dy), tx = d > maxTs ? p.x + (dx / d) * maxTs : mx, ty = d > maxTs ? p.y + (dy / d) * maxTs : my; ctx.save(); ctx.strokeStyle = "rgba(250,204,21,0.85)"; ctx.lineWidth = 2.4; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.arc(p.x, p.y, maxTs, 0, 6.283); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(tx, ty); ctx.stroke(); ctx.restore(); } }
+
 
 
 
