@@ -1,4 +1,35 @@
-﻿## v12.9.0 - OLD JOSEPH REWORK & ARMORY OVERHAUL (Dec 22, 2026)
+﻿# v15 — Part 5 Update: Golden Wind
+
+## New Playable Part & Boss Content
+- Added **Part 5: Golden Wind** (`characters/part5_golden_wind.js`) with **Giorno Giovanna** (Gold Experience -> Gold Experience Requiem) and **Diavolo** (King Crimson -> King Crimson Requiem), wired into `game.js` and `index.html`.
+- Added the **Requiem Trial** for the **Diavolo** boss encounter.
+
+## Giorno Giovanna — Gold Experience (GE)
+- Base stats & kit: `120` max HP, `126` max Stamina, `272` speed, `16` base damage; `[Z]` **MUDA MUDA Rush** (`5.2s` CD, `20` stam), `[X]` **Life-Giver Frog** (`7.5s` CD, `22` stam, `78` dmg, `1.15s` shield), Tree (`[C]`), and Life-Armor / Monarch (`[V]`).
+- Legendary upgrades (`maxCount: 3`, cost `196`): `[Z]` **Sunburst Vine Finisher** (`l_giorno_z`), `[X]` **Pit-Viper Brood & Venom** (`l_giorno_x`), `[C]` **Sanctuary Boughs & Meteor Vault** (`l_giorno_c`), `[V]` **Dual Life Mastery** (`l_giorno_v`).
+- Unique upgrades (`maxCount: 1`, cost `225`): **Golden Menagerie** (`uq_giorno_lifeshot`) and **Timber Kick & 10-Page Kick Rush** (`uq_giorno_7page`).
+
+## Gold Experience Requiem (GER)
+- Added Requiem overhead halo rendering (`window.drawTopRequiemHalo`) and lethal-hit RTZ cheat-death hook (`window.tryTriggerGerDeathCheat`).
+- Legendary upgrades (`maxCount: 3`, cost `196`): `[Z]` **Sovereign Crescent Overdrive** (`l_ger_z`), `[X]` **Prism Refraction & Scorpion Swarm** (`l_ger_x`), `[C]` **Causality Collapse** (`l_ger_c`), `[V]` **Edenic Over-Life Surge** (`l_ger_v`).
+- Unique upgrades (`maxCount: 1`, cost `225`, `evoReq: true`): **Living Arsenal** (`uq_ger_arsenal`) and **Autonomous Requiem** (`uq_ger_autonomous`).
+
+## Diavolo — King Crimson (KC)
+- Added playable **Diavolo** with **King Crimson**, Epitaph premonition dodges, Deadly Chop (`[C]`), Time-Erase attacks (`[R]`), and custom top-down rendering (`window.drawDiavoloModel`, `window.drawKingCrimsonStand`).
+- Visual overhaul: animated multi-strand S-wave pink hair, zigzag crown part, teal-emerald spots, 3-band emerald-green wrist bracelets, forearm tattoos, netted deltoids, and rib-stripe O-ring torso.
+- Unique upgrades (`maxCount: 1`, cost `225`): **Epitaph's Absolute Premonition** (`uq_diav_epitaph`) and **Crimson King's Court** (`uq_diav_court`).
+
+## King Crimson Requiem (KCR)
+- Added evolved **King Crimson Requiem** (`characters/kcr_moveset.js`) with the **Armory Wheel** (`[X]`, hotkeys `1-7`), per-weapon `[V]` cooldowns, `kcrXRank` Swap Buff, and all 7 Void Armory weapons (**Void Chakrams**, **Void Great-Lance**, **Void Scythe**, **Void Warhammer**, **Starlight Void Bow**, **Abyssal Dagger**, **Void Rift-Claws**).
+- Core skills: `[Z]` **Autonomous Barrage**, `[C]` **Wormhole Rift & Yank** / **Subspace Abduction**, `[R]` **Base Catacomb** / **Infinite Cathedral Domain**.
+- Upgrades: `[Z]` **Sovereign Autonomous Rush** (`l_kcr_z`), **UNIQUE: Six-Relic Sovereign** (`uq_kcr_sovereign`, co-wielding + Relic Seals + `2.45s` centered **Six-Relic Omni-Cataclysm** cutscene), and **UNIQUE: Subspace Predator** (`uq_kcr_predator`, Void Rift-Claws + Subspace Abduction + Cathedral Domain & `[V]` Cathedral Amplification).
+
+## Bug Fixes
+- Fixed `[R]` Ultimate getting stuck or blocked by stamina after weapon swaps by clearing `p.cds.R` and gating on `p.ult >= 100` (or `debugInfCd`).
+- Fixed `claws` missing from the `vCds` cooldown tick-down loop and restored `riftScars` and `clawMaws` stepping in `stepDiavolo`.
+- Fixed the missing comma before `apply:` on `uq_kcr_predator` in `game.js` and updated cache query versions in `index.html`.
+
+## v12.9.0 - OLD JOSEPH REWORK & ARMORY OVERHAUL (Dec 22, 2026)
 - **Old Joseph Joestar (Part 3 — Hermit Purple):** Rebuilt from the ground up in characters/joseph_p3.js (22 Stand Arrows) with a sculpted top-down model, flexible S-curve thorny bullwhip M1s + Grapple Haymaker, Z Thorny Vine Flurry, X Hermit Grapple Overdrive Throw & Side-Profile Dropkick, C Hamon Vine Snare, V Hermit Divination, and R steerable **1934 Cadillac V-16 Convertible**.
 - **Old Joseph Legendaries & Uniques:** Added 4 Skill Legendaries and 2 build-defining Uniques (**Living Hamon Tesla Web** & **Stardust Roadtrip Overdrive**).
 - **Stand Arrow Armory Overhaul:** Rebalanced all 6 Starting Run Relics, added Rank 5 Mastery milestones + **Tarot Resonance**, and added the **Vampire's Cursed Night (2.5x)** Challenge Contract.
@@ -62,6 +93,7 @@
 - finished full vanilla ice & cream rework (void erasure spiral, ricochet aim-dash, blind-spot ambush into throat-grab + cream sucker punch, and phase 2 spiral erasure of doom at 50%, 30%, and 15% hp)
 - fixed player knockback physics globally so heavy hits actually send you flying
 - upgraded F8 bug clip tool with live telemetry HUD and hooked up the player bug inbox
+
 
 
 

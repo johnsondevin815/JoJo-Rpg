@@ -85,6 +85,7 @@
     return true;
   };
     window.drawRingoCharModel = function(ctx, standExtend, barraging, pulse){
+  const _rOrigSave = true;
     const now = performance.now(), p = (typeof state !== "undefined") ? state.player : null;
     const isP = !!(p && typeof selectedChar !== "undefined" && selectedChar && selectedChar.id === "ringo");
     const mv = (isP && Math.hypot(p.vx || 0, p.vy || 0) > 20) ? Math.sin(now * 0.018) * 7.5 : 1.2;
@@ -418,7 +419,7 @@
       return true;
     }
     if(key === "C"){
-      rCounterT = 0.68 + up.c * 0.16; playRingoSFX("reload");
+      rCounterT = 2.15 + up.c * 0.25; playRingoSFX("reload");
       if(up.brawl) rChokeWin = 3.5;
       p._rCCd = (sk ? sk.cd : 7.2) * ((state.stats && state.stats.cdMult) || 1);
       if(!infCd && p.cds) p.cds.C = 0.16;
@@ -623,24 +624,33 @@
     }
 
     if(rCounterT > 0){
-      rCounterT = Math.max(0, rCounterT - dt); p.invuln = Math.max(p.invuln || 0, 0.10);
-      p.vx = (p.vx || 0) * 0.15; p.vy = (p.vy || 0) * 0.15;
-      const eProj = (state.projectiles || new Array()).find(pr => pr && !pr.fromPlayer && Math.hypot(pr.x - p.x, pr.y - p.y) <= 64);
-      const eFoe = (state.enemies || new Array()).find(e => e && e.hp > 0 && (e.stun || 0) <= 0 && Math.hypot(e.x - p.x, e.y - p.y) <= 78);
-      if(eProj || eFoe){
-        if(eProj) eProj.life = 0;
-        rCounterT = 0; rChokeWin = 0; rAmmo = 6; rReloadT = 0;
-        if(!infCd && p.cds) p.cds.C = (p._rCCd || 7.0) * 0.72;
-        if(up.c > 0){ p.stam = Math.min(p.maxStam, p.stam + 20 + up.c * 6); if(up.watch && rFatalCd > 0) rFatalCd = Math.max(0, rFatalCd - 2.5 * up.c); }
-        playRingoSFX("watch"); state.shake = 14;
-        const tgt = eFoe || (state.enemies || new Array()).find(e => e && e.hp > 0);
-        const ca = tgt ? Math.atan2(tgt.y - p.y, tgt.x - p.x) : (p.angle || 0);
-        p.angle = ca;
-        const dC = Math.round(((typeof getSkillDamage === "function") ? getSkillDamage("C") : 48) * (2.55 + up.c * 0.4));
-        rQuickDraw = { tgt: tgt, ang: ca, dmg: dC, t: 0, dur: 0.76, fired: false, startMs: now };
-        return;
-      } else if(rCounterT <= 0 && rChokeWin <= 0 && !infCd && p.cds){ p.cds.C = p._rCCd || 7.0; }
+      const rAct = (p.dashTimer || 0) > 0 || (p.barrageTimer || 0) > 0 || (p.windup || 0) > 0 || (rFanT || 0) > 0 || (typeof mouse !== "undefined" && mouse && mouse.down); if(rAct){ rCounterT = 0; } else { rCounterT = Math.max(0, rCounterT - dt); p.vx = 0; p.vy = 0; }
+      if(rCounterT <= 0){
+        if(rChokeWin <= 0 && !infCd && p.cds) p.cds.C = p._rCCd || 7.0;
+        if(typeof addFloater === "function") addFloater(p.x, p.y - 34, "WHIFF...", "#94a3b8");
+      }
     }
+    window._tryRingoCounter = function(pl, isProj){
+      if(typeof selectedChar === "undefined" || !selectedChar || selectedChar.id !== "ringo" || rCounterT <= 0) return false;
+      if(isProj && state.projectiles){
+        const hpj = state.projectiles.find(pr => pr && !pr.fromPlayer && Math.hypot(pr.x - pl.x, pr.y - pl.y) <= 56);
+        if(hpj) hpj.life = 0;
+      }
+      rCounterT = 0; rChokeWin = 0; rAmmo = 6; rReloadT = 0; pl.invuln = 0.55;
+      if(!infCd && pl.cds) pl.cds.C = (pl._rCCd || 7.0) * 0.72;
+      if(up.c > 0){
+        const stAdd = 20 + up.c * 6; pl.stam = Math.min(pl.maxStam, pl.stam + stAdd);
+        if(up.watch && rFatalCd > 0){ const cut = 2.5 * up.c; rFatalCd = Math.max(0, rFatalCd - cut); }
+      }
+      playRingoSFX("watch"); state.shake = 14;
+      let tgt = null, bd = 99999;
+      (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0){ const dist = Math.hypot(e.x - pl.x, e.y - pl.y); if(dist < bd){ bd = dist; tgt = e; } } });
+      const ca = tgt ? Math.atan2(tgt.y - pl.y, tgt.x - pl.x) : (pl.angle || 0); pl.angle = ca;
+      const baseD = (typeof getSkillDamage === "function") ? getSkillDamage("C") : 48;
+      const mult = 2.55 + up.c * 0.4;
+      rQuickDraw = { tgt:tgt, ang:ca, dmg:Math.round(baseD * mult), t:0, dur:0.76, fired:false, startMs:performance.now() };
+      return true;
+    };
 
     if(rWatchT > 0){
       rWatchT = Math.max(0, rWatchT - dt);
@@ -1151,44 +1161,13 @@
     ctx.fillText(sub, w * 0.5, h - 36);
     ctx.restore();
   };
+
+const _origRingoAdult = window.drawRingoCharModel;
+  window.drawRingoCharModel = function(ctx, standExtend, barraging, pulse){
+    ctx.save(); ctx.scale(1.16, 1.16);
+    if(_origRingoAdult) _origRingoAdult(ctx, standExtend, barraging, pulse);
+    ctx.restore();
+  };
+  if(typeof renderMenuSelectors === "function"){ try{ renderMenuSelectors(); }catch(e){} }
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 

@@ -10,7 +10,7 @@
     if(typeof addFloater === "function") addFloater(p.x, p.y - 48, "1938 BIPLANE STRAFE: OVERHEAD BULLET RAIN!!", "#facc15");
     josBiplane = { x: p.x - 420, y: p.y - 110, t: 0, dur: 2.8, tick: 0, angle: p.angle, dmgBase: 9 * (s.dmgMult || 1) * (s.ultDmgMult || 1) };
   };
-  window.handleJosephP2Skill = function(key, sk, p, lockedAngle){ if(key !== "X" && key !== "C" && key !== "V") return false;
+  window.handleJosephP2Skill = function(key, sk, p, lockedAngle){ if(josCounterTimer > 0 && key !== "V"){ josCounterTimer = 0; for(let k = josFx.length - 1; k >= 0; k--){ if(josFx[k] && josFx[k].kind === "next_line_pose") josFx.splice(k, 1); } if(typeof addFloater === "function" && p) addFloater(p.x, p.y - 34, "WHIFF...", "#94a3b8"); } if(key !== "X" && key !== "C" && key !== "V") return false;
     if(key === "C"){
       if(josSpool){
         josTraps.push({ x1: josSpool.x1, y1: josSpool.y1, x2: p.x, y2: p.y, life: 7.5 + (s.josWireDur || 0), tick: 0, dmg: josSpool.dmg });
@@ -43,11 +43,11 @@
       return true;
     }
     if(key === "V"){
-      josCounterTimer = 0.95 + (s.josCounterWin || 0); p.invuln = Math.max(p.invuln || 0, josCounterTimer + 0.05);
+      josCounterTimer = 2.25 + (s.josCounterWin || 0); p.invuln = 0; p.vx = 0; p.vy = 0;
       p._josCounterAngle = lockedAngle; p._josCounterDmg = Math.round(dmgBase * 1.75 * (s.josCounterMult || 1));
       if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("skill");
       if(typeof addFloater === "function") addFloater(p.x, p.y - 46, "YOUR NEXT LINE IS...!!", "#facc15");
-      josFx.push({ kind: "next_line_pose", x: p.x, y: p.y, angle: lockedAngle, life: 0.95, maxLife: 0.95 });
+      josFx.push({ kind: "next_line_pose", x: p.x, y: p.y, angle: lockedAngle, life: 2.25, maxLife: 2.25 });
       return true;
     }
     return false;
@@ -93,16 +93,20 @@
     }
     _josPrevBar = p.barrageTimer || 0;
     if(josCounterTimer > 0){
-      josCounterTimer = Math.max(0, josCounterTimer - dt); p.invuln = Math.max(p.invuln || 0, 0.15);
-      const near = (state.enemies || new Array()).find(en => en && en.hp > 0 && Math.hypot(en.x - p.x, en.y - p.y) <= 130 && ((en.attackCd || 0) > 0.4 || (en.windup || 0) > 0 || (en.standExtend || 0) > 0));
-      const proj = (state.enemyProjectiles || new Array()).find(pr => pr && Math.hypot(pr.x - p.x, pr.y - p.y) <= 125);
-      if(near || proj) triggerJosephCounterBlast(p, near || proj);
-      else if(josCounterTimer === 0){
-        josFx.push({ kind: "taunt_ring", x: p.x, y: p.y, r: 210, life: 0.50, maxLife: 0.50 });
-        (state.enemies || new Array()).forEach(en => { if(en && en.hp > 0 && Math.hypot(en.x - p.x, en.y - p.y) <= 220){ const pull = Math.atan2(p.y - en.y, p.x - en.x); en.kbVx = Math.cos(pull) * 380; en.kbVy = Math.sin(pull) * 380; } });
-        if(p.cds && p.cds.V > 0) p.cds.V *= 0.6;
-      }
+      const p2Act = (p.dashTimer || 0) > 0 || (p.barrageTimer || 0) > 0 || (p.windup || 0) > 0 || (p.standExtend || 0) > 0 || !!josTommyBurst || !!josBiplane || (typeof mouse !== "undefined" && mouse && mouse.down); if(p2Act){ josCounterTimer = 0; for(let k = josFx.length - 1; k >= 0; k--){ if(josFx[k] && josFx[k].kind === "next_line_pose") josFx.splice(k, 1); } } else { josCounterTimer = Math.max(0, josCounterTimer - dt); p.vx = 0; p.vy = 0; p.invuln = 0; }
+      if(josCounterTimer === 0 && typeof addFloater === "function") addFloater(p.x, p.y - 34, "WHIFF...", "#94a3b8");
     }
+    window._tryJosephP2Counter = function(pl, isProj){
+      if(typeof selectedChar === "undefined" || !selectedChar || selectedChar.id !== "joseph" || josCounterTimer <= 0) return false;
+      if(isProj && state.projectiles){
+        const hpj = state.projectiles.find(pr => pr && !pr.fromPlayer && Math.hypot(pr.x - pl.x, pr.y - pl.y) <= 56);
+        if(hpj) hpj.life = 0;
+      }
+      let best = null, bd = 99999;
+      (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0){ const dist = Math.hypot(e.x - pl.x, e.y - pl.y); if(dist < bd){ bd = dist; best = e; } } });
+      pl.invuln = 0.55; state.shake = Math.max(state.shake || 0, 14);
+      for(let k = josFx.length - 1; k >= 0; k--){ if(josFx[k] && josFx[k].kind === "next_line_pose") josFx.splice(k, 1); } triggerJosephCounterBlast(pl, best); return true;
+    };
     if(josTommyBurst){
       const tb = josTommyBurst; tb.t += dt; tb.shotTick += dt;
       const ang = Math.atan2(mouse.y - p.y, mouse.x - p.x); p.angle = ang;
@@ -444,4 +448,8 @@
   if(typeof renderMenuSelectors === "function") renderMenuSelectors();
   window.addEventListener("load", () => { if(typeof renderMenuSelectors === "function") renderMenuSelectors(); });
 })();
+
+
+
+
 

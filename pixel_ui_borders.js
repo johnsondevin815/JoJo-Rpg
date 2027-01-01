@@ -194,5 +194,38 @@ const desc = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
     wrapped._scrollPreserved = true;
     Object.defineProperty(Element.prototype, "innerHTML", { get: desc.get, set: wrapped, configurable: true });
   }
+const pxBuf = document.createElement("canvas");
+  const pxCtx = pxBuf.getContext("2d");
+  function startGlobalPixelizer(){
+    function tick(){
+      requestAnimationFrame(tick);
+      const menu = document.getElementById("screen-menu");
+      if(menu && !menu.classList.contains("hidden")) return;
+      const cv = document.querySelector("canvas");
+      if(!cv || cv.id === "jojo-pixel-title-cv" || cv.width < 200 || cv.height < 200) return;
+      const w = cv.width, h = cv.height;
+      const ph = 864, pw = Math.max(320, Math.round(ph * (w / h)));
+      if(pxBuf.width !== pw) pxBuf.width = pw;
+      if(pxBuf.height !== ph) pxBuf.height = ph;
+      pxCtx.imageSmoothingEnabled = false;
+      pxCtx.clearRect(0, 0, pw, ph);
+      pxCtx.drawImage(cv, 0, 0, pw, ph);
+      const mc = cv.getContext("2d");
+      mc.save();
+      mc.setTransform(1, 0, 0, 1, 0, 0);
+      mc.globalAlpha = 1;
+      mc.globalCompositeOperation = "copy";
+      mc.imageSmoothingEnabled = false;
+      mc.drawImage(pxBuf, 0, 0, pw, ph, 0, 0, w, h);
+      mc.restore();
+    }
+    requestAnimationFrame(tick);
+  }
+  if(document.readyState === "complete") setTimeout(startGlobalPixelizer, 60);
+  else window.addEventListener("load", () => setTimeout(startGlobalPixelizer, 60));
 })();
+
+
+
+
 

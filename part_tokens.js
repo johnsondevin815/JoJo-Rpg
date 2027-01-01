@@ -3,7 +3,8 @@
     { id: "part1", name: "PART I: PHANTOM BLOOD" },
     { id: "part2", name: "PART II: BATTLE TENDENCY" },
     { id: "part3", name: "PART III: STARDUST CRUSADERS" },
-    { id: "part4", name: "PART IV: DIAMOND IS UNBREAKABLE" }
+    { id: "part4", name: "PART IV: DIAMOND IS UNBREAKABLE" },
+  { id: "part5", name: "PART V: GOLDEN WIND" }
   );
   const TIERS = new Array(
     { id: "easy", lbl: "EASY", rim0: "#451a03", rim1: "#b45309",
@@ -16,7 +17,7 @@
   const LOCK = { rim0: "#05070e", rim1: "#1e293b", rim2: "#334155",
     hi: "#475569", bg: "#0b0f19", sym: "#1e293b" };
 
-  const _tkMemo = {}; function bakeToken(partId, tierObj, unlocked){ const mk = partId+"_"+tierObj.id+"_"+(unlocked?1:0); if(_tkMemo[mk]) return _tkMemo[mk];
+  const _tkMemo = {}; window.bakeJoJoToken = (pid, tidx, unl) => bakeToken(pid, TIERS[tidx || 0], unl !== false); function bakeToken(partId, tierObj, unlocked){ const mk = partId+"_"+tierObj.id+"_"+(unlocked?1:0); if(_tkMemo[mk]) return _tkMemo[mk];
     const pal = unlocked ? tierObj : LOCK;
     const cv = document.createElement("canvas");
     cv.width = 36; cv.height = 36;
@@ -56,6 +57,19 @@
       p(14, 10, 2, 3, hi); p(20, 10, 2, 3, hi); p(14, 12, 8, 7, sc); p(15, 19, 6, 4, sc);
       p(15, 15, 2, 2, dk); p(19, 15, 2, 2, dk); p(17, 18, 2, 1, dk); p(16, 21, 4, 1, dk);
       p(11, 18, 1, 4, hi); p(12, 21, 2, 2, hi); p(24, 18, 1, 4, hi); p(22, 21, 2, 2, hi);
+  } else if(partId === "part5"){
+    const gd = hi, rd = unlocked ? (tierObj.id === "hard" ? "#f43f5e" : sc) : sc, bk = dk, sh = unlocked ? (tierObj.id === "medium" ? "#ffffff" : pal.rim2) : hi;
+    p(13, 9, 10, 1, gd); p(13, 27, 10, 1, gd);
+    p(11, 10, 14, 1, gd); p(11, 26, 14, 1, gd);
+    p(10, 11, 16, 15, gd);
+    p(11, 11, 14, 3, bk); p(13, 11, 2, 2, rd); p(21, 11, 2, 2, rd); p(17, 12, 2, 1, gd);
+    p(11, 14, 14, 1, gd);
+    p(11, 15, 14, 11, rd); p(18, 15, 1, 11, gd); p(12, 16, 1, 2, sh);
+    p(16, 16, 2, 1, gd); p(19, 16, 2, 1, gd); p(15, 17, 7, 2, gd); p(16, 19, 5, 1, gd);
+    p(16, 17, 2, 2, bk); p(19, 17, 2, 2, bk); p(17, 19, 3, 1, bk);
+    p(11, 17, 2, 3, bk); p(23, 17, 2, 3, bk);
+    p(14, 21, 2, 2, bk); p(20, 21, 2, 2, bk);
+    p(13, 24, 2, 2, bk); p(21, 24, 2, 2, bk);
     }
     return (_tkMemo[mk] = cv.toDataURL("image/png"));
   }
@@ -72,18 +86,18 @@
       box.style.cssText = "position:fixed;left:12px;top:52px;z-index:85;" +
         "background:rgba(11,15,29,0.92);border:3px solid #ca8a04;" +
         "box-shadow:4px 4px 0 #05070e,inset 0 0 0 2px #05070e;" +
-        "padding:8px 10px;display:flex;flex-direction:column;gap:7px;";
+        "padding:16px 18px;display:flex;flex-direction:column;gap:13px;";
       menu.appendChild(box);
     }
     box.style.display = menu.classList.contains("hidden") ? "none" : "flex";
     const data = loadTokens();
     let html = '<div style="display:flex;justify-content:space-around;' +
-      'font-family:\'Press Start 2P\',monospace;font-size:8.5px;' +
+      'font-family:\'Press Start 2P\',monospace;font-size:10.5px;' +
       'color:#fde047;letter-spacing:0.5px;padding-bottom:2px;' +
       'border-bottom:1px solid #334155;">' +
       '<span>EASY</span><span>MED</span><span>HARD</span></div>';
     PARTS.forEach(pt => {
-      html += '<div style="display:flex;gap:7px;align-items:center;">';
+      html += '<div style="display:flex;gap:14px;align-items:center;">';
       TIERS.forEach(tr => {
         const k = pt.id + "_" + tr.id, unl = !!data[k];
         const src = bakeToken(pt.id, tr, unl);
@@ -92,7 +106,7 @@
           (tr.id === "medium" ? "filter:drop-shadow(0 0 4px rgba(56,189,248,0.55));" : ""));
         const tip = pt.name + " — " + tr.lbl + (unl ? " [UNLOCKED]" : " [LOCKED]");
         html += '<img data-tk="' + k + '" title="' + tip + '" src="' + src +
-          '" style="width:40px;height:40px;image-rendering:pixelated;' +
+          '" style="width:54px;height:54px;image-rendering:pixelated;' +
           'cursor:help;' + glow + '" />';
       });
       html += '</div>';
@@ -101,9 +115,17 @@
     
   }
 
-  function grantPartToken(){ try{ const diff = (typeof getJojoDifficulty==="function"?getJojoDifficulty().id:"easy")||"easy"; const _ra = (typeof selectedArc!=="undefined"&&selectedArc?selectedArc.id:1); const aid = typeof _ra==="number"?("part"+_ra):String(_ra); const cur = loadTokens(); if(aid==="saga"||aid==="marathon"){ cur["part1_"+diff]=true; cur["part2_"+diff]=true; cur["part3_"+diff]=true; cur["part4_"+diff]=true; } else if(PARTS.some(x=>x.id===aid)){ cur[aid+"_"+diff]=true; } saveTokens(cur); renderTokenRack(); }catch(e){} } setInterval(() => { if(typeof window.awardVictoryCurrency==="function" && !window.awardVictoryCurrency._tokWrapped){ const orig = window.awardVictoryCurrency; window.awardVictoryCurrency = function(){ const pre = typeof state!=="undefined" && state && state._victoryRewarded; const r = orig.apply(this, arguments); if(!pre) grantPartToken(); return r; }; window.awardVictoryCurrency._tokWrapped = true; } }, 300);
+  function grantPartToken(){ try{ const diff = (typeof getJojoDifficulty==="function"?getJojoDifficulty().id:"easy")||"easy"; const _ra = (typeof selectedArc!=="undefined"&&selectedArc?selectedArc.id:1); const rawAid = typeof _ra==="number"?("part"+_ra):String(_ra); const aid = rawAid.indexOf("part5")===0 ? "part5" : rawAid; const cur = loadTokens(); if(aid==="saga"||aid==="marathon"){ cur["part1_"+diff]=true; cur["part2_"+diff]=true; cur["part3_"+diff]=true; cur["part4_"+diff]=true; cur["part5_"+diff]=true; } else if(PARTS.some(x=>x.id===aid)){ cur[aid+"_"+diff]=true; } saveTokens(cur); renderTokenRack(); }catch(e){} } setInterval(() => { if(typeof window.awardVictoryCurrency==="function" && !window.awardVictoryCurrency._tokWrapped){ const orig = window.awardVictoryCurrency; window.awardVictoryCurrency = function(){ const pre = typeof state!=="undefined" && state && state._victoryRewarded; const r = orig.apply(this, arguments); if(!pre) grantPartToken(); return r; }; window.awardVictoryCurrency._tokWrapped = true; } }, 300);
   setInterval(renderTokenRack, 500);
 })();
+
+
+
+
+
+
+
+
 
 
 

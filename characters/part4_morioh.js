@@ -2092,7 +2092,7 @@ window.tickAngeloVFX = function(ef, dt){
           ef.lastChokeMs = nowMs;
           if(!(state.isBossArena && state.testGod)){
             p.invuln = 0;
-            p.hp = Math.max(0, p.hp - 14); p.hitFlash = 0.2; if(typeof addFloatingText === "function") addFloatingText(p.x, p.y - 24, "-14", "#ef4444"); if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("hit"); if(p.hp <= 0 && typeof window.hurtPlayer === "function") window.hurtPlayer(1);
+            if(typeof window.tryActivePlayerCounter === "function" && window.tryActivePlayerCounter(14, false)) return; p.hp = Math.max(0, p.hp - 14); p.hitFlash = 0.2; if(typeof addFloatingText === "function") addFloatingText(p.x, p.y - 24, "-14", "#ef4444"); if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("hit"); if(p.hp <= 0 && typeof window.hurtPlayer === "function") window.hurtPlayer(1);
           }
           state.shake = Math.max(state.shake || 0, 5);
           state.effects.push({ type: "water_ripple", x: p.x, y: p.y, r: 50, color: "#38bdf8", life: 0.26, maxLife: 0.26 });
@@ -2117,7 +2117,7 @@ window.tickAngeloVFX = function(ef, dt){
         window._angeloPoolLastMs = nowMs;
         if(!(state.isBossArena && state.testGod)){
           p.invuln = 0;
-          p.hp = Math.max(0, p.hp - 10); p.hitFlash = 0.2; if(typeof addFloatingText === "function") addFloatingText(p.x, p.y - 24, "-10", "#ef4444"); if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("hit"); if(p.hp <= 0 && typeof window.hurtPlayer === "function") window.hurtPlayer(1);
+          if(typeof window.tryActivePlayerCounter === "function" && window.tryActivePlayerCounter(10, false)) return; p.hp = Math.max(0, p.hp - 10); p.hitFlash = 0.2; if(typeof addFloatingText === "function") addFloatingText(p.x, p.y - 24, "-10", "#ef4444"); if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("hit"); if(p.hp <= 0 && typeof window.hurtPlayer === "function") window.hurtPlayer(1);
         }
       }
     }
@@ -4417,6 +4417,7 @@ window.triggerKiraAmbulanceDefeat = function(en){
   const amb = (typeof state !== "undefined" && state.props) ? state.props.find(pr => pr && pr.kind === "morioh_ambulance") : null;
   state.effects.push({ type: "kira_ambulance_finisher", boss: en, kx: en.x, ky: en.y, startX: amb ? amb.x : en.x + 280, startY: amb ? amb.y : en.y + 80, life: 2.15, maxLife: 2.15, crushed: false });
 };
+
 
 
 

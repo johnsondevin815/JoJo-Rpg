@@ -1,5 +1,6 @@
 ﻿(function(){
 const LEG_OUTFITS = {
+  giorno: { pant: "#db2777", cuff: "#84cc16", boot: "#451a03", sole: "#facc15", stroke: "#500724" },
   jonathan:  { pant: "#1d4ed8", cuff: "#facc15", boot: "#451a03", sole: "#1c1917", stroke: "#1e3a8a" },
   joseph:    { pant: "#57534e", cuff: "#a8a29e", boot: "#78350f", sole: "#292524", stroke: "#292524" },
   joseph_p3: { pant: "#44403c", cuff: "#d6d3d1", boot: "#78350f", sole: "#1c1917", stroke: "#1c1917" },
@@ -93,6 +94,8 @@ window.drawFighterLegs = function(ctx, charId, standExtend, barraging, windupPro
   }
 };
 })();
+
+
 
 
 

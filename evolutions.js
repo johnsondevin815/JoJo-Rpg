@@ -3,13 +3,16 @@
    ============================================================================ */
 window.JoJoEvolutions = (() => {
   const KEY = "jojo_evolutions_v1";
-  let data = { jotaro: { prog: 0, unlocked: false, active: false }, kira: { prog: 0, unlocked: false, active: false } };
+  let data = { jotaro: { prog: 0, unlocked: false, active: false }, kira: { prog: 0, unlocked: false, active: false }, giorno: { prog: 0, unlocked: false, active: false }, diavolo: { prog: 0, unlocked: false, active: false } };
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const p = JSON.parse(raw);
       if (p && p.jotaro) Object.assign(data.jotaro, p.jotaro);
       if (p && p.kira) Object.assign(data.kira, p.kira);
+    if (p && p.giorno) Object.assign(data.giorno, p.giorno); if (p && p.diavolo) Object.assign(data.diavolo, p.diavolo);
+    const rq = JSON.parse(localStorage.getItem("jojo_requiem_trials_v1") || "{}");
+    if (!data.giorno.unlocked && (rq.giorno || rq["Gold Experience"] || rq._any)) { data.giorno.prog = 1; data.giorno.unlocked = true; } if (!data.diavolo.unlocked && (rq.diavolo || rq["King Crimson"])) { data.diavolo.prog = 1; data.diavolo.unlocked = true; }
     }
   } catch (e) {}
 
@@ -33,7 +36,16 @@ window.JoJoEvolutions = (() => {
       evoColor: "#f472b6",
       btnEvolve: "EVOLVE: BITES THE DUST",
       btnRevert: "REVERT: KIRA"
-    }
+  },
+  giorno: {
+    goal: 1,
+    objText: "Defeat King Crimson Requiem & claim the Beetle Requiem Arrow",
+    evoName: "Giorno Giovanna (Requiem)",
+    evoStand: "Gold Experience Requiem",
+    evoColor: "#fde047",
+    btnEvolve: "EVOLVE: REQUIEM",
+    btnRevert: "REVERT: BASE GE"
+  }, diavolo: { goal: 1, objText: "Claim the Beetle Requiem Arrow while playing as Diavolo", evoName: "Diavolo (Requiem)", evoStand: "King Crimson Requiem", evoColor: "#a855f7", btnEvolve: "EVOLVE: REQUIEM", btnRevert: "REVERT: BASE KC" }
   };
 
   function isEvolved(id) { return !!(data[id] && data[id].unlocked && data[id].active); }
@@ -82,8 +94,28 @@ window.JoJoEvolutions = (() => {
       ch.skills.X.name = ev ? "Stray Cat Air-Bubble" : b.xName;
       ch.skills.C.name = ev ? "Skull-Smash Beatdown" : b.cName;
       ch.skills.R.name = ev ? "Bites the Dust" : b.rName;
+  } else if (id === "giorno") {
+    ch.standName = ev ? "Gold Experience Requiem" : b.standName;
+    ch.stand = ev ? "Gold Experience Requiem" : b.standName;
+    ch.color = ev ? "#9333ea" : b.color;
+    ch.accent = ev ? "#fde047" : b.accent;
+    ch.standColor = ev ? "#fef9c3" : "#facc15";
+    ch.skills.Z.name = ev ? "Requiem MUDA Rush" : "MUDA MUDA Rush";
+    ch.skills.X.name = ev ? "Pebble Life-Beam" : "Brick-Viper Snare";
+    ch.skills.C.name = ev ? "Return to Zero" : "Overgrown Tree"; ch.skills.C.cd = ev ? 15.0 : 8.2;
+    ch.skills.V.name = ev ? "Sovereign Life-Wave" : "Ladybug / Life-Shot";
+    ch.skills.R.name = ev ? "Infinite Death Loop" : "7-Page MUDA!!";
+    if (Array.isArray(window.UPGRADE_POOL)) {
+      const lz = UPGRADE_POOL.find(u => u.id === "l_giorno_z"), lx = UPGRADE_POOL.find(u => u.id === "l_giorno_x");
+      const lc = UPGRADE_POOL.find(u => u.id === "l_giorno_c"), lv = UPGRADE_POOL.find(u => u.id === "l_giorno_v");
+      if (lz) { lz.name = ev ? "LEGENDARY [Z]: Sovereign Crescent Overdrive" : "LEGENDARY [Z]: Sunburst Vine Finisher"; lz.desc = ev ? "[MAX 3] GER [Z]: +0.2s Rush, +15% dmg & uppercut fires 1/2/3 piercing Golden-Violet Crescent Waves." : "[MAX 3] [Z] +0.2s Rush, +15% dmg & 1/2/3 Vine Pillars. [TIMBER KICK: +2 kicks/rank on M1 Kick Flurry!]"; }
+      if (lx) { lx.name = ev ? "LEGENDARY [X]: Prism Refraction & Scorpion Swarm" : "LEGENDARY [X]: Pit-Viper Brood & Venom"; lx.desc = ev ? "[MAX 3] GER [X]: +9 Beam dmg, +70px range, refracts chain lasers to nearby foes & +1 Venom Scorpion/rank." : "[MAX 3] [X] +1 Viper/rank, +0.3s snare & venom. [MENAGERIE: Scorpions gain +1 sting, +6 dmg & inflict venom!]"; }
+      if (lc) { lc.name = ev ? "LEGENDARY [C]: Causality Collapse" : "LEGENDARY [C]: Sanctuary Boughs & Meteor Vault"; lc.desc = ev ? "[MAX 3] GER [C]: -1.5s RTZ CD/rank, +12 rewind dmg, +5 heal, +45px warp radius & post-stun slow." : "[MAX 3] TREE: Canopy heals 5/7/9 HP/s & buffs Vault Slam | LION: Roar heals 6/9/12 HP, +18% spd & [C] Pounce grants i-frames!"; }
+      if (lv) { lv.name = ev ? "LEGENDARY [V]: Edenic Over-Life Surge" : "LEGENDARY [V]: Dual Life Mastery"; lv.desc = ev ? "[MAX 3] GER [V]: +11 Wave dmg, +5 heal, +35px range, 4s Life-Armor & 2/3/4 orbiting Golden Lotus Orbs." : "[MAX 3] +8 heal/Armor/Bugs (Still) & +0.7s Soul/+8% Res (Move). [MENAGERIE: +1 Monarch/rank & Monarchs siphon HP/Stam!]"; }
     }
   }
+    else if (id === "diavolo") { ch.name = ev ? "Diavolo (Requiem)" : b.name; ch.standName = ev ? "King Crimson Requiem" : b.standName; ch.stand = ev ? "King Crimson Requiem" : b.standName; ch.color = ev ? "#7c3aed" : b.color; ch.accent = ev ? "#fde047" : b.accent; ch.standColor = ev ? "#a855f7" : "#dc2626"; if(ch.skills){ ch.skills.Z.name = ev ? "Auto Requiem Barrage" : "Crimson Rush"; ch.skills.X.name = ev ? "Void Armory" : "Gut-Impale Donut"; ch.skills.C.name = ev ? "Spatial Wormhole" : "Epitaph / Ambush Chop"; ch.skills.V.name = ev ? "Spatial Weapon Art" : "Roman Pillar Throw"; ch.skills.R.name = ev ? "Grand Catacomb Collapse" : "Time Erase (5s)"; } } 
+}
 
   function toggle(id) {
     const st = data[id];
@@ -95,7 +127,7 @@ window.JoJoEvolutions = (() => {
     if (typeof renderMenuSelectors === "function") renderMenuSelectors();
   }
 
-  function syncAll() { syncCharDef("jotaro"); syncCharDef("kira"); }
+  function syncAll() { syncCharDef("jotaro"); syncCharDef("kira"); syncCharDef("giorno"); syncCharDef("diavolo"); }
 
   function renderCardControl(ch, el) {
     const df = DEFS[ch.id], st = data[ch.id];
@@ -129,6 +161,17 @@ window.JoJoEvolutions = (() => {
 
   return { isEvolved, addProgress, toggle, syncAll, renderCardControl, _data: data, _save: save };
 })();
+
+
+
+
+
+
+
+
+
+
+
 
 
 

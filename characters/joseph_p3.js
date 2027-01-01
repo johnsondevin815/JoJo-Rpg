@@ -360,13 +360,8 @@ window.handleJosephP3Skill = function(key, sk, ang){
       const d = Math.hypot(en.x - mx, en.y - my);
       if(d < best && Math.hypot(en.x - p.x, en.y - p.y) <= 340){ best = d; tgt = en; }
     });
-    if(!tgt){
-      if(typeof addFloater === "function") addFloater(p.x, p.y - 30, "NO TARGET IN SIGHT!", "#94a3b8");
-      if(p.cds) p.cds.V = 1.2;
-      return true;
-    }
-    jDiv = { en: tgt, t: 0, dur: 1.5 + (s.tsBonus || 0) * 0.35 + (s.jos3VRank || 0) * 0.45, dmg, lastX: tgt.x, lastY: tgt.y };
-    if(typeof addFloater === "function") addFloater(tgt.x, tgt.y - 38, "YOUR NEXT MOVE IS...!", "#e879f9");
+    jDiv = { en: tgt, t: 0, dur: 2.25 + (s.jos3VRank || 0) * 0.30, dmg: dmg }; p.invuln = 0; p.vx = 0; p.vy = 0;
+    if(typeof addFloater === "function") addFloater(p.x, p.y - 38, "DIVINATION STANCE!", "#e879f9");
     if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("block");
     return true;
   }
@@ -529,25 +524,36 @@ window.stepJosephP3 = function(dt){
     if(jWeb.t >= jWeb.dur) jWeb = null;
   }
   if(jDiv){
-    jDiv.t += dt; const en = jDiv.en;
-    if(!en || en.hp <= 0){ jDiv = null; }
-    else {
-      const moved = Math.hypot(en.x - jDiv.lastX, en.y - jDiv.lastY);
-      const isActing = (en.attackCd && en.attackCd > 0.75) || (en.windupTimer && en.windupTimer > 0) || moved > 190 * dt;
-      jDiv.lastX = en.x; jDiv.lastY = en.y;
-      if(isActing || jDiv.t >= jDiv.dur){
-        const trig = isActing, dmg = trig ? jDiv.dmg : Math.round(jDiv.dmg * 0.6);
-        if(typeof damageEnemy === "function") damageEnemy(en, dmg, trig, 180, Math.atan2(en.y - p.y, en.x - p.x)); else en.hp -= dmg; arcTeslaDamage(en, dmg); if(trig && s.jos3VRank && p.cds) p.cds.V = Math.max(0, (p.cds.V || 0) * Math.pow(0.55, s.jos3VRank));
-        if((en.superArmor || 0) <= 0) en.stun = Math.max(en.stun || 0, trig ? 1.45 : 0.55);
-        en.burnTimer = Math.max(en.burnTimer || 0, 2.5); en.burnDmg = Math.max(en.burnDmg || 0, Math.round(dmg * 0.25));
-        jFx.push({ type: "ring", x: en.x, y: en.y, r: 62, life: 0.4, maxLife: 0.4, col: trig ? "#facc15" : "#c026d3" });
-        if(typeof addFloater === "function") addFloater(en.x, en.y - 36, trig ? "TOO SLOW! HERMIT PURPLE!!" : "VINE BIND!", trig ? "#facc15" : "#e879f9");
-        if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("ult_drop");
+      const p3Act = jDiv.t > 0.05 && ((p.dashTimer || 0) > 0 || (p.barrageTimer || 0) > 0 || (p.windup || 0) > 0 || (p.standExtend || 0) > 0 || !!jGrapple || !!jGrabThrow || !!jCar || (jAnim && jAnim.type !== "V") || (typeof mouse !== "undefined" && mouse && mouse.down)); if(p3Act){ jDiv.t = jDiv.dur; if(jAnim && jAnim.type === "V") jAnim = null; } else { jDiv.t += dt; p.vx = 0; p.vy = 0; p.invuln = 0; }
+      if(jDiv.t >= jDiv.dur){
         jDiv = null;
+        if(typeof addFloater === "function") addFloater(p.x, p.y - 34, "WHIFF...", "#94a3b8");
       }
     }
-  }
-  if(jCar && p){
+    window._tryJosephP3Counter = function(pl, isProj){
+      if(typeof window.isJosephP3Player === "function" && !window.isJosephP3Player()) return false;
+      if(!jDiv) return false;
+      if(isProj && state.projectiles){
+        const hpj = state.projectiles.find(pr => pr && !pr.fromPlayer && Math.hypot(pr.x - pl.x, pr.y - pl.y) <= 56);
+        if(hpj) hpj.life = 0;
+      }
+      let en = null, bd = 99999;
+      (state.enemies || new Array()).forEach(e => { if(e && e.hp > 0){ const dist = Math.hypot(e.x - pl.x, e.y - pl.y); if(dist < bd){ bd = dist; en = e; } } });
+      const dmg = jDiv.dmg; jDiv = null; pl.invuln = 0.55; state.shake = 14;
+      if(en){
+        if(typeof damageEnemy === "function") damageEnemy(en, dmg, true, 200, Math.atan2(en.y - pl.y, en.x - pl.x)); else en.hp -= dmg;
+        arcTeslaDamage(en, dmg);
+        const s = state.stats || {};
+        if(s.jos3VRank && pl.cds) pl.cds.V = Math.max(0, (pl.cds.V || 0) * Math.pow(0.55, s.jos3VRank));
+        if((en.superArmor || 0) <= 0) en.stun = Math.max(en.stun || 0, 1.45);
+        en.burnTimer = Math.max(en.burnTimer || 0, 2.5); en.burnDmg = Math.max(en.burnDmg || 0, Math.round(dmg * 0.25));
+        jFx.push({ type:"ring", x:en.x, y:en.y, r:68, life:0.45, maxLife:0.45, col:"#facc15" });
+        if(typeof addFloater === "function") addFloater(en.x, en.y - 36, "TOO SLOW! HERMIT PURPLE!!", "#facc15");
+      }
+      if(typeof HFTFAudio !== "undefined") HFTFAudio.playSFX("ult_drop");
+      return true;
+    };
+    if(jCar && p){
     jCar.t += dt; p.invuln = Math.max(p.invuln || 0, 0.35);
     const mx = typeof mouse !== "undefined" ? mouse.x : p.x + Math.cos(p.angle)*120;
     const my = typeof mouse !== "undefined" ? mouse.y : p.y + Math.sin(p.angle)*120;
@@ -605,7 +611,7 @@ window.drawJosephP3VFX = function(ctx){
       drawBrambleStrand(ctx, jWeb.x, jWeb.y, jWeb.x + Math.cos(a)*jWeb.r, jWeb.y + Math.sin(a)*jWeb.r, { w: 3.6, amp: 8, freq: 2.4, seed: k, hamon: k % 2 === 0 });
     }
   }
-  if(jDiv && jDiv.en && jDiv.en.hp > 0){
+  if(jDiv && typeof state !== "undefined" && state && state.player){ jDiv.en = state.player;
     const en = jDiv.en, er = (en.r || 16) + 16;
     drawBrambleRing(ctx, en.x, en.y, er, { w: 4.2, col: "#c026d3", hi: "#facc15" });
     for(let k = 0; k < 4; k++){
@@ -635,6 +641,10 @@ window.drawJosephP3VFX = function(ctx){
   });
 };
 })();
+
+
+
+
 
 
 

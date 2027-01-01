@@ -7,7 +7,7 @@
       ctx.fillStyle = "rgba(217,70,239," + (tf * 0.16).toFixed(2) + ")";
       ctx.beginPath(); ctx.arc(pt.x, pt.y, 16 * tf, 0, 6.283); ctx.fill();
     });
-    ctx.save(); ctx.translate(en.x, en.y); ctx.rotate(ra); ctx.scale(0.94, 0.94);
+    ctx.save(); ctx.translate(en.x, en.y); ctx.rotate(ra); ctx.scale(1.14, 1.14);
     ctx.fillStyle = "rgba(0,0,0,0.34)"; ctx.beginPath(); ctx.ellipse(-1, 0, 17, 22, 0, 0, 6.283); ctx.fill();
 
     const moving = (en._strideSpd || 0) > 25 ? Math.sin(now * 0.018) * 7.5 : 1.2;
@@ -195,3 +195,5 @@ window.drawRingoProjectilesVFX = function(ctx, rv){
     ctx.restore();
   });
 };
+
+

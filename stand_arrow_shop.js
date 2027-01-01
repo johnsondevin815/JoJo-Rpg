@@ -91,13 +91,13 @@ const CONTRACT_ITEMS = new Array(
     const mkBtn = (txt, bg, col, fn) => `<button onclick="${fn}" style="padding:6px 12px;background:${bg};color:${col};font-weight:900;border:2px solid #090d16;border-radius:6px;cursor:pointer;font-size:12px;">${txt}</button>`;
     let html = `<div style="max-width:960px;width:100%;max-height:88vh;overflow-y:auto;background:linear-gradient(180deg,#0f172a,#090d16);border:3px solid #facc15;border-radius:12px;padding:18px 22px;box-shadow:0 18px 50px rgba(0,0,0,0.85);color:#f8fafc;">`;
     html += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid rgba(250,204,21,0.3);padding-bottom:12px;margin-bottom:14px;">`;
-    html += `<div><h2 style="margin:0;color:#facc15;font-family:'Anton',sans-serif;letter-spacing:1.5px;font-size:24px;">🏹 STAND ARROW ARMORY & META-SHOP</h2><div style="font-size:12px;color:#94a3b8;">Spend Stand Arrows earned from victories on permanent Bloodline Mastery, Relics, Auras & Contracts!</div></div>`;
-    html += `<div style="display:flex;align-items:center;gap:12px;"><span style="background:#1e1b4b;border:2px solid #facc15;padding:6px 14px;border-radius:8px;font-weight:900;color:#facc15;font-size:15px;">🏹 ${m.arrows} ARROWS</span>${mkBtn("CLOSE ✕", "#dc2626", "#fff", "document.getElementById('jojo-arrow-shop-modal').style.display='none'")}</div></div>`;
+    html += `<div><h2 style="margin:0;color:#facc15;font-family:'Anton',sans-serif;letter-spacing:1.5px;font-size:24px;"><img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;"> STAND ARROW ARMORY & META-SHOP</h2><div style="font-size:12px;color:#94a3b8;">Spend Stand Arrows earned from victories on permanent Bloodline Mastery, Relics, Auras & Contracts!</div></div>`;
+    html += `<div style="display:flex;align-items:center;gap:12px;"><span style="background:#1e1b4b;border:2px solid #facc15;padding:6px 14px;border-radius:8px;font-weight:900;color:#facc15;font-size:15px;"><img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;"> ${m.arrows} ARROWS</span>${mkBtn("CLOSE ✕", "#dc2626", "#fff", "document.getElementById('jojo-arrow-shop-modal').style.display='none'")}</div></div>`;
     // Section 1: Starting Run Relics (Equip 1)
     html += `<h3 style="margin:8px 0;color:#38bdf8;font-size:14px;letter-spacing:1px;">1. STARTING RUN RELICS (EQUIP 1 PER RUN)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px;">`;
     RELIC_ITEMS.forEach(it => {
       const owned = !!sh.relics[it.id], eq = sh.equippedRelic === it.id;
-      const btn = owned ? (eq ? mkBtn("EQUIPPED ✓", "#16a34a", "#fff", `jojoArrowAct('unequipRelic','${it.id}')`) : mkBtn("EQUIP", "#2563eb", "#fff", `jojoArrowAct('equipRelic','${it.id}')`)) : mkBtn(`BUY (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyRelic','${it.id}')`);
+      const btn = owned ? (eq ? mkBtn("EQUIPPED ✓", "#16a34a", "#fff", `jojoArrowAct('unequipRelic','${it.id}')`) : mkBtn("EQUIP", "#2563eb", "#fff", `jojoArrowAct('equipRelic','${it.id}')`)) : mkBtn(`BUY (${it.cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyRelic','${it.id}')`);
       html += `<div style="background:rgba(30,41,59,0.75);border:1.5px solid ${eq ? "#22c55e" : "rgba(148,163,184,0.28)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="font-weight:900;color:#fde047;font-size:13px;">${it.name}</div><div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">${it.desc}</div></div><div>${btn}</div></div>`;
     });
     html += `</div>`;
@@ -105,7 +105,7 @@ const CONTRACT_ITEMS = new Array(
     html += `<h3 style="margin:8px 0;color:#facc15;font-size:14px;letter-spacing:1px;">2. PERMANENT BLOODLINE & STAND MASTERY (ALWAYS ACTIVE)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px;">`;
     MASTERY_ITEMS.forEach(it => {
       const lv = sh.mastery[it.id] || 0, cost = it.cost + lv * 4, isOn = sh.masteryEnabled[it.id] !== false;
-      const upBtn = lv >= it.max ? `<span style="padding:5px 9px;background:#1e293b;color:#facc15;font-weight:900;border-radius:6px;font-size:11px;">MAXED</span>` : mkBtn(`RANK UP (${cost} 🏹)`, m.arrows >= cost ? "#facc15" : "#334155", m.arrows >= cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyMastery','${it.id}')`);
+      const upBtn = lv >= it.max ? `<span style="padding:5px 9px;background:#1e293b;color:#facc15;font-weight:900;border-radius:6px;font-size:11px;">MAXED</span>` : mkBtn(`RANK UP (${cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, m.arrows >= cost ? "#facc15" : "#334155", m.arrows >= cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyMastery','${it.id}')`);
       const togBtn = lv > 0 ? (isOn ? mkBtn("ON ✓", "#16a34a", "#fff", `jojoArrowAct('toggleMastery','${it.id}')`) : mkBtn("OFF", "#475569", "#e2e8f0", `jojoArrowAct('toggleMastery','${it.id}')`)) : "";
       html += `<div style="background:rgba(30,41,59,0.75);border:1.5px solid ${lv > 0 && isOn ? "rgba(250,204,21,0.55)" : "rgba(148,163,184,0.25)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="display:flex;justify-content:space-between;font-weight:900;color:#f8fafc;font-size:13px;"><span>${it.name}</span><span style="color:#facc15;">${lv}/${it.max}</span></div><div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">${it.desc}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;">${upBtn}${togBtn}</div></div>`;
     });
@@ -119,7 +119,7 @@ const CONTRACT_ITEMS = new Array(
       const tCol = m.arrows >= it.cost ? "#090d16" : "#94a3b8";
       const btn = owned
         ? mkBtn("UNLOCKED ✔", "#0284c7", "#fff", "")
-        : mkBtn(`UNLOCK (${it.cost} 🏹)`, bCol, tCol, `jojoArrowAct('buyFighter','${it.id}')`);
+        : mkBtn(`UNLOCK (${it.cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, bCol, tCol, `jojoArrowAct('buyFighter','${it.id}')`);
       html += `<div style="background:rgba(14,42,68,0.82);border:1.5px solid #38bdf8;border-radius:9px;padding:10px;">`;
       html += `<div style="font-weight:900;color:#bae6fd;font-size:13px;">${it.name}</div>`;
       html += `<div style="font-size:11.5px;color:#e2e8f0;margin:4px 0 8px;">${it.desc}</div>${btn}</div>`;
@@ -131,7 +131,7 @@ const CONTRACT_ITEMS = new Array(
     html += `<h3 style="margin:8px 0;color:#f472b6;font-size:14px;letter-spacing:1px;">3. PLAYER ECHO SKINS</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:16px;">`;
     SKIN_ITEMS.forEach(it => {
       const owned = !!sh.skins[it.id], eq = sh.equippedSkin === it.id;
-      const btn = owned ? (eq ? mkBtn("SKIN ACTIVE ✔", "#db2777", "#fff", `jojoArrowAct('unequipSkin','${it.id}')`) : mkBtn("EQUIP SKIN", "#7e22ce", "#fff", `jojoArrowAct('equipSkin','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buySkin','${it.id}')`);
+      const btn = owned ? (eq ? mkBtn("SKIN ACTIVE ✔", "#db2777", "#fff", `jojoArrowAct('unequipSkin','${it.id}')`) : mkBtn("EQUIP SKIN", "#7e22ce", "#fff", `jojoArrowAct('equipSkin','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buySkin','${it.id}')`);
       html += `<div style="background:rgba(45,18,58,0.78);border:1.5px solid ${eq ? "#f472b6" : "rgba(244,114,182,0.30)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="font-weight:900;color:#fbcfe8;font-size:13px;">${it.name}</div><div style="font-size:11.5px;color:#e2e8f0;margin-top:4px;">${it.desc}</div></div><div>${btn}</div></div>`;
     });
     html += `</div>`;
@@ -141,7 +141,7 @@ const CONTRACT_ITEMS = new Array(
     AURA_ITEMS.forEach(it => {
       const owned = !!sh.auras[it.id], eq = sh.equippedAuras && sh.equippedAuras[it.slot] === it.id;
       const sm = SLOT_META[it.slot] || SLOT_META.aura;
-      const btn = owned ? (eq ? mkBtn("ACTIVE ✔", "#9333ea", "#fff", `jojoArrowAct('unequipAura','${it.id}')`) : mkBtn("EQUIP SLOT", "#4f46e5", "#fff", `jojoArrowAct('equipAura','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyAura','${it.id}')`);
+      const btn = owned ? (eq ? mkBtn("ACTIVE ✔", "#9333ea", "#fff", `jojoArrowAct('unequipAura','${it.id}')`) : mkBtn("EQUIP SLOT", "#4f46e5", "#fff", `jojoArrowAct('equipAura','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyAura','${it.id}')`);
       html += `<div style="background:rgba(30,41,59,0.75);border:1.5px solid ${eq ? "#c084fc" : "rgba(148,163,184,0.28)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:4px;"><span style="font-weight:900;color:#e9d5ff;font-size:13px;">${it.name}</span><span style="font-size:9px;font-weight:900;color:${sm.col};border:1px solid ${sm.col};padding:1px 5px;">${sm.lbl}</span></div><div style="font-size:11.5px;color:#cbd5e1;margin-top:4px;">${it.desc}</div></div><div>${btn}</div></div>`;
     });
     html += `</div>`;
@@ -149,7 +149,7 @@ const CONTRACT_ITEMS = new Array(
     html += `<h3 style="margin:8px 0;color:#f87171;font-size:14px;letter-spacing:1px;">5. CHALLENGE CONTRACTS (RISK-REWARD MULTIPLIERS)</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;">`;
     CONTRACT_ITEMS.forEach(it => {
       const owned = !!sh.contracts[it.id], on = !!sh.activeContracts[it.id];
-      const btn = owned ? (on ? mkBtn("CONTRACT ACTIVE: ON 🔥", "#dc2626", "#fff", `jojoArrowAct('toggleContract','${it.id}')`) : mkBtn("OFF (CLICK TO ENABLE)", "#334155", "#e2e8f0", `jojoArrowAct('toggleContract','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} 🏹)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyContract','${it.id}')`);
+      const btn = owned ? (on ? mkBtn("CONTRACT ACTIVE: ON 🔥", "#dc2626", "#fff", `jojoArrowAct('toggleContract','${it.id}')`) : mkBtn("OFF (CLICK TO ENABLE)", "#334155", "#e2e8f0", `jojoArrowAct('toggleContract','${it.id}')`)) : mkBtn(`UNLOCK (${it.cost} <img src="${window.getStandArrowIconUrl()}" style="width:18px;height:18px;image-rendering:pixelated;vertical-align:-3px;">)`, m.arrows >= it.cost ? "#facc15" : "#334155", m.arrows >= it.cost ? "#090d16" : "#94a3b8", `jojoArrowAct('buyContract','${it.id}')`);
       html += `<div style="background:rgba(69,10,10,0.45);border:1.5px solid ${on ? "#ef4444" : "rgba(248,113,113,0.35)"};border-radius:9px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;"><div><div style="font-weight:900;color:#fca5a5;font-size:13px;">${it.name}</div><div style="font-size:11.5px;color:#e2e8f0;margin-top:4px;">${it.desc}</div></div><div>${btn}</div></div>`;
     });
     html += `</div></div>`;
@@ -331,7 +331,7 @@ window.stepAndDrawArrowAuras = function(ctx, dt){
       else if(f.kind === "hand_tear"){ const big = f.killed, r0 = big ? 54 : 34, a0 = -1.25, a1 = -1.25 + 2.5 * Math.min(1, t*1.5), tail = a0 + Math.max(0, (t - 0.25) * 2.6); ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.ang || 0); ctx.lineCap = "round"; ctx.strokeStyle = "#020617"; ctx.lineWidth = big ? 18 : 11; ctx.beginPath(); ctx.arc(-r0*0.45, 0, r0, tail, a1); ctx.stroke(); ctx.strokeStyle = "#0284c7"; ctx.lineWidth = big ? 14 : 8.5; ctx.stroke(); ctx.strokeStyle = "#2dd4bf"; ctx.lineWidth = big ? 7.5 : 4.5; ctx.stroke(); ctx.strokeStyle = "#ffffff"; ctx.lineWidth = big ? 3 : 1.8; ctx.stroke(); const tx = -r0*0.45 + Math.cos(a1)*r0, ty = Math.sin(a1)*r0; ctx.fillStyle = "#e0f2fe"; ctx.beginPath(); ctx.arc(tx, ty, big?6:4, 0, 6.283); ctx.fill(); ctx.rotate(-(f.ang || 0)); ctx.font = big ? "900 15px sans-serif" : "900 11px sans-serif"; ctx.strokeStyle = "#082f49"; ctx.lineWidth = 3.5; ctx.strokeText("ガオン!!", 12, -r0*0.45); ctx.fillStyle = "#67e8f9"; ctx.fillText("ガオン!!", 12, -r0*0.45); ctx.restore(); } else if(f.kind === "kc_glitch"){ ctx.save(); ctx.translate(f.x, f.y); ctx.globalCompositeOperation = "lighter"; const cols = new Array("rgba(220,38,38,0.85)","rgba(236,72,153,0.85)","rgba(147,51,234,0.80)"); for(let g=0;g<12;g++){ const gy = -28 + g*5, dir = g%2?1:-1, sx = dir*(18 + t*95), w0 = 85 + (g%3)*35; ctx.fillStyle = cols[g%3]; ctx.fillRect(sx - w0*0.5, gy, w0, 3.2); } ctx.restore(); } else if(f.kind === "kc_crack"){ ctx.save(); ctx.translate(f.x, f.y); ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 2.5; for(let c=0;c<8;c++){ const ca=c*0.7854, cl = 22 + t*38; ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(ca+0.15)*cl*0.5, Math.sin(ca+0.15)*cl*0.5); ctx.lineTo(Math.cos(ca)*cl, Math.sin(ca)*cl); ctx.stroke(); } ctx.restore(); } else if(f.kind === "kc_shard"){ f.vx *= 0.96; f.vy *= 0.96; f.x += f.vx*0.016; f.y += f.vy*0.016; f.rot += f.vr*0.016; ctx.save(); ctx.strokeStyle = "rgba(236,72,153,0.45)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx*0.08, f.y - f.vy*0.08); ctx.stroke(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.fillStyle = "#18040c"; ctx.beginPath(); ctx.moveTo(0, -f.sz); ctx.lineTo(f.sz*0.7, f.sz*0.35); ctx.lineTo(-f.sz*0.55, f.sz*0.85); ctx.closePath(); ctx.fill(); ctx.fillStyle = "rgba(220,38,38,0.88)"; ctx.beginPath(); ctx.moveTo(0, -f.sz); ctx.lineTo(f.sz*0.7, f.sz*0.35); ctx.lineTo(0, f.sz*0.15); ctx.closePath(); ctx.fill(); ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(0, -f.sz); ctx.lineTo(f.sz*0.7, f.sz*0.35); ctx.lineTo(-f.sz*0.55, f.sz*0.85); ctx.closePath(); ctx.stroke(); ctx.restore(); } else if(f.kind === "retired_stamp"){ const sc0 = t < 0.15 ? (1.6 - t*4) : 1.0; ctx.save(); ctx.translate(f.x, f.y - t*14); if(t < 0.35){ ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 2; for(let k=0;k<12;k++){ const a=k*0.5236; ctx.beginPath(); ctx.moveTo(Math.cos(a)*28,Math.sin(a)*16); ctx.lineTo(Math.cos(a)*68,Math.sin(a)*42); ctx.stroke(); } } ctx.scale(sc0, sc0); ctx.rotate(-0.14); ctx.fillStyle = "#090d16"; ctx.fillRect(-58,-18,120,38); ctx.fillStyle = "#1e1b4b"; ctx.strokeStyle = "#facc15"; ctx.lineWidth = 2.5; ctx.fillRect(-60,-20,120,38); ctx.strokeRect(-60,-20,120,38); ctx.fillStyle = "#fef08a"; ctx.font = "900 15px sans-serif"; ctx.textAlign = "center"; ctx.fillText("RETIRED!!", 0, 1); ctx.fillStyle = "#f43f5e"; ctx.font = "900 9px sans-serif"; ctx.fillText("再起不能", 0, 13); ctx.restore(); } 
       ctx.restore();
     }
-  };window.addEventListener("DOMContentLoaded", () => { setInterval(() => { const badge = document.getElementById("jojo-meta-badge"); if(badge && !badge.dataset.shopBound){ badge.dataset.shopBound = "1"; badge.style.cursor = "pointer"; badge.title = "Click to open Stand Arrow Armory & Meta-Shop!"; badge.onclick = openStandArrowShop; } if(badge && badge.style.display !== "none" && !badge.textContent.includes("SHOP")){ badge.textContent += "  [OPEN SHOP]"; } }, 350); });
+  };window.addEventListener("DOMContentLoaded", () => { setInterval(() => { const badge = document.getElementById("jojo-meta-badge"); if(badge && !badge.dataset.shopBound){ badge.dataset.shopBound = "1"; badge.style.cursor = "pointer"; badge.title = "Click to open Stand Arrow Armory & Meta-Shop!"; badge.onclick = null; } if(badge && badge.style.display !== "none" && !badge.textContent.includes("SHOP")){ badge.textContent += "  [OPEN SHOP]"; } }, 350); });
 
   const DIFF_CFG = {
     easy:   { id: "easy",   label: "EASY",   hp: 1.00, dmg: 1.00, arrowMult: 1.00, col: "#22c55e", sub: "1.0x Stats • 1.0x Arrows" },
@@ -453,22 +453,224 @@ window.triggerCosmeticFinisher = function(en, rawDmg, isCrit, wasAlive){
       else if(eq === "kc_timeskip" && (killed || heavy)){ if(killed){ auraFx.push({ kind: "kc_crack", x: en.x, y: en.y, life: 0.75, maxLife: 0.75 }); for(let s0=0;s0<16;s0++){ const sa = (s0/16)*6.283 + (Math.random()-0.5)*0.35, sp = 95 + Math.random()*165; auraFx.push({ kind: "kc_shard", x: en.x, y: en.y, vx: Math.cos(sa)*sp, vy: Math.sin(sa)*sp, rot: Math.random()*6.28, vr: (Math.random()-0.5)*14, sz: 10+Math.random()*11, life: 1.25, maxLife: 1.25 }); } } else auraFx.push({ kind: "kc_glitch", x: en.x, y: en.y, life: 0.44, maxLife: 0.44 }); } else if(eq === "retired_stamp" && killed){ auraFx.push({ kind: "retired_stamp", x: en.x, y: en.y - 12, life: 1.55, maxLife: 1.55 }); }
     } catch(e){}
   };
+
+// === UNIFIED TWO-ROW PIXELATED STAND ARROWS + STONE MASK SHOP BANNER ===
+        let _standArrowUrl = null;
+  window.getStandArrowIconUrl = function(){
+    if(_standArrowUrl) return _standArrowUrl;
+    const cv = document.createElement("canvas"); cv.width = 32; cv.height = 32;
+    const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+    const p = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+    const dk = "#090d16", sv1 = "#f8fafc", sv2 = "#94a3b8", gd1 = "#fef08a", gd2 = "#facc15", gd3 = "#ca8a04", br = "#713f12";
+    // 1. Dark 1px Silhouette Outline (Tip -> Wide Curved Blade -> Twin Barbs -> Collar -> Shaft)
+    p(15, 0, 2, 2, dk); p(13, 2, 6, 2, dk); p(11, 4, 10, 2, dk); p(9, 6, 14, 2, dk); p(7, 8, 18, 3, dk); p(5, 11, 22, 6, dk);
+    p(6, 17, 4, 3, dk); p(22, 17, 4, 3, dk); p(13, 17, 6, 5, dk); p(14, 22, 4, 9, dk);
+    // 2. Razor-Sharp Silver Beveled Outer Cutting Edges & Barb Tips (`image_ZF0A5O.png`)
+    p(15, 1, 2, 2, sv1); p(13, 3, 2, 2, sv1); p(17, 3, 2, 2, sv2); p(11, 5, 2, 2, sv1); p(19, 5, 2, 2, sv2);
+    p(9, 7, 2, 2, sv1); p(21, 7, 2, 2, sv2); p(7, 9, 2, 3, sv1); p(23, 9, 2, 3, sv2);
+    p(6, 12, 2, 5, sv1); p(24, 12, 2, 5, sv2); p(7, 17, 2, 2, sv1); p(23, 17, 2, 2, sv2);
+    // 3. 24k Gold Inner Blade Body + Engraved Filigree Swirls + Twin Inner Barbs
+    p(15, 3, 2, 14, gd1); p(13, 5, 2, 11, gd1); p(17, 5, 2, 11, gd2); p(11, 7, 2, 8, gd2); p(19, 7, 2, 8, gd3);
+    p(9, 9, 2, 7, gd2); p(21, 9, 2, 7, gd3); p(8, 12, 1, 4, gd2); p(23, 12, 1, 4, gd3);
+    p(10, 14, 2, 2, gd3); p(20, 14, 2, 2, gd3);
+    p(10, 10, 2, 1, br); p(11, 11, 1, 2, br); p(20, 10, 2, 1, br); p(20, 11, 1, 2, br);
+    // 4. Iconic Central Clover/Heart Cutout Hole
+    p(15, 7, 2, 2, dk); p(14, 8, 4, 2, dk); p(15, 10, 2, 1, dk);
+    // 5. Ornate Double-Ring Golden Collar & Bronze-Gold Highlighted Shaft
+    p(14, 17, 4, 1, gd1); p(13, 18, 6, 1, gd2); p(14, 19, 4, 1, br); p(13, 20, 6, 1, gd1); p(14, 21, 4, 1, gd3);
+    p(15, 22, 1, 8, gd2); p(16, 22, 1, 8, br); p(15, 24, 1, 3, gd1);
+    return (_standArrowUrl = cv.toDataURL("image/png"));
+  };
+  function drawPart1StoneMaskCanvas(cv){
+    cv.width = 14; cv.height = 22;
+    const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+    const p = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x - 11, y - 7, w, h); };
+    const sc = "#94a3b8", hi = "#f8fafc", dk = "#05070e"; p(13, 7, 10, 2, dk); p(11, 9, 14, 17, dk); p(12, 26, 12, 2, dk); p(14, 28, 8, 1, dk);
+    p(14, 8, 8, 2, sc); p(12, 10, 12, 15, sc); p(13, 25, 10, 2, sc); p(15, 27, 6, 1, sc);
+    p(17, 8, 2, 14, hi); p(13, 15, 3, 2, dk); p(20, 15, 3, 2, dk);
+    p(14, 15, 1, 1, "#ef4444"); p(21, 15, 1, 1, "#ef4444");
+    p(15, 23, 6, 2, dk); p(15, 23, 1, 4, hi); p(20, 23, 1, 4, hi);
+    p(13, 10, 3, 1, dk); p(13, 10, 1, 3, dk); p(13, 12, 2, 1, dk);
+    p(12, 18, 2, 1, dk); p(21, 19, 2, 1, dk);
+  }
+  window.syncUnifiedShopBadge = function syncUnifiedShopBadge(){
+    const badge = document.getElementById("jojo-meta-badge");
+    const stray = document.getElementById("jojo-shop-banner");
+    if(stray && stray.parentElement !== badge) stray.remove();
+    if(!badge || badge.style.display === "none") return;
+    const mData = typeof getArrowShopData === "function" ? getArrowShopData() : { arrows:0, wins:0 };
+    const aUrl = window.getStandArrowIconUrl(); const cleanHtml = `<img src="${aUrl}" style="width:20px;height:20px;image-rendering:pixelated;vertical-align:-4px;margin-right:6px;">STAND ARROWS: ${mData.arrows || 0}  •  WINS: ${mData.wins || 0}`;
+    badge.style.padding = "0"; badge.style.minWidth = "340px"; badge.style.display = "flex"; badge.style.flexDirection = "column"; badge.style.alignItems = "stretch"; badge.style.cursor = "default"; badge.onclick = null;
+    let topRow = document.getElementById("jojo-meta-top"), botRow = document.getElementById("jojo-shop-banner");
+    if(!topRow || !botRow || topRow.parentElement !== badge){
+      badge.innerHTML = "";
+      topRow = document.createElement("div"); topRow.id = "jojo-meta-top";
+      topRow.style.cssText = "padding:13px 28px;font-size:12px;text-align:center;white-space:nowrap;";
+      botRow = document.createElement("div"); botRow.id = "jojo-shop-banner";
+      botRow.style.cssText = "display:flex;align-items:center;justify-content:center;gap:16px;padding:13px 28px;border-top:2px solid rgba(250,204,21,0.55);background:rgba(250,204,21,0.08);cursor:pointer;user-select:none;transition:background 0.15s;";
+      botRow.onmouseenter = () => { botRow.style.background = "rgba(250,204,21,0.20)"; };
+      botRow.onmouseleave = () => { botRow.style.background = "rgba(250,204,21,0.08)"; };
+      botRow.onclick = (e) => { e.stopPropagation(); if(typeof window.openStandArrowShop === "function") window.openStandArrowShop(); };
+      const cv = document.createElement("canvas"); cv.style.cssText = "width:28px;height:44px;image-rendering:pixelated;flex-shrink:0;"; drawPart1StoneMaskCanvas(cv);
+      const lbl = document.createElement("span"); lbl.textContent = "SHOP";
+      lbl.style.cssText = "font-family:'Press Start 2P','Anton',monospace;font-size:19px;letter-spacing:4px;color:#fde047;text-shadow:2px 2px 0 #090d16;";
+      botRow.appendChild(cv); botRow.appendChild(lbl);
+      badge.appendChild(topRow); badge.appendChild(botRow);
+    }
+    if(topRow.dataset.lastHtml !== cleanHtml){ topRow.dataset.lastHtml = cleanHtml; topRow.innerHTML = cleanHtml; }
+  }
+  setInterval(syncUnifiedShopBadge, 150);
+
+// === 32x32 PIXEL-ART SPRITE BAKERY FOR EQUIPPED SHOP ITEMS ===
+  const _shopSpriteMemo = {};
+  window.getShopItemSpriteUrl = function(id){
+    if(!id) return null;
+    if(_shopSpriteMemo[id]) return _shopSpriteMemo[id];
+    const cv = document.createElement("canvas"); cv.width = 32; cv.height = 32;
+    const c = cv.getContext("2d"); c.imageSmoothingEnabled = false;
+    const p = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+    const dk = "#090d16";
+    if(id === "aja_shard"){
+      // `image_n6cnfv.png`: Silver Crest + Ring, Red Top Orbs, Blue Side Wings, Teal Lower Orbs & Crimson-Amber Shield Jewel!
+      p(14, 1, 4, 1, "#cbd5e1"); p(13, 2, 1, 3, "#cbd5e1"); p(18, 2, 1, 3, "#cbd5e1"); p(14, 5, 4, 2, "#e2e8f0");
+      p(5, 6, 5, 5, dk); p(22, 6, 5, 5, dk); p(6, 7, 3, 3, "#dc2626"); p(23, 7, 3, 3, "#dc2626"); p(6, 7, 1, 1, "#fca5a5"); p(23, 7, 1, 1, "#fca5a5");
+      p(1, 12, 7, 4, dk); p(24, 12, 7, 4, dk); p(2, 13, 5, 2, "#2563eb"); p(25, 13, 5, 2, "#2563eb"); p(3, 13, 2, 1, "#60a5fa"); p(26, 13, 2, 1, "#60a5fa");
+      p(5, 16, 4, 4, dk); p(23, 16, 4, 4, dk); p(6, 17, 2, 2, "#0d9488"); p(24, 17, 2, 2, "#0d9488");
+      p(9, 7, 14, 14, "#cbd5e1"); p(10, 21, 12, 5, "#94a3b8"); p(12, 26, 8, 3, "#cbd5e1"); p(14, 29, 4, 2, "#94a3b8");
+      p(11, 9, 10, 9, "#e11d48"); p(12, 18, 8, 5, "#ea580c"); p(14, 23, 4, 3, "#f59e0b");
+      p(12, 10, 2, 2, "#ffffff"); p(15, 14, 2, 4, "#be123c"); p(14, 15, 4, 2, "#be123c");
+    } else if(id === "steel_ball"){
+      // `image_uX4Rz1.png`: Lime-Emerald Sphere, Raised Hexagonal Face-Plate, Twin Spin Grooves & Ink Shading!
+      p(10, 3, 12, 26, dk); p(3, 10, 26, 12, dk); p(6, 6, 20, 20, dk);
+      p(10, 4, 12, 24, "#65a30d"); p(4, 10, 24, 12, "#65a30d"); p(7, 7, 18, 18, "#84cc16");
+      p(9, 5, 10, 4, "#bef264"); p(18, 18, 8, 8, "#14532d"); p(11, 24, 12, 4, dk); p(24, 13, 4, 11, dk);
+      p(8, 10, 8, 11, "#14532d"); p(7, 12, 10, 7, "#14532d");
+      p(9, 11, 6, 9, "#d9f99d"); p(8, 13, 8, 5, "#bef264"); p(10, 12, 3, 4, "#f7fee7");
+      p(18, 8, 7, 2, "#14532d"); p(19, 7, 5, 1, "#bef264"); p(18, 15, 9, 2, "#14532d"); p(19, 14, 7, 1, "#bef264");
+    } else if(id === "birthmark"){
+      // `image_okZwMl.png`: Asymmetric Swept-Point Dusty Rose-Magenta Joestar Star!
+      const pk1 = "#c875a3", pk2 = "#dc92bc", pk3 = "#a85584";
+      p(14, 3, 2, 4, pk2); p(13, 7, 4, 4, pk1); p(12, 11, 8, 5, pk1);
+      p(4, 12, 8, 2, pk2); p(8, 14, 6, 2, pk1);
+      p(20, 9, 6, 3, pk2); p(19, 12, 8, 3, pk1); p(18, 15, 5, 3, pk3);
+      p(11, 16, 4, 5, pk1); p(10, 21, 3, 5, pk3); p(9, 26, 2, 4, pk3);
+      p(17, 18, 4, 4, pk1); p(20, 21, 4, 4, pk3);
+    } else if(id === "shadow_dio_echo"){
+      // `image_8UoqdB.png`: HFTF Pointing Shadow DIO With Spiky Gold Hair, Shadowed Face, Green Pants & Violet Aura!
+      p(5, 7, 6, 4, "#e879f9"); p(3, 11, 8, 5, "#a855f7"); p(2, 16, 6, 6, "#6b21a8"); p(8, 14, 5, 5, "#7e22ce");
+      p(18, 4, 6, 3, "#fde047"); p(17, 6, 8, 2, "#eab308");
+      p(18, 8, 5, 4, "#451a03"); p(20, 9, 2, 1, "#fbbf24");
+      p(13, 10, 5, 3, "#f59e0b"); p(11, 9, 3, 2, "#fde68a"); p(15, 11, 2, 2, dk);
+      p(16, 12, 7, 5, "#d97706"); p(18, 13, 4, 3, "#fbbf24");
+      p(18, 17, 6, 2, "#14532d"); p(17, 19, 7, 6, "#16a34a"); p(20, 25, 4, 4, "#15803d"); p(19, 29, 5, 2, "#fde68a");
+    } else if(id === "anubis_polnareff_echo"){
+      // `image_h8V2wP.png`: Diagonal Black-Lacquered Scabbard & Ruby-Studded Hilt With Winged Gold Crossguard!
+      for(let i = 0; i < 6; i++){ p(27 - i, 3 + i, 3, 3, dk); p(28 - i, 4 + i, 1, 1, "#e11d48"); }
+      p(28, 2, 3, 3, "#facc15");
+      p(18, 8, 8, 3, "#ca8a04"); p(19, 7, 6, 2, "#fde047"); p(20, 11, 4, 4, "#eab308"); p(21, 9, 2, 2, "#ef4444");
+      for(let s = 0; s < 16; s++){ p(19 - s, 12 + s, 3, 3, dk); p(20 - s, 13 + s, 1, 1, "#334155"); }
+      p(15, 16, 3, 2, "#facc15"); p(11, 20, 3, 2, "#facc15"); p(3, 28, 3, 3, "#eab308");
+    } else if(id === "fedora"){
+      p(10, 7, 12, 2, dk); p(8, 9, 16, 8, dk); p(10, 8, 12, 3, "#e2e8f0"); p(9, 11, 14, 5, "#cbd5e1");
+      p(9, 14, 14, 3, "#1e293b"); p(2, 17, 28, 4, dk); p(3, 18, 26, 2, "#e2e8f0"); p(5, 20, 22, 1, "#94a3b8");
+    } else if(id === "stone_mask"){
+      p(11, 5, 10, 2, dk); p(9, 7, 14, 17, dk); p(10, 24, 12, 3, dk); p(12, 27, 8, 1, dk);
+      p(12, 6, 8, 2, "#94a3b8"); p(10, 8, 12, 15, "#94a3b8"); p(11, 23, 10, 2, "#94a3b8"); p(13, 25, 6, 1, "#94a3b8");
+      p(15, 6, 2, 14, "#ffffff"); p(11, 13, 3, 2, dk); p(18, 13, 3, 2, dk); p(12, 13, 1, 1, "#ef4444"); p(19, 13, 1, 1, "#ef4444");
+      p(13, 21, 6, 2, dk); p(13, 21, 1, 4, "#ffffff"); p(18, 21, 1, 4, "#ffffff");
+    } else if(id === "arrow_splinter" || id === "requiem_halo"){
+      p(15, 1, 2, 2, dk); p(11, 3, 10, 4, dk); p(7, 7, 18, 9, dk); p(13, 16, 6, 14, dk);
+      p(15, 2, 2, 14, "#fef08a"); p(12, 5, 3, 10, "#facc15"); p(17, 5, 3, 10, "#eab308"); p(9, 9, 3, 6, "#f8fafc"); p(20, 9, 3, 6, "#cbd5e1");
+      p(14, 7, 4, 3, dk); p(13, 17, 6, 2, "#fde047"); p(15, 19, 2, 10, "#ca8a04");
+    }
+else if(id === "menacing" || id === "rumble_pressure"){
+      const c1 = id === "menacing" ? "#c084fc" : "#f43f5e", c2 = id === "menacing" ? "#f3e8ff" : "#fecdd3";
+      p(6, 5, 18, 5, dk); p(18, 10, 6, 15, dk); p(6, 21, 18, 5, dk);
+      p(7, 6, 16, 3, c1); p(19, 9, 4, 14, c1); p(7, 22, 16, 3, c1); p(8, 6, 14, 1, c2);
+      p(25, 4, 2, 5, "#fde047"); p(28, 4, 2, 5, "#fde047");
+    } else if(id === "aja_prism"){
+      p(14, 3, 4, 4, "#fca5a5"); p(10, 7, 12, 8, "#ef4444"); p(7, 15, 18, 7, "#dc2626"); p(11, 22, 10, 5, "#991b1b");
+      p(12, 9, 3, 6, "#ffffff"); p(5, 5, 3, 2, "#fde047"); p(24, 5, 3, 2, "#fde047"); p(4, 24, 3, 2, "#38bdf8"); p(25, 24, 3, 2, "#38bdf8");
+    } else if(id === "mih_arcs" || id === "ts_gears"){
+      p(10, 4, 12, 24, dk); p(4, 10, 24, 12, dk); p(7, 7, 18, 18, dk);
+      p(10, 5, 12, 3, "#fde047"); p(10, 24, 12, 3, "#fde047"); p(5, 10, 3, 12, "#facc15"); p(24, 10, 3, 12, "#facc15");
+      p(8, 8, 16, 16, "#1e1b4b"); p(15, 8, 2, 9, "#ffffff"); p(15, 15, 8, 2, "#38bdf8");
+    } else if(id === "love_train"){
+      p(5, 3, 4, 26, "#ca8a04"); p(10, 2, 5, 28, "#fde047"); p(17, 2, 5, 28, "#fde047"); p(23, 3, 4, 26, "#ca8a04");
+      p(11, 4, 2, 24, "#ffffff"); p(19, 4, 2, 24, "#ffffff"); p(8, 12, 16, 8, "rgba(254,240,138,0.55)");
+    } else if(id === "purple_haze"){
+      p(11, 3, 10, 3, "#fde047"); p(9, 6, 14, 21, dk); p(10, 7, 12, 19, "#9333ea"); p(8, 11, 16, 11, "#a855f7");
+      p(11, 9, 3, 3, "#f3e8ff"); p(18, 16, 3, 3, "#f3e8ff"); p(13, 19, 4, 2, "#581c87");
+    } else if(id === "hamon_steps"){
+      p(7, 7, 18, 4, "#ca8a04"); p(4, 11, 4, 10, "#ca8a04"); p(24, 11, 4, 10, "#ca8a04"); p(7, 21, 18, 4, "#ca8a04");
+      p(8, 8, 16, 2, "#fef08a"); p(5, 11, 2, 10, "#fde047"); p(25, 11, 2, 10, "#fde047"); p(8, 22, 16, 2, "#fef08a");
+    } else if(id === "vamp_mist"){
+      p(6, 10, 12, 8, "#7f1d1d"); p(12, 7, 14, 10, "#991b1b"); p(4, 16, 16, 8, "#450a0a"); p(14, 15, 13, 9, "#b91c1c");
+      p(10, 11, 4, 2, "#fca5a5"); p(18, 13, 4, 2, "#fca5a5");
+    } else if(id === "morioh_sakura"){
+      p(13, 4, 6, 6, "#f472b6"); p(5, 11, 7, 6, "#f9a8d4"); p(20, 11, 7, 6, "#f9a8d4");
+      p(8, 19, 6, 7, "#ec4899"); p(18, 19, 6, 7, "#ec4899"); p(13, 12, 6, 6, "#fde047"); p(15, 14, 2, 2, "#ffffff");
+    } else if(id === "starlight_clones"){
+      p(13, 4, 10, 18, "#38bdf8"); p(15, 6, 6, 5, "#e0f2fe");
+      p(7, 9, 10, 18, "#818cf8"); p(9, 11, 6, 5, "#ffffff");
+    } else if(id === "chariot_sparks"){
+      p(4, 22, 5, 5, "#facc15"); p(8, 18, 5, 4, "#cbd5e1"); p(12, 14, 6, 4, "#e2e8f0"); p(17, 9, 6, 4, "#f8fafc"); p(22, 4, 6, 5, "#ffffff");
+      p(10, 8, 3, 2, "#38bdf8"); p(22, 18, 3, 2, "#38bdf8");
+    } else if(id === "bloodOath" || id === "nightContract" || id === "heavenTrial"){
+      const cc = id === "bloodOath" ? "#ef4444" : (id === "nightContract" ? "#a855f7" : "#fde047");
+      const ch = id === "bloodOath" ? "#fca5a5" : (id === "nightContract" ? "#e9d5ff" : "#ffffff");
+      p(7, 3, 18, 26, dk); p(8, 4, 16, 24, "#cbd5e1"); p(10, 6, 12, 20, "#1e293b");
+      p(12, 8, 8, 3, cc); p(12, 13, 8, 2, ch); p(12, 17, 6, 2, cc); p(19, 21, 3, 3, "#dc2626");
+    } else {
+      p(8, 6, 16, 20, dk); p(9, 7, 14, 18, "#facc15"); p(13, 11, 6, 10, "#ffffff");
+    }
+    return (_shopSpriteMemo[id] = cv.toDataURL("image/png"));
+  };
+  function renderEquippedLoadoutColumn(){
+    const badge = document.getElementById("jojo-meta-badge");
+    let rack = document.getElementById("jojo-equipped-rack");
+    if(!badge || badge.style.display === "none"){ if(rack) rack.style.display = "none"; return; }
+    if(!rack){
+      rack = document.createElement("div"); rack.id = "jojo-equipped-rack";
+      rack.style.cssText = "position:fixed;z-index:9997;display:grid;grid-template-columns:1fr 1fr;gap:8px;box-sizing:border-box;";
+      document.body.appendChild(rack);
+    }
+    const r = badge.getBoundingClientRect();
+    if(r.width > 20){
+      rack.style.display = "grid";
+      rack.style.left = Math.round(r.left) + "px";
+      rack.style.top = Math.round(r.bottom + 10) + "px";
+      rack.style.width = Math.round(r.width) + "px";
+    }
+    const mData = typeof getArrowShopData === "function" ? getArrowShopData() : {};
+    const sh = mData.shop || {}, aur = sh.equippedAuras || {}, ct = sh.activeContracts || {};
+        const findItem = (arr, id) => (Array.isArray(arr) && id) ? arr.find(x => x.id === id) : null;
+    const activeCts = new Array("bloodOath", "nightContract", "heavenTrial").filter(k => ct[k]).map(k => findItem(typeof CONTRACT_ITEMS !== "undefined" ? CONTRACT_ITEMS : null, k)).filter(Boolean);
+    const ctSlots = activeCts.length ? activeCts.map(it => ({ lbl:"CONTRACT", it:it })) : new Array({ lbl:"CONTRACT", it:null });
+    const slots = new Array(
+      { lbl:"RELIC", it:findItem(typeof RELIC_ITEMS !== "undefined" ? RELIC_ITEMS : null, sh.equippedRelic) },
+      { lbl:"ECHO SKIN", it:findItem(typeof SKIN_ITEMS !== "undefined" ? SKIN_ITEMS : null, sh.equippedSkin) },
+      { lbl:"STAND AURA", it:findItem(typeof AURA_ITEMS !== "undefined" ? AURA_ITEMS : null, aur.aura) },
+      { lbl:"DASH TRAIL", it:findItem(typeof AURA_ITEMS !== "undefined" ? AURA_ITEMS : null, aur.dash) },
+      { lbl:"FINISHER", it:findItem(typeof AURA_ITEMS !== "undefined" ? AURA_ITEMS : null, aur.finisher) }
+    ).concat(ctSlots);
+    const sig = slots.map(s => s.lbl + ":" + (s.it ? s.it.id : "empty")).join("|");
+    if(rack.dataset.sig === sig) return;
+    rack.dataset.sig = sig;
+    rack.innerHTML = slots.map(s => {
+      const eq = !!s.it;
+      const cleanName = eq ? s.it.name.replace(/^(ECHO SKIN|AURA|DASH|FINISHER|CONTRACT):\s*/i, "").replace(/\s*\(.*?\)/g, "") : "EMPTY";
+      const spUrl = eq ? window.getShopItemSpriteUrl(s.it.id) : null;
+      const boxBg = eq ? "linear-gradient(180deg,#2a3142 0%,#1a1f2c 100%)" : "rgba(24,28,38,0.86)";
+      const bdr = eq ? "2px solid #cbd5e1" : "2px solid #475569";
+      const inner = eq
+        ? `<img src="${spUrl}" style="width:32px;height:32px;image-rendering:pixelated;flex-shrink:0;">`
+        : `<div style="width:32px;height:32px;border:2px dashed #475569;display:flex;align-items:center;justify-content:center;color:#64748b;font-family:'Press Start 2P',monospace;font-size:10px;flex-shrink:0;">-</div>`;
+      return `<div title="${eq ? s.it.name + ' — ' + s.it.desc : s.lbl + ': Empty Slot (Click to open Shop)'}" onclick="if(typeof window.openStandArrowShop==='function')window.openStandArrowShop()" style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:${boxBg};border:${bdr};box-shadow:inset 0 0 0 2px #090d16,3px 3px 0 #05070e;cursor:pointer;min-width:0;">${inner}<div style="min-width:0;flex:1;"><div style="font-family:'Press Start 2P',monospace;font-size:7px;color:#94a3b8;letter-spacing:0.5px;margin-bottom:4px;">${s.lbl}</div><div style="font-family:'Anton',sans-serif;font-size:12px;letter-spacing:0.6px;color:${eq ? "#f8fafc" : "#64748b"};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cleanName}</div></div></div>`;
+    }).join("");
+  }
+  setInterval(renderEquippedLoadoutColumn, 250);
 })();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
