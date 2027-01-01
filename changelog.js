@@ -1,5 +1,17 @@
 ﻿window.GAME_CHANGELOG = [
   {
+    ver: "v15 - PART 5: GOLDEN WIND",
+    date: "Jan 1, 2027",
+    notes: [
+      "NEW PLAYABLE PART & BOSS TRIAL: Added Part 5: Golden Wind (characters/part5_golden_wind.js) with Giorno Giovanna (Gold Experience -> Gold Experience Requiem), Diavolo (King Crimson -> King Crimson Requiem), and the Diavolo boss Requiem Trial.",
+      "GIORNO GIOVANNA (GOLD EXPERIENCE): 120 HP, 126 Stamina, 272 speed, 16 base dmg; [Z] MUDA MUDA Rush, [X] Life-Giver Frog shield/Viper lunge, [C] Tree, and [V] Life-Armor / Monarch. Legendaries: Sunburst Vine Finisher, Pit-Viper Brood & Venom, Sanctuary Boughs & Meteor Vault, Dual Life Mastery. Uniques: Golden Menagerie and Timber Kick & 10-Page Kick Rush.",
+      "GOLD EXPERIENCE REQUIEM (GER): Added Requiem overhead halo rendering and lethal-hit RTZ cheat-death hook. Legendaries: Sovereign Crescent Overdrive, Prism Refraction & Scorpion Swarm, Causality Collapse, Edenic Over-Life Surge. Uniques: Living Arsenal and Autonomous Requiem.",
+      "DIAVOLO (KING CRIMSON): Added Epitaph premonition dodges, [C] Deadly Chop, [R] Time-Erase attacks, custom top-down Diavolo/KC rendering (animated S-wave pink hair, zigzag crown part, emerald wrist bracelets, rib-stripe O-ring torso), and Uniques Epitaph's Absolute Premonition and Crimson King's Court.",
+      "KING CRIMSON REQUIEM (KCR): Added evolved Armory Wheel kit (characters/kcr_moveset.js, hotkeys 1-7) with 7 Void Armory weapons (Void Chakrams, Void Great-Lance, Void Scythe, Void Warhammer, Starlight Void Bow, Abyssal Dagger, Void Rift-Claws), [Z] Autonomous Barrage, [C] Wormhole Rift & Yank / Subspace Abduction, [R] Catacomb / Infinite Cathedral Domain, [Z] Sovereign Autonomous Rush, Six-Relic Sovereign (co-wielding + 2.45s Six-Relic Omni-Cataclysm cutscene), and Subspace Predator (Void Rift-Claws + [V] Cathedral Amplification).",
+      "BUG FIXES: Cleared p.cds.R so [R] only gates on 100% Ult (or debugInfCd), added claws to vCds tick-down, restored riftScars and clawMaws stepping in stepDiavolo, and fixed the missing comma before apply: on uq_kcr_predator in game.js."
+    ]
+  },
+  {
     ver: "v14.5.2 — HOTFIXES",
     date: "Dec 28, 2026",
     notes: [
@@ -138,6 +150,7 @@ window.addEventListener("DOMContentLoaded", () => {
   b.style.cssText = "position:fixed;bottom:10px;left:10px;z-index:9998;background:rgba(15,23,42,0.88);color:#facc15;border:1px solid #facc15;border-radius:6px;padding:4px 9px;font:900 11px sans-serif;cursor:pointer;";
   b.id = "jojo-changelog-btn"; document.body.appendChild(b); setInterval(() => { const hide = typeof state !== "undefined" && (state.mode === "playing" || state.mode === "countdown"); b.style.display = hide ? "none" : "block"; }, 250);
 });
+
 
 
 
